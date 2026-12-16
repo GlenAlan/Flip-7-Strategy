@@ -1,14 +1,15 @@
 # Flip 7 Strategy
-
+Flip 7 is a risk management card game designed by Eric Olsen.  
+  
 In Flip 7 you draw number cards and lose the score of the round if you draw a number twice. There are as many
 cards of each number as its value, so the cards that are worth most are also the riskiest.
 
 | Read | |
 |---|---|
-| [Paper](docs/paper/paper.pdf) | six pages |
-| [Supplement](docs/paper/supplement.pdf) | the other proofs, further results and the command for each number |
-| [Strategy card](docs/strategy-card.pdf) | three sets of rules to print and play with |
-| [Rules of the game](docs/rules.md) | a summary in our own words |
+| [Paper](docs/paper/paper.pdf) | proofs, findings and analysis of flip 7 |
+| [Supplement](docs/paper/supplement.pdf) | other proofs, further results, etc. |
+| [Strategy card](docs/strategy-card.pdf) | three sets of playable strategies |
+| [Rules of the game](docs/rules.md) | rules summary |
 
 ## Main results
 
