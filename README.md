@@ -4,6 +4,8 @@ Flip 7 is a risk management card game designed by Eric Olsen.
 In Flip 7 you draw number cards and lose the score of the round if you draw a number twice. There are as many
 cards of each number as its value, so the cards that are worth most are also the riskiest.
 
+This repo analyses the the complete game and various simplifications to prove, and calculate strong strategies for maximising win probability.
+
 | Read | |
 |---|---|
 | [Paper](docs/paper/paper.pdf) | proofs, findings and analysis of flip 7 |
@@ -99,5 +101,4 @@ the author, Glen Alan Pearce, and say what you changed.
 
 ## The game
 
-Flip 7 is published by The Op. This project is independent and not connected with the publisher. The rulebook and the artwork
-are not included, and the licences do not cover the name of the game.
+Flip 7 is published by The Op. This project is independent and not connected with the publisher.
