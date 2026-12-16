@@ -1,0 +1,39 @@
+4 players, one seat against 3 x the optimal table, same deals for every row (1000000 games per seat)
+
+  The advanced level                               32.15%   +7.15  +/-0.05     4000000  CPU
+  a-zero-banked-stay19                             31.79%   +6.79  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.36
+  a-zero-banked-stay20                             31.93%   +6.93  +/-0.05     4000000  CPU 7s  3 leaves  vs base -0.21
+  a-zero-banked-stay21                             32.03%   +7.03  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.12
+  a-zero-banked-stay22                             32.11%   +7.11  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.04
+  a-zero-banked-stay23                             32.15%   +7.15  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.01
+  a-zero-banked-stay24                             32.18%   +7.18  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.04
+  a-zero-banked-stay25                             32.19%   +7.19  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.05
+  b-first-round-stay19                             31.92%   +6.92  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.23
+  b-first-round-stay20                             32.04%   +7.04  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.11
+  b-first-round-stay21                             32.10%   +7.10  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.04
+  b-first-round-stay22                             32.17%   +7.17  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.02
+  b-first-round-stay23                             32.20%   +7.20  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.05
+  b-first-round-stay24                             32.21%   +7.21  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.06
+  b-first-round-stay25                             32.21%   +7.21  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.07
+  c-behind01-from140                               31.12%   +6.12  +/-0.05     4000000  CPU 6s  3 leaves  vs base -1.02
+  c-behind01-from150                               31.45%   +6.45  +/-0.05     4000000  CPU 5s  3 leaves  vs base -0.69
+  c-behind01-from160                               31.73%   +6.73  +/-0.05     4000000  CPU 4s  3 leaves  vs base -0.42
+  c-behind01-from170                               31.98%   +6.98  +/-0.05     4000000  CPU 3s  3 leaves  vs base -0.17
+  c-behind10-from140                               31.63%   +6.63  +/-0.05     4000000  CPU 4s  3 leaves  vs base -0.52
+  c-behind10-from150                               31.81%   +6.81  +/-0.05     4000000  CPU 7s  3 leaves  vs base -0.34
+  c-behind10-from160                               31.95%   +6.95  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.19
+  c-behind24-from130                               31.99%   +6.99  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.16
+  c-behind24-from140                               32.07%   +7.07  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.07
+  c-behind24-from148                               32.12%   +7.12  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.03
+  c-behind24-from160                               32.16%   +7.16  +/-0.05     4000000  CPU 7s  3 leaves  vs base +0.02
+  c-behind35-from120                               32.09%   +7.09  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.06
+  c-behind35-from140                               32.17%   +7.17  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.03
+  d-ahead20-stay21                                 31.94%   +6.94  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.20
+  d-ahead20-stay23                                 32.14%   +7.14  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.01
+  d-ahead20-stay25                                 32.22%   +7.22  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.07
+  d-ahead26-stay21                                 32.10%   +7.10  +/-0.05     4000000  CPU 6s  3 leaves  vs base -0.04
+  d-ahead26-stay23                                 32.21%   +7.21  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.06
+  d-ahead26-stay25                                 32.24%   +7.24  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.10
+  d-ahead35-stay21                                 32.22%   +7.22  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.08
+  d-ahead35-stay23                                 32.26%   +7.26  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.11
+  d-ahead35-stay25                                 32.25%   +7.25  +/-0.05     4000000  CPU 6s  3 leaves  vs base +0.11

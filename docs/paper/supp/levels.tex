@@ -1,0 +1,134 @@
+\section{Simpler and stronger rule sets}\label{sec:levels}
+
+\subsection{Three levels}
+
+The paper compares $\sigma$ with a simpler and a stronger rule set. The three are the levels of the strategy card in the repository, which
+calls $\sigma$ the intermediate level.
+
+The \emph{simple rules} use one threshold of 27, or 25 with two players. They draw with no number card or a Second Chance, follow rule~3,
+freeze the opponent with the highest banked total, and aim Flip Three at the highest total.
+
+The \emph{advanced rules} add three things to $\sigma$. They use a threshold of 25 for two numbers, which matters only when another rule lowers it, since two numbers add up to at most 23. They count the 10s, 11s and
+12s that have gone, as in the next subsection. They stop 3 points sooner while at least 20 points ahead of everyone, and 3 later when the leader has at least
+140 and is at least 20 ahead.
+
+\begin{table}[t]
+\caption{Win share in percent against round-optimal opponents. \emph{8--12} counts the 8s and 9s too. One million games per seat, up to
+$\pm0.1$, and 400,000 games in all for $\pi$, up to $\pm0.15$.\capmark{S}}\label{tab:levels}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Players & Simple & $\sigma$ & Advanced & 8--12 & $\pi$ \\
+\midrule
+2 & 53.72 & 54.49 & 55.50 & 55.69 & 57.28 \\
+3 & 37.98 & 38.80 & 40.45 & 40.93 & 43.09 \\
+4 & 30.06 & 30.78 & 32.13 & 32.55 & 34.56 \\
+5 & 24.95 & 25.78 & 26.95 & 27.29 & 29.11 \\
+6 & 21.53 & 22.35 & 23.59 & 24.03 & 26.19 \\
+7 & 18.93 & 19.76 & 20.93 & 21.31 & 23.30 \\
+8 & 16.96 & 17.75 & 18.97 & 19.38 & 21.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With two to eight players the simple rules have 48\% to 54\% of the gain of $\pi$, and the advanced rules 70\% to 76\%
+(\cref{tab:levels}). \Cref{tab:ladder} builds the simple rules one step at a time.
+
+\begin{table}[t]
+\caption{The simple rules, one step at a time, against $\rho$. Two million games per seat, $\pm0.05$ or less.\capmark{S}}
+\label{tab:ladder}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rules so far & 2 players & 4 players \\
+\midrule
+Free draws, one threshold, random targets & 43.04\% & 21.78\% \\
++ Freeze and Flip Three at the highest total & 49.50\% & 25.11\% \\
++ rule 3(a) without margin                & 50.48\% & 26.15\% \\
++ rule 3(b)                               & 52.04\% & 28.32\% \\
++ rule 3(c)                               & 52.74\% & 28.97\% \\
++ margin of 20 in rule 3(a)               & 53.70\% & 29.85\% \\
++ Freeze the highest banked total         & 53.70\% & 30.06\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Counting cards}\label{sec:counting}
+
+The deck is not shuffled between rounds, so a player who remembers the discards knows the probability $q$ of a duplicate better. A
+count changes $\sigma$ as follows. Let $q_0$ be the probability for a full deck. The thresholds rise by half a point for each percentage point by which
+the estimate of $q$ is below $q_0$, and fall likewise. Freeze and Flip Three are left out of both. This correction was the best of
+those we tried for almost every count, and corrections four times as large do worse than no count. Our simulations calculate $q$ without rounding. The strategy card uses a table of whole numbers
+instead, and its advanced level wins 31.5\% against $\rho$ with four players, 0.6 points less.
+
+\begin{table}[t]
+\caption{Gain of $\sigma$ from a count, against $\rho$. Numbers that are not counted are assumed to have gone at their usual
+rate. Four million games per seat on new deals, $\pm0.03$.\capmark{S}}\label{tab:counting}
+\centering\footnotesize
+\begin{tabular}{@{}lcr@{}}
+\toprule
+What is counted & Counters & Gain \\
+\midrule
+Cards on the table only             & 0  & $+0.06$ \\
+12s                                 & 1  & $+0.33$ \\
+11s and 12s                         & 2  & $+0.61$ \\
+10s, 11s and 12s                    & 3  & $+0.85$ \\
+8s to 12s                           & 5  & $+1.23$ \\
+Every card                          & -- & $+1.69$ \\
+\midrule
+One count of 9s to 12s              & 1  & $+0.13$ \\
+Sum of the face values              & 1  & $+0.22$ \\
+$+1$ for 10s to 12s, $-1$ for 0s to 6s & 1 & $+0.25$ \\
+9s to 10s, and 11s to 12s           & 2  & $+0.43$ \\
+7s to 8s, 9s to 10s, and 11s to 12s & 3  & $+0.59$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Only copies of a number that the player holds are dangerous, so exact counts of the highest numbers beat any running total
+(\cref{tab:counting}). Counting the 10s, 11s and 12s gains 1.01, 0.91 and 0.90 points with three, six and eight players, but only 0.39 with two.\claim{S}
+
+\subsection{A chart for the end of the game}\label{sec:chart}
+
+\begin{table}[t]
+\caption{A chart for the end: the change of the thresholds once a total reaches 150, by the banked total of the player (rows) and the
+highest opposing total (columns). Tuned for the advanced rules with four players.\capmark{S}}\label{tab:chart}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $<150$ & 150--169 & 170--189 & 190--199 & $\ge200$ \\
+\midrule
+$<140$    & $-4$  & $+1$ & $+4$ & $+6$ & $+20$ \\
+140--159  & $-4$  & $-1$ & $0$  & $+2$ & $+20$ \\
+160--179  & $-8$  & $-3$ & $+6$ & $+3$ & $-6$ \\
+$\ge180$  & $-11$ & $-6$ & $-6$ & $-6$ & $-3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A small chart captures part of what $\pi$ does near the end (\cref{tab:chart}). On new deals it adds 0.42 to 0.70 points to $\sigma$ against
+$\rho$, for two to eight players, and 0.35 to 0.52 against $\sigma$. To the advanced rules it adds 0.14 to 0.26 and at most 0.1.\claim{S} With the chart, the changes of 3 points no longer apply once a total reaches 150.
+
+\subsection{Ideas from published strategies}\label{sec:ideas}
+
+Two ideas from \cref{sec:published} improve $\sigma$ a little. FlipSevenSim \citep{relentless26} raises its threshold once an opponent has banked
+160. If $\sigma$ raises each threshold by~4 then, it gains 0.16 to 0.23 points against $\rho$ and 0.28 to 0.38 against itself, with two, three, four and
+six players.\claim[sim others --part late]{S} Van den Ende \citep{vandenende26} raises the threshold by a tenth of the gap between the player's banked total
+and the highest opposing one, and lowers it by as much when ahead. Half of that slope gains $\sigma$ 0.53 points with two players, 0.38 with three and 0.14
+with four against $\rho$, and nothing with six. For one threshold of 25 without end rules the full slope gains 1.0 point with four players.\claim[sim others --part
+blends]{S} The end rules of $\sigma$ already have most of this effect.
+
+The chart of \cref{tab:chart} contains the first idea, so the two together gain nothing more. We left $\sigma$ as it is. A player who wants one more
+rule, and no chart, can add this one: \emph{once an opponent has banked 160, raise every threshold by~4}.
+
+\subsection{The gap of the advanced rules}
+
+With four players the advanced rules are 2.4 points behind $\pi$. Trees fitted to the decisions of $\pi$ add nothing if their input is only the
+table ($-0.18$ to $+0.01$ with 2 to 14 leaves). With the exact probability of a duplicate they add 0.13 points with 3 leaves and 0.77 with
+20.\claim{S} Three rules that we tried by hand add 0.03 to 0.11. Beyond this chart we therefore know of no further simple rule
+that helps without a count of the whole deck.
+
+As a check without $\pi$, we tried every option at every decision of 4000 games in 2000 continuations each. The gains of the best
+options, one decision at a time, add up to 4.6 points per game for the simple rules, 4.0 for $\sigma$ and 3.2 for the advanced
+rules, $\pm0.3$.\claim{S} They are spread over many decisions, each worth little.

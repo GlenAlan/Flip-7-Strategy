@@ -1,0 +1,67 @@
+Other counts, 4 players, one seat against 3 x the optimal table (CPU, 2000000 games per seat,
+same deals for every row; the best size of correction re-measured on fresh deals).
+
+Other kinds of count:
+  The heuristic (no count)                         30.75%   +5.75  +/-0.03     8000000
+    + one count of 9-12 (high-card count), 0.25 points per %   30.89%   +5.89  +/-0.03     8000000
+    + one count of 9-12 (high-card count), 0.5 points per %   30.89%   +5.89  +/-0.03     8000000
+    + one count of 9-12 (high-card count), 0.75 points per %   30.80%   +5.80  +/-0.03     8000000
+    + one count of 9-12 (high-card count), 1 points per %   30.66%   +5.66  +/-0.03     8000000
+    + one weighted total, face values, 0.25 points per %   30.93%   +5.93  +/-0.03     8000000
+    + one weighted total, face values, 0.5 points per %   30.94%   +5.94  +/-0.03     8000000
+    + one weighted total, face values, 0.75 points per %   30.84%   +5.84  +/-0.03     8000000
+    + one weighted total, face values, 1 points per %   30.68%   +5.68  +/-0.03     8000000
+    + one weighted total, hi-lo (+1 for 10-12, -1 for 0-6), 0.25 points per %   30.95%   +5.95  +/-0.03     8000000
+    + one weighted total, hi-lo (+1 for 10-12, -1 for 0-6), 0.5 points per %   30.97%   +5.97  +/-0.03     8000000
+    + one weighted total, hi-lo (+1 for 10-12, -1 for 0-6), 0.75 points per %   30.89%   +5.89  +/-0.03     8000000
+    + one weighted total, hi-lo (+1 for 10-12, -1 for 0-6), 1 points per %   30.73%   +5.73  +/-0.03     8000000
+    + two counts, 9-10 and 11-12, 0.25 points per %   31.11%   +6.11  +/-0.03     8000000
+    + two counts, 9-10 and 11-12, 0.5 points per %   31.18%   +6.18  +/-0.03     8000000
+    + two counts, 9-10 and 11-12, 0.75 points per %   31.06%   +6.06  +/-0.03     8000000
+    + two counts, 9-10 and 11-12, 1 points per %   30.86%   +5.86  +/-0.03     8000000
+    + three counts, 7-8, 9-10 and 11-12, 0.25 points per %   31.25%   +6.25  +/-0.03     8000000
+    + three counts, 7-8, 9-10 and 11-12, 0.5 points per %   31.32%   +6.32  +/-0.03     8000000
+    + three counts, 7-8, 9-10 and 11-12, 0.75 points per %   31.19%   +6.19  +/-0.03     8000000
+    + three counts, 7-8, 9-10 and 11-12, 1 points per %   30.95%   +5.95  +/-0.03     8000000
+    + three counts, 10, 11 and 12, 0.25 points per %   31.46%   +6.46  +/-0.03     8000000
+    + three counts, 10, 11 and 12, 0.5 points per %   31.59%   +6.59  +/-0.03     8000000
+    + three counts, 10, 11 and 12, 0.75 points per %   31.48%   +6.48  +/-0.03     8000000
+    + three counts, 10, 11 and 12, 1 points per %   31.24%   +6.24  +/-0.03     8000000
+  On fresh deals (4000000 games per seat): The heuristic 30.75%
+    one count of 9-12 (high-card count) (0.5 per %): 30.89%, +0.13 points
+    one weighted total, face values (0.5 per %): 30.97%, +0.22 points
+    one weighted total, hi-lo (+1 for 10-12, -1 for 0-6) (0.5 per %): 31.00%, +0.25 points
+    two counts, 9-10 and 11-12 (0.5 per %): 31.19%, +0.43 points
+    three counts, 7-8, 9-10 and 11-12 (0.5 per %): 31.34%, +0.59 points
+    three counts, 10, 11 and 12 (0.5 per %): 31.60%, +0.85 points
+  (164s)
+
+Counts of single numbers:
+  The heuristic (no count)                         30.75%   +5.75  +/-0.03     8000000
+    + table count, 0.25 points per %               30.82%   +5.82  +/-0.03     8000000
+    + table count, 0.5 points per %                30.83%   +5.83  +/-0.03     8000000
+    + table count, 0.75 points per %               30.79%   +5.79  +/-0.03     8000000
+    + table count, 1 points per %                  30.70%   +5.70  +/-0.03     8000000
+    + 12 count, 0.25 points per %                  31.01%   +6.01  +/-0.03     8000000
+    + 12 count, 0.5 points per %                   31.07%   +6.07  +/-0.03     8000000
+    + 12 count, 0.75 points per %                  31.02%   +6.02  +/-0.03     8000000
+    + 12 count, 1 points per %                     30.89%   +5.89  +/-0.03     8000000
+    + 10-12 count, 0.25 points per %               31.46%   +6.46  +/-0.03     8000000
+    + 10-12 count, 0.5 points per %                31.59%   +6.59  +/-0.03     8000000
+    + 10-12 count, 0.75 points per %               31.48%   +6.48  +/-0.03     8000000
+    + 10-12 count, 1 points per %                  31.24%   +6.24  +/-0.03     8000000
+    + 8-12 count, 0.25 points per %                31.77%   +6.77  +/-0.03     8000000
+    + 8-12 count, 0.5 points per %                 31.99%   +6.99  +/-0.03     8000000
+    + 8-12 count, 0.75 points per %                31.82%   +6.82  +/-0.03     8000000
+    + 8-12 count, 1 points per %                   31.53%   +6.53  +/-0.03     8000000
+    + full count, 0.25 points per %                32.16%   +7.16  +/-0.03     8000000
+    + full count, 0.5 points per %                 32.44%   +7.44  +/-0.03     8000000
+    + full count, 0.75 points per %                32.27%   +7.27  +/-0.03     8000000
+    + full count, 1 points per %                   31.92%   +6.92  +/-0.03     8000000
+  On fresh deals (4000000 games per seat): The heuristic 30.75%
+    table count (0.5 per %): 30.82%, +0.06 points
+    12 count (0.5 per %): 31.08%, +0.33 points
+    10-12 count (0.5 per %): 31.60%, +0.85 points
+    8-12 count (0.5 per %): 31.99%, +1.23 points
+    full count (0.5 per %): 32.44%, +1.69 points
+  (99s)

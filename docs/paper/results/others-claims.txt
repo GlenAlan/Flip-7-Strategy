@@ -1,0 +1,14 @@
+Results reported by the authors, and the same matches here (400000 games per seat)
+FlipSevenSim (no Freeze in the deck, another round after a tie): against a table of its simple rule
+  2 players: table rule 54.24, here 54.22; fully tuned 54.58, here 54.61
+  3 players: table rule 37.49, here 37.44; fully tuned 37.33, here 37.31
+  4 players: table rule 28.70, here 28.68; fully tuned 28.53, here 28.55
+  5 players: table rule 23.22, here 23.21; fully tuned 23.13, here 23.17
+  6 players: table rule 19.68, here 19.75; fully tuned 19.86, here 19.86
+Murch, two players: one card ahead 50.4, here 50.59
+Murch, 4 players, half of each: risk 25% 25.6, here 25.60
+Murch, 6 players, half of each: risk 25% 17.4, here 17.41
+strategy-lab, four players (their standard errors are 1.4; they deal no first card)
+  count-targets  against the first three line-ups, here 32.95, 35.05, 29.33
+  count-ev       against the first three line-ups, here 32.14, 33.91, 28.52
+  bank-four      against the first three line-ups, here 22.00, 23.60, 19.24

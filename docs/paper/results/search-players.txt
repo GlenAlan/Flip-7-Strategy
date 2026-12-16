@@ -1,0 +1,382 @@
+===== players 2 search =====
+Tuning rules against 1 x Optimal table (1000000 games per seat per candidate)
+  start  53.727%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  done in 3.3s: stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       52.15%   +2.15  +/-0.03     8000000  GPU
+  Tuned                                            53.70%   +3.70  +/-0.03     8000000  GPU
+  Optimal table (the field itself)                 49.98%   -0.02  +/-0.03     8000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  50.042%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 50.072%  stay_at[4] -> stay_at=13,25,25,26,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 50.150%  endgame -> stay_at=13,25,25,26,27,36 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 50.730%  self_flip -> stay_at=13,25,25,26,27,36 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 2 50.751%  stay_at[2] -> stay_at=13,23,25,26,27,36 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 2 50.781%  stay_at[4] -> stay_at=13,23,25,25,27,36 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 2 50.803%  stay_at[6] -> stay_at=13,23,25,25,27,34 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  best response 2: field plays stay_at=13,23,25,25,27,34 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  start  50.013%  stay_at=13,23,25,25,27,34 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  fixed point: no profitable deviation found
+  round 1: 50.80% against the previous round's rules: stay_at=13,23,25,25,27,34 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  round 2: 50.01% against the previous round's rules: stay_at=13,23,25,25,27,34 sc_hit=1 endgame=0 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+
+saved tuned rules to sim-cache\v4\p2
+===== players 2 compare =====
+
+2 players. Each strategy plays one seat, rotated through every seat, against 1 x Optimal table with sensible targets.
+Fair share 50.00%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  3.69%  -46.31  +/-0.03     2000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      52.10%   +2.10  +/-0.07     2000000  GPU
+  Optimal table, random targets                    43.40%   -6.60  +/-0.07     2000000  GPU
+  Optimal table (= the field)                      49.97%   -0.03  +/-0.07     2000000  GPU
+  Win-aware tables                                 52.37%   +2.37  +/-0.07     2000000  GPU
+  Card-counting thresholds                         52.80%   +2.80  +/-0.07     2000000  GPU
+  Tuned rules (stay [25, 25, 25, 27, 36])          53.70%   +3.70  +/-0.07     2000000  GPU
+  Tuned rules, self Flip Three: never              52.97%   +2.97  +/-0.07     2000000  GPU
+  Tuned rules, self Flip Three: no-numbers         53.65%   +3.65  +/-0.07     2000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           53.69%   +3.69  +/-0.07     2000000  GPU
+  Tuned rules, endgame lead 0                      52.80%   +2.80  +/-0.07     2000000  GPU
+  Tuned rules, endgame lead 10                     53.41%   +3.41  +/-0.07     2000000  GPU
+  Tuned rules, endgame lead 30                     53.65%   +3.65  +/-0.07     2000000  GPU
+  Tuned rules, endgame lead 40                     53.55%   +3.55  +/-0.07     2000000  GPU
+  Tuned rules, adapt -2                            41.36%   -8.64  +/-0.07     2000000  GPU
+  Tuned rules, adapt 1                             53.36%   +3.36  +/-0.07     2000000  GPU
+  Tuned rules, adapt 2                             51.50%   +1.50  +/-0.07     2000000  GPU
+  Tuned rules, adapt 4                             45.07%   -4.93  +/-0.07     2000000  GPU
+  Look-ahead rule, full model                      49.83%   -0.17  +/-0.07     2000000  GPU
+  Look-ahead rule, numbers only (+SC)              49.38%   -0.62  +/-0.07     2000000  GPU
+  Stay at 25 (+SC), no endgame                     49.49%   -0.51  +/-0.07     2000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   49.66%   -0.34  +/-0.07     2000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      51.92%   +1.92  +/-0.07     2000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           51.34%   +1.34  +/-0.07     2000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              52.33%   +2.33  +/-0.07     2000000  GPU
+  Tuned rules, self Flip Three: no-numbers         53.00%   +3.00  +/-0.07     2000000  GPU
+  Tuned rules, self Flip Three: cost<1             53.06%   +3.06  +/-0.07     2000000  GPU
+===== players 3 search =====
+Tuning rules against 2 x Optimal table (1000000 games per seat per candidate)
+  start  37.784%  stay_at=13,25,27,27,29,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 37.806%  stay_at[6] -> stay_at=13,25,27,27,29,38 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  done in 22.4s: stay_at=13,25,27,27,29,38 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       36.13%   +2.80  +/-0.03    12000000  GPU
+  Tuned                                            37.76%   +4.43  +/-0.03    12000000  GPU
+  Optimal table (the field itself)                 33.30%   -0.03  +/-0.03    12000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  33.366%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 33.513%  stay_at[3] -> stay_at=13,25,27,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 33.675%  stay_at[4] -> stay_at=13,25,27,27,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 33.716%  stay_at[5] -> stay_at=13,25,27,27,29,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 33.754%  stay_at[6] -> stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 33.957%  self_flip -> stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 35.534%  endgame lead -> stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  best response 2: field plays stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  start  33.342%  stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 33.362%  flip three target -> stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,leader,trailing self_flip=cost<0.5
+  round 1: 35.53% against the previous round's rules: stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  round 2: 33.36% against the previous round's rules: stay_at=13,25,27,27,29,40 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 targets=leader,leader,trailing self_flip=cost<0.5
+
+saved tuned rules to sim-cache\v4\p3
+===== players 3 compare =====
+
+3 players. Each strategy plays one seat, rotated through every seat, against 2 x Optimal table with sensible targets.
+Fair share 33.33%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.95%  -32.39  +/-0.01     3000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      36.18%   +2.84  +/-0.05     3000000  GPU
+  Optimal table, random targets                    28.48%   -4.86  +/-0.05     3000000  GPU
+  Optimal table (= the field)                      33.35%   +0.02  +/-0.05     3000000  GPU
+  Win-aware tables                                 36.29%   +2.95  +/-0.05     3000000  GPU
+  Card-counting thresholds                         37.52%   +4.18  +/-0.05     3000000  GPU
+  Tuned rules (stay [25, 27, 27, 29, 38])          37.80%   +4.46  +/-0.05     3000000  GPU
+  Tuned rules, self Flip Three: never              37.42%   +4.09  +/-0.05     3000000  GPU
+  Tuned rules, self Flip Three: no-numbers         37.76%   +4.43  +/-0.05     3000000  GPU
+  Tuned rules, endgame lead 0                      36.89%   +3.56  +/-0.05     3000000  GPU
+  Tuned rules, endgame lead 10                     37.54%   +4.21  +/-0.05     3000000  GPU
+  Tuned rules, endgame lead 30                     37.67%   +4.33  +/-0.05     3000000  GPU
+  Tuned rules, endgame lead 40                     37.48%   +4.15  +/-0.05     3000000  GPU
+  Tuned rules, adapt -2                            24.12%   -9.21  +/-0.05     3000000  GPU
+  Tuned rules, adapt 1                             37.58%   +4.25  +/-0.05     3000000  GPU
+  Tuned rules, adapt 2                             35.95%   +2.61  +/-0.05     3000000  GPU
+  Tuned rules, adapt 4                             30.11%   -3.22  +/-0.05     3000000  GPU
+  Look-ahead rule, full model                      32.90%   -0.43  +/-0.05     3000000  GPU
+  Look-ahead rule, numbers only (+SC)              32.47%   -0.86  +/-0.05     3000000  GPU
+  Stay at 25 (+SC), no endgame                     33.15%   -0.19  +/-0.05     3000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   33.02%   -0.32  +/-0.05     3000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      35.64%   +2.31  +/-0.05     3000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           36.43%   +3.09  +/-0.05     3000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              37.09%   +3.76  +/-0.05     3000000  GPU
+  Tuned rules, self Flip Three: no-numbers         37.45%   +4.12  +/-0.05     3000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           37.50%   +4.16  +/-0.05     3000000  GPU
+===== players 5 search =====
+Tuning rules against 4 x Optimal table (1000000 games per seat per candidate)
+  start  24.825%  stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  done in 31.4s: stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       23.05%   +3.05  +/-0.02    20000000  GPU
+  Tuned                                            24.85%   +4.85  +/-0.02    20000000  GPU
+  Optimal table (the field itself)                 19.99%   -0.01  +/-0.02    20000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  20.012%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 20.309%  stay_at[3] -> stay_at=13,25,29,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 20.636%  stay_at[4] -> stay_at=13,25,29,29,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 20.744%  stay_at[5] -> stay_at=13,25,29,29,31,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 20.873%  stay_at[6] -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 20.935%  self_flip -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  pass 1 22.061%  endgame lead -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  pass 2 22.138%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  pass 2 22.160%  stay_at[6] -> stay_at=13,25,28,29,31,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  best response 2: field plays stay_at=13,25,28,29,31,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  start  19.953%  stay_at=13,25,28,29,31,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  pass 1 19.985%  stay_at[5] -> stay_at=13,25,28,29,32,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  pass 1 20.007%  flip three target -> stay_at=13,25,28,29,32,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,leader,trailing self_flip=cost<1
+  round 1: 22.16% against the previous round's rules: stay_at=13,25,28,29,31,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  round 2: 20.01% against the previous round's rules: stay_at=13,25,28,29,32,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,leader,trailing self_flip=cost<1
+
+saved tuned rules to sim-cache\v4\p5
+===== players 5 compare =====
+
+5 players. Each strategy plays one seat, rotated through every seat, against 4 x Optimal table with sensible targets.
+Fair share 20.00%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.29%  -19.71  +/-0.00     5000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      23.08%   +3.08  +/-0.04     5000000  GPU
+  Optimal table, random targets                    17.36%   -2.64  +/-0.03     5000000  GPU
+  Optimal table (= the field)                      20.01%   +0.01  +/-0.04     5000000  GPU
+  Win-aware tables                                 23.56%   +3.56  +/-0.04     5000000  GPU
+  Card-counting thresholds                         23.54%   +3.54  +/-0.04     5000000  GPU
+  Tuned rules (stay [25, 27, 29, 31, 40])          24.85%   +4.85  +/-0.04     5000000  GPU
+  Tuned rules, self Flip Three: never              24.69%   +4.69  +/-0.04     5000000  GPU
+  Tuned rules, self Flip Three: no-numbers         24.83%   +4.83  +/-0.04     5000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           24.84%   +4.84  +/-0.04     5000000  GPU
+  Tuned rules, endgame lead 0                      24.14%   +4.14  +/-0.04     5000000  GPU
+  Tuned rules, endgame lead 10                     24.71%   +4.71  +/-0.04     5000000  GPU
+  Tuned rules, endgame lead 30                     24.69%   +4.69  +/-0.04     5000000  GPU
+  Tuned rules, endgame lead 40                     24.49%   +4.49  +/-0.04     5000000  GPU
+  Tuned rules, adapt -2                            12.51%   -7.49  +/-0.03     5000000  GPU
+  Tuned rules, adapt 1                             24.66%   +4.66  +/-0.04     5000000  GPU
+  Tuned rules, adapt 2                             23.21%   +3.21  +/-0.04     5000000  GPU
+  Tuned rules, adapt 4                             18.39%   -1.61  +/-0.03     5000000  GPU
+  Look-ahead rule, full model                      19.44%   -0.56  +/-0.03     5000000  GPU
+  Look-ahead rule, numbers only (+SC)              19.08%   -0.92  +/-0.03     5000000  GPU
+  Stay at 25 (+SC), no endgame                     20.02%   +0.02  +/-0.04     5000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   19.77%   -0.23  +/-0.03     5000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      22.49%   +2.49  +/-0.04     5000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           23.99%   +3.99  +/-0.04     5000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              24.61%   +4.61  +/-0.04     5000000  GPU
+  Tuned rules, self Flip Three: no-numbers         24.78%   +4.78  +/-0.04     5000000  GPU
+  Tuned rules, self Flip Three: cost<1             24.81%   +4.81  +/-0.04     5000000  GPU
+===== players 6 search =====
+Tuning rules against 5 x Optimal table (1000000 games per seat per candidate)
+  start  21.452%  stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 21.475%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  done in 100.0s: stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       19.68%   +3.01  +/-0.02    24000000  GPU
+  Tuned                                            21.46%   +4.79  +/-0.02    24000000  GPU
+  Optimal table (the field itself)                 16.67%   +0.01  +/-0.01    24000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  16.676%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.044%  stay_at[3] -> stay_at=13,25,29,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.379%  stay_at[4] -> stay_at=13,25,29,29,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.506%  stay_at[5] -> stay_at=13,25,29,29,31,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.641%  stay_at[6] -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 18.621%  endgame lead -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 18.665%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 18.689%  stay_at[5] -> stay_at=13,25,28,29,33,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 18.728%  stay_at[6] -> stay_at=13,25,28,29,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  best response 2: field plays stay_at=13,25,28,29,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  16.645%  stay_at=13,25,28,29,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 16.685%  stay_at[4] -> stay_at=13,25,28,30,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 16.783%  self_flip -> stay_at=13,25,28,30,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+  round 1: 18.73% against the previous round's rules: stay_at=13,25,28,29,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  round 2: 16.78% against the previous round's rules: stay_at=13,25,28,30,33,42 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<1
+
+saved tuned rules to sim-cache\v4\p6
+===== players 6 compare =====
+
+6 players. Each strategy plays one seat, rotated through every seat, against 5 x Optimal table with sensible targets.
+Fair share 16.67%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.21%  -16.46  +/-0.00     6000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      19.73%   +3.06  +/-0.03     6000000  GPU
+  Optimal table, random targets                    14.59%   -2.08  +/-0.03     6000000  GPU
+  Optimal table (= the field)                      16.71%   +0.04  +/-0.03     6000000  GPU
+  Win-aware tables                                 20.37%   +3.71  +/-0.03     6000000  GPU
+  Card-counting thresholds                         20.55%   +3.89  +/-0.03     6000000  GPU
+  Tuned rules (stay [25, 28, 29, 31, 40])          21.47%   +4.81  +/-0.03     6000000  GPU
+  Tuned rules, self Flip Three: never              21.36%   +4.70  +/-0.03     6000000  GPU
+  Tuned rules, self Flip Three: no-numbers         21.46%   +4.80  +/-0.03     6000000  GPU
+  Tuned rules, endgame lead 0                      20.88%   +4.21  +/-0.03     6000000  GPU
+  Tuned rules, endgame lead 10                     21.38%   +4.71  +/-0.03     6000000  GPU
+  Tuned rules, endgame lead 30                     21.31%   +4.64  +/-0.03     6000000  GPU
+  Tuned rules, endgame lead 40                     21.11%   +4.44  +/-0.03     6000000  GPU
+  Tuned rules, adapt -2                            10.10%   -6.57  +/-0.02     6000000  GPU
+  Tuned rules, adapt 1                             21.22%   +4.55  +/-0.03     6000000  GPU
+  Tuned rules, adapt 2                             19.99%   +3.32  +/-0.03     6000000  GPU
+  Tuned rules, adapt 4                             15.97%   -0.69  +/-0.03     6000000  GPU
+  Look-ahead rule, full model                      16.11%   -0.55  +/-0.03     6000000  GPU
+  Look-ahead rule, numbers only (+SC)              15.81%   -0.86  +/-0.03     6000000  GPU
+  Stay at 25 (+SC), no endgame                     16.72%   +0.05  +/-0.03     6000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   16.46%   -0.20  +/-0.03     6000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      19.18%   +2.51  +/-0.03     6000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           20.71%   +4.05  +/-0.03     6000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              21.33%   +4.66  +/-0.03     6000000  GPU
+  Tuned rules, self Flip Three: no-numbers         21.47%   +4.80  +/-0.03     6000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           21.48%   +4.81  +/-0.03     6000000  GPU
+===== players 7 search =====
+Tuning rules against 6 x Optimal table (1000000 games per seat per candidate)
+  start  18.892%  stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  pass 1 18.937%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  pass 1 18.969%  stay_at[6] -> stay_at=13,25,28,29,31,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  pass 2 19.001%  stay_at[5] -> stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  done in 153.0s: stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       17.25%   +2.96  +/-0.01    28000000  GPU
+  Tuned                                            18.99%   +4.70  +/-0.01    28000000  GPU
+  Optimal table (the field itself)                 14.28%   -0.01  +/-0.01    28000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  14.260%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 14.624%  stay_at[3] -> stay_at=13,25,29,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 14.947%  stay_at[4] -> stay_at=13,25,29,29,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 15.087%  stay_at[5] -> stay_at=13,25,29,29,31,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 15.216%  stay_at[6] -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 15.261%  self_flip -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  pass 1 16.101%  endgame lead -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  pass 2 16.125%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  pass 2 16.171%  stay_at[5] -> stay_at=13,25,28,29,33,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  pass 2 16.238%  stay_at[6] -> stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  pass 3 16.262%  stay_at[4] -> stay_at=13,25,28,30,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  best response 2: field plays stay_at=13,25,28,30,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  start  14.270%  stay_at=13,25,28,30,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  fixed point: no profitable deviation found
+  round 1: 16.26% against the previous round's rules: stay_at=13,25,28,30,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  round 2: 14.27% against the previous round's rules: stay_at=13,25,28,30,33,44 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+
+saved tuned rules to sim-cache\v4\p7
+===== players 7 compare =====
+
+7 players. Each strategy plays one seat, rotated through every seat, against 6 x Optimal table with sensible targets.
+Fair share 14.29%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.17%  -14.11  +/-0.00     7000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      17.25%   +2.97  +/-0.03     7000000  GPU
+  Optimal table, random targets                    12.65%   -1.63  +/-0.02     7000000  GPU
+  Optimal table (= the field)                      14.29%   +0.01  +/-0.03     7000000  GPU
+  Win-aware tables                                 17.92%   +3.63  +/-0.03     7000000  GPU
+  Card-counting thresholds                         17.87%   +3.58  +/-0.03     7000000  GPU
+  Tuned rules (stay [25, 28, 29, 33, 44])          18.95%   +4.67  +/-0.03     7000000  GPU
+  Tuned rules, self Flip Three: never              18.86%   +4.58  +/-0.03     7000000  GPU
+  Tuned rules, self Flip Three: no-numbers         18.95%   +4.66  +/-0.03     7000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           18.96%   +4.68  +/-0.03     7000000  GPU
+  Tuned rules, endgame lead 0                      18.44%   +4.15  +/-0.03     7000000  GPU
+  Tuned rules, endgame lead 10                     18.88%   +4.60  +/-0.03     7000000  GPU
+  Tuned rules, endgame lead 20                     18.95%   +4.66  +/-0.03     7000000  GPU
+  Tuned rules, endgame lead 30                     18.78%   +4.49  +/-0.03     7000000  GPU
+  Tuned rules, endgame lead 40                     18.59%   +4.30  +/-0.03     7000000  GPU
+  Tuned rules, adapt -2                             8.49%   -5.79  +/-0.02     7000000  GPU
+  Tuned rules, adapt 1                             18.58%   +4.30  +/-0.03     7000000  GPU
+  Tuned rules, adapt 2                             17.15%   +2.86  +/-0.03     7000000  GPU
+  Tuned rules, adapt 4                             13.16%   -1.13  +/-0.03     7000000  GPU
+  Look-ahead rule, full model                      13.74%   -0.55  +/-0.03     7000000  GPU
+  Look-ahead rule, numbers only (+SC)              13.48%   -0.81  +/-0.03     7000000  GPU
+  Stay at 25 (+SC), no endgame                     14.32%   +0.03  +/-0.03     7000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   14.09%   -0.19  +/-0.03     7000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      16.78%   +2.49  +/-0.03     7000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           18.25%   +3.97  +/-0.03     7000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              18.87%   +4.59  +/-0.03     7000000  GPU
+  Tuned rules, self Flip Three: no-numbers         18.97%   +4.68  +/-0.03     7000000  GPU
+  Tuned rules, self Flip Three: cost<2             18.98%   +4.69  +/-0.03     7000000  GPU
+===== players 8 search =====
+Tuning rules against 7 x Optimal table (1000000 games per seat per candidate)
+  start  16.887%  stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 16.921%  stay_at[3] -> stay_at=13,25,28,29,31,40 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 16.951%  stay_at[5] -> stay_at=13,25,28,29,33,40 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.011%  stay_at[6] -> stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 17.064%  self_flip -> stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+  done in 172.8s: stay_at=13,25,28,29,33,44 sc_hit=1 endgame=1 lead=15 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.25
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       15.39%   +2.89  +/-0.01    32000000  GPU
+  Tuned                                            17.04%   +4.54  +/-0.01    32000000  GPU
+  Optimal table (the field itself)                 12.50%   -0.00  +/-0.01    32000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  12.488%  stay_at=13,25,25,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 12.858%  stay_at[3] -> stay_at=13,25,29,25,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 13.190%  stay_at[4] -> stay_at=13,25,29,29,27,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 13.305%  stay_at[5] -> stay_at=13,25,29,29,31,36 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 13.441%  stay_at[6] -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 14.176%  endgame lead -> stay_at=13,25,29,29,31,40 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 14.206%  stay_at[4] -> stay_at=13,25,29,30,31,40 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 14.263%  stay_at[5] -> stay_at=13,25,29,30,33,40 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 2 14.342%  stay_at[6] -> stay_at=13,25,29,30,33,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  best response 2: field plays stay_at=13,25,29,30,33,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  12.494%  stay_at=13,25,29,30,33,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 12.604%  self_flip -> stay_at=13,25,29,30,33,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  pass 2 12.628%  stay_at[5] -> stay_at=13,25,29,30,35,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+  round 1: 14.34% against the previous round's rules: stay_at=13,25,29,30,33,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=never
+  round 2: 12.63% against the previous round's rules: stay_at=13,25,29,30,35,44 sc_hit=1 endgame=1 lead=25 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<2
+
+saved tuned rules to sim-cache\v4\p8
+===== players 8 compare =====
+
+8 players. Each strategy plays one seat, rotated through every seat, against 7 x Optimal table with sensible targets.
+Fair share 12.50%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.14%  -12.36  +/-0.00     8000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      15.40%   +2.90  +/-0.03     8000000  GPU
+  Optimal table, random targets                    11.16%   -1.34  +/-0.02     8000000  GPU
+  Optimal table (= the field)                      12.49%   -0.01  +/-0.02     8000000  GPU
+  Win-aware tables                                 16.18%   +3.68  +/-0.03     8000000  GPU
+  Card-counting thresholds                         16.36%   +3.86  +/-0.03     8000000  GPU
+  Tuned rules (stay [25, 28, 29, 33, 44])          17.05%   +4.55  +/-0.03     8000000  GPU
+  Tuned rules, self Flip Three: never              16.98%   +4.48  +/-0.03     8000000  GPU
+  Tuned rules, self Flip Three: no-numbers         17.04%   +4.54  +/-0.03     8000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           17.05%   +4.55  +/-0.03     8000000  GPU
+  Tuned rules, endgame lead 0                      16.58%   +4.08  +/-0.03     8000000  GPU
+  Tuned rules, endgame lead 10                     16.99%   +4.49  +/-0.03     8000000  GPU
+  Tuned rules, endgame lead 20                     17.03%   +4.53  +/-0.03     8000000  GPU
+  Tuned rules, endgame lead 30                     16.88%   +4.38  +/-0.03     8000000  GPU
+  Tuned rules, endgame lead 40                     16.70%   +4.20  +/-0.03     8000000  GPU
+  Tuned rules, adapt -2                             7.20%   -5.30  +/-0.02     8000000  GPU
+  Tuned rules, adapt 1                             16.76%   +4.26  +/-0.03     8000000  GPU
+  Tuned rules, adapt 2                             15.49%   +2.99  +/-0.03     8000000  GPU
+  Tuned rules, adapt 4                             11.96%   -0.54  +/-0.02     8000000  GPU
+  Look-ahead rule, full model                      11.97%   -0.53  +/-0.02     8000000  GPU
+  Look-ahead rule, numbers only (+SC)              11.74%   -0.76  +/-0.02     8000000  GPU
+  Stay at 25 (+SC), no endgame                     12.57%   +0.07  +/-0.02     8000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   12.33%   -0.17  +/-0.02     8000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      14.94%   +2.44  +/-0.02     8000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           16.35%   +3.85  +/-0.03     8000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              17.01%   +4.51  +/-0.03     8000000  GPU
+  Tuned rules, self Flip Three: no-numbers         17.08%   +4.58  +/-0.03     8000000  GPU
+  Tuned rules, self Flip Three: cost<0.25          17.09%   +4.59  +/-0.03     8000000  GPU

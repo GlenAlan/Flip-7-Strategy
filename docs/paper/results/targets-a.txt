@@ -1,0 +1,86 @@
+4 players: other targets on top of the advanced level, gain in points (CPU, 400000 games per seat, the same deals)
+                                                                         round-optimal  the card with E3
+  the advanced level                                                            31.81%            26.05%
+  Freeze: banked total +0.5 x points in front                            +0.06 +/-0.01     +0.05 +/-0.01
+  Freeze: banked total +0 x points in front                              +0.21 +/-0.03     +0.14 +/-0.03
+  Freeze: banked total -0.5 x points in front                            +0.33 +/-0.04     +0.21 +/-0.04
+  Freeze: banked total -1 x points in front                              +0.35 +/-0.04     +0.23 +/-0.04
+  Freeze: banked total -1.5 x points in front                            +0.37 +/-0.04     +0.25 +/-0.04
+  Freeze: banked total -2 x points in front                              +0.37 +/-0.04     +0.27 +/-0.04
+  Freeze: banked total -3 x points in front                              +0.38 +/-0.04     +0.27 +/-0.04
+  Freeze: the highest banked total among those with under 10 in front     +0.18 +/-0.04     +0.12 +/-0.04
+  Freeze: the highest banked total among those with under 15 in front     +0.24 +/-0.04     +0.17 +/-0.04
+  Freeze: the highest banked total among those with under 20 in front     +0.26 +/-0.04     +0.17 +/-0.04
+  Freeze: the highest banked total among those with under 25 in front     +0.25 +/-0.04     +0.16 +/-0.03
+  Freeze: the leader among those with under 15 in front                  +0.13 +/-0.03     +0.09 +/-0.03
+  Freeze: the leader among those with under 25 in front                  +0.08 +/-0.02     +0.05 +/-0.02
+  Freeze: the fewest points in front                                     -0.44 +/-0.05     -0.39 +/-0.05
+  Freeze: the lowest sum of numbers                                      -0.40 +/-0.05     -0.35 +/-0.05
+  Freeze: banked total - points in front, a Second Chance counts as 10 more     +0.39 +/-0.04     +0.27 +/-0.04
+  Freeze: banked total - points in front, a Second Chance counts as 20 more     +0.42 +/-0.04     +0.29 +/-0.04
+  Freeze: banked total - points in front, a Second Chance counts as 30 more     +0.43 +/-0.04     +0.29 +/-0.04
+  Freeze: banked total - points in front, nobody it takes to 200         +0.33 +/-0.04     +0.20 +/-0.04
+  Freeze: banked total - points in front, but first whoever has 180 banked     +0.35 +/-0.04     +0.23 +/-0.04
+  Freeze: the leader, but nobody it takes to 200                         -0.01 +/-0.01     -0.02 +/-0.01
+  Freeze: the leader, a Second Chance counts as 10 more                  +0.07 +/-0.01     +0.05 +/-0.01
+  Freeze: the leader, a Second Chance counts as 25 more                  +0.15 +/-0.02     +0.12 +/-0.02
+  Flip Three: points in front + 0.1 x banked total                       +0.01 +/-0.02     +0.03 +/-0.02
+  Flip Three: points in front + 0.25 x banked total                      -0.01 +/-0.03     +0.02 +/-0.03
+  Flip Three: points in front + 0.5 x banked total                       -0.01 +/-0.04     +0.02 +/-0.03
+  Flip Three: points in front + 1 x banked total                         -0.03 +/-0.04     +0.01 +/-0.04
+  Flip Three: the highest sum of numbers                                 -0.01 +/-0.02     -0.01 +/-0.02
+  Flip Three: points in front, a Second Chance counts as 10 less         -0.00 +/-0.01     +0.00 +/-0.01
+  Flip Three: points in front, a Second Chance counts as 20 less         +0.00 +/-0.01     +0.00 +/-0.01
+  Flip Three: points in front, a Second Chance counts as 1000 less       +0.00 +/-0.01     +0.01 +/-0.01
+  Flip Three: the leader once they have 140, else points in front        +0.03 +/-0.02     +0.05 +/-0.02
+  Flip Three: the leader once they have 160, else points in front        +0.03 +/-0.02     +0.06 +/-0.02
+  Flip Three: the leader once they have 180, else points in front        +0.04 +/-0.01     +0.03 +/-0.01
+  Flip Three: points in front x (1 + points ahead of you / 25)           +0.03 +/-0.02     +0.02 +/-0.02
+  Flip Three: points in front x (1 + points ahead of you / 50)           +0.03 +/-0.02     +0.03 +/-0.02
+  Flip Three: points in front x (1 + points ahead of you / 100)          +0.03 +/-0.02     +0.03 +/-0.02
+  Flip Three: never on yourself                                          -0.26 +/-0.04     -0.18 +/-0.04
+  Flip Three: yourself with no numbers, unless someone has 10 in front     -0.10 +/-0.03     -0.06 +/-0.03
+  Flip Three: yourself with no numbers, unless someone has 15 in front     -0.00 +/-0.01     -0.01 +/-0.01
+  Flip Three: yourself with no numbers, unless someone has 20 in front     -0.01 +/-0.01     -0.00 +/-0.01
+  Flip Three: yourself with no numbers, unless someone has 25 in front     -0.00 +/-0.01     +0.00 +/-0.01
+  Flip Three: yourself with no numbers, unless someone has 30 in front     -0.00 +/-0.00     +0.00 +/-0.00
+  Flip Three: yourself with no numbers, unless someone has 160           -0.02 +/-0.02     +0.04 +/-0.02
+  Flip Three: yourself with no numbers, unless someone has 180           +0.00 +/-0.01     +0.03 +/-0.01
+  Flip Three: yourself with no numbers, unless someone has 200           +0.00 +/-0.00     +0.01 +/-0.00
+  Flip Three: yourself with no numbers or a Second Chance                +0.03 +/-0.02     +0.04 +/-0.02
+  Flip Three: yourself while your numbers add up to 5 or less            +0.03 +/-0.02     +0.02 +/-0.02
+  Flip Three: yourself while your numbers add up to 8 or less            +0.04 +/-0.03     +0.01 +/-0.03
+  Flip Three: yourself while your numbers add up to 12 or less           -0.01 +/-0.05     -0.03 +/-0.04
+  gift: the lowest banked total                                          +0.00 +/-0.01     -0.00 +/-0.01
+  gift: the fewest points in front                                       -0.04 +/-0.01     -0.03 +/-0.01
+
+those that gain against both, on fresh deals (800000 games per seat):
+                                                                         round-optimal  the card with E3
+  the advanced level                                                            31.79%            26.07%
+  Freeze: banked total +0.5 x points in front                            +0.07 +/-0.01     +0.05 +/-0.01
+  Freeze: banked total +0 x points in front                              +0.21 +/-0.02     +0.18 +/-0.02
+  Freeze: banked total -0.5 x points in front                            +0.31 +/-0.03     +0.26 +/-0.02
+  Freeze: banked total -1 x points in front                              +0.33 +/-0.03     +0.29 +/-0.03
+  Freeze: banked total -1.5 x points in front                            +0.36 +/-0.03     +0.31 +/-0.03
+  Freeze: banked total -2 x points in front                              +0.38 +/-0.03     +0.32 +/-0.03
+  Freeze: banked total -3 x points in front                              +0.39 +/-0.03     +0.34 +/-0.03
+  Freeze: the highest banked total among those with under 10 in front     +0.18 +/-0.03     +0.16 +/-0.03
+  Freeze: the highest banked total among those with under 15 in front     +0.27 +/-0.03     +0.22 +/-0.03
+  Freeze: the highest banked total among those with under 20 in front     +0.27 +/-0.03     +0.23 +/-0.03
+  Freeze: the highest banked total among those with under 25 in front     +0.24 +/-0.02     +0.22 +/-0.02
+  Freeze: the leader among those with under 15 in front                  +0.16 +/-0.02     +0.12 +/-0.02
+  Freeze: the leader among those with under 25 in front                  +0.07 +/-0.02     +0.08 +/-0.02
+  Freeze: banked total - points in front, a Second Chance counts as 10 more     +0.38 +/-0.03     +0.32 +/-0.03
+  Freeze: banked total - points in front, a Second Chance counts as 20 more     +0.40 +/-0.03     +0.34 +/-0.03
+  Freeze: banked total - points in front, a Second Chance counts as 30 more     +0.41 +/-0.03     +0.35 +/-0.03
+  Freeze: banked total - points in front, nobody it takes to 200         +0.30 +/-0.03     +0.27 +/-0.03
+  Freeze: banked total - points in front, but first whoever has 180 banked     +0.33 +/-0.03     +0.29 +/-0.03
+  Freeze: the leader, a Second Chance counts as 10 more                  +0.07 +/-0.01     +0.06 +/-0.01
+  Freeze: the leader, a Second Chance counts as 25 more                  +0.15 +/-0.01     +0.12 +/-0.01
+  Flip Three: the leader once they have 140, else points in front        +0.00 +/-0.02     +0.03 +/-0.02
+  Flip Three: the leader once they have 160, else points in front        +0.01 +/-0.01     +0.04 +/-0.01
+  Flip Three: the leader once they have 180, else points in front        +0.02 +/-0.01     +0.04 +/-0.01
+  Flip Three: points in front x (1 + points ahead of you / 50)           +0.04 +/-0.01     +0.02 +/-0.01
+  Flip Three: points in front x (1 + points ahead of you / 100)          +0.04 +/-0.01     +0.02 +/-0.01
+  Flip Three: yourself with no numbers or a Second Chance                +0.04 +/-0.02     +0.03 +/-0.02
+  (297s)

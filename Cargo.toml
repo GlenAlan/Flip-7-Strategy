@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/engine", "crates/gpu", "crates/solver", "crates/strategies", "crates/cli", "crates/gui", "crates/certify", "crates/races"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+repository = "https://github.com/GlenAlan/Flip-7-Strategy"
+publish = false
+
+[workspace.dependencies]
+sim-engine = { path = "crates/engine" }
+sim-gpu = { path = "crates/gpu" }
+sim-solver = { path = "crates/solver" }
+sim-strategies = { path = "crates/strategies" }
+wgpu = { version = "30.0", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "metal"] }
+pollster = "1.0"
+bytemuck = { version = "1.25", features = ["derive"] }
+eframe = "0.38"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+
+# Keep the simulation fast even in debug builds (tests, GUI dev runs).
+[profile.dev.package.sim-engine]
+opt-level = 3
+[profile.dev.package.sim-solver]
+opt-level = 3
+[profile.dev.package.sim-strategies]
+opt-level = 3

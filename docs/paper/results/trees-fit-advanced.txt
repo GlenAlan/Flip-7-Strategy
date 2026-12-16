@@ -1,0 +1,31 @@
+4947711 decisions with a margin (0 without), 989130 held out for testing
+the card itself: weighted disagreement 2.14%, about 3.22 points of win share per game
+
+tree           leaves  disagree  per game
+scratch-02          2     6.32%     9.50
+scratch-03          2     6.32%     9.50
+scratch-04          2     6.32%     9.50
+scratch-06          6     4.21%     6.33
+scratch-08          8     3.84%     5.76
+scratch-12         11     3.34%     5.02
+scratch-16         14     3.16%     4.75
+scratch-24         20     2.86%     4.30
+scratch-32         24     2.81%     4.22
+card-02             2     2.14%     3.22
+card-03             2     2.14%     3.22
+card-04             2     2.14%     3.22
+card-06             2     2.14%     3.22
+card-08             6     1.97%     2.96
+card-12             6     1.97%     2.96
+card-16             8     1.96%     2.94
+card-24            11     1.86%     2.80
+card-32            14     1.82%     2.73
+count-02            2     2.14%     3.22
+count-03            3     2.05%     3.08
+count-04            4     2.01%     3.01
+count-06            4     2.01%     3.01
+count-08            4     2.01%     3.01
+count-12            9     1.81%     2.72
+count-16           12     1.70%     2.55
+count-24           20     1.52%     2.28
+count-32           20     1.52%     2.28

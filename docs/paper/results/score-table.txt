@@ -1,0 +1,46 @@
+4947711 decisions; 3521594 with no modifiers or Second Chance
+
+2 numbers: 1012976 decisions; one threshold for all scores: stay from 24 (matches 91.5%).
+Stay from this sum, by your total (rows) and the best opponent's total (columns); '-' = under 300 decisions.
+             0-19   20-39   40-59   60-79   80-99 100-119 120-139 140-159 160-179 180-199    200+
+     0-19      21      21      21      22      23      24      24      24       -       -       -
+    20-39      24      24      24      24      24      24      24      24      24      10       -
+    40-59      24      24      24      24      24      24      24      24      24      22       -
+    60-79      22      24      24      24      24      24      24      24      24      24       -
+    80-99       -      23      24      24      24      24      24      24      24      24       -
+  100-119       -      21      22      24      24      24      24      24      24      24       -
+  120-139       -       -      20      22      23      24      24      24      24      24       -
+  140-159       -       -       -      19      21      22      23      24      24      24       -
+  160-179       -       -       -       -      12      16      21      24      24      24       -
+  180-199       -       -       -       -      13      15      15      16      18      24       -
+per-cell thresholds match 94.1% of the decisions in the cells shown
+
+3 numbers: 669589 decisions; one threshold for all scores: stay from 27 (matches 75.6%).
+Stay from this sum, by your total (rows) and the best opponent's total (columns); '-' = under 300 decisions.
+             0-19   20-39   40-59   60-79   80-99 100-119 120-139 140-159 160-179 180-199    200+
+     0-19      21      22      22      23      27      29      28      30       -       -       -
+    20-39      27      26      26      26      27      27      29      31      30       -       -
+    40-59      26      27      27      27      27      28      29      31      31      29       -
+    60-79       -      26      27      27      27      29      29      30      31      29       -
+    80-99       -      25      25      27      27      27      28      30      32      32       -
+  100-119       -       -      24      26      28      28      28      29      31      33       -
+  120-139       -       -      21      23      24      27      28      30      32      34       -
+  140-159       -       -       -      18      21      24      25      26      29      34       -
+  160-179       -       -       -       -      15      16      22      27      31      34       -
+  180-199       -       -       -       -       -      14      16      17      19      32       -
+per-cell thresholds match 84.1% of the decisions in the cells shown
+
+4 numbers: 318184 decisions; one threshold for all scores: stay from 29 (matches 71.1%).
+Stay from this sum, by your total (rows) and the best opponent's total (columns); '-' = under 300 decisions.
+             0-19   20-39   40-59   60-79   80-99 100-119 120-139 140-159 160-179 180-199    200+
+     0-19      23      24      26      29      31      32      33       -       -       -       -
+    20-39      28      28      27      28      29      31      32      34      36       -       -
+    40-59       -      29      29      29      29      30      31      33      33      31       -
+    60-79       -      28      29      29      30      31      31      32      34      33       -
+    80-99       -      26      27      28      29      30      31      33      35      37       -
+  100-119       -       -      27      27      29      30      30      31      33      39       -
+  120-139       -       -       -      23      25      29      30      32      34      43       -
+  140-159       -       -       -       -      16      22      25      28      32      43       -
+  160-179       -       -       -       -       -      16      25      27      32      43       -
+  180-199       -       -       -       -       -       -       -      14      20      36       -
+per-cell thresholds match 79.2% of the decisions in the cells shown

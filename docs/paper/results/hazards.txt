@@ -1,0 +1,13 @@
+4 players, everyone plays optimal table, sensible targets (200000 games, 398.8ms)
+hazards per turn cycle (15814827 intervals): pooled stop 2.88%, flip three 2.84%
+   1 active opponents: stop  2.72%  flip three  2.24%
+   2 active opponents: stop  3.14%  flip three  3.13%
+   3 active opponents: stop  3.65%  flip three  3.78%
+  expected round points with these hazards: 20.903 playing hazard-aware, 20.896 ignoring them (gain 0.007)
+
+4 players, everyone plays optimal table, random targets (200000 games, 387.2ms)
+hazards per turn cycle (14562652 intervals): pooled stop 1.96%, flip three 1.78%
+   1 active opponents: stop  1.61%  flip three  1.14%
+   2 active opponents: stop  2.03%  flip three  1.90%
+   3 active opponents: stop  2.64%  flip three  2.49%
+  expected round points with these hazards: 21.324 playing hazard-aware, 21.321 ignoring them (gain 0.003)

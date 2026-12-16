@@ -1,0 +1,47 @@
+% Shared by the paper and the supplement: statements, method marks, figures and words.
+\usepackage{array,booktabs,enumitem,tikz,microtype,multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\definecolor{kindP}{HTML}{5B8FDB}\definecolor{kindV}{HTML}{2FA58A}\definecolor{kindC}{HTML}{DE9A3A}\definecolor{kindS}{HTML}{B05FA8}
+
+% Statements
+\newtheoremstyle{plainsc}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{plainscup}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{plainsc}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{result}[theorem]{Result}
+\theoremstyle{plainscup}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\crefname{result}{Result}{Results}\crefname{lemma}{Lemma}{Lemmas}\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}\crefname{figure}{Fig.}{Figs.}
+\renewcommand{\qedsymbol}{$\square$}
+
+% Method marks. \claim closes a statement and \capmark a caption.
+% \tabmark stands in a table and \tagmark in the text.
+\newcommand{\wordP}{proved}\newcommand{\wordV}{checked}\newcommand{\wordC}{calculated}\newcommand{\wordS}{measured}
+\makeatletter
+\DeclareRobustCommand{\kinddot}[1]{\tikz[baseline=-0.6ex]\fill[kind#1](0,0)circle[radius=0.5ex];}
+\DeclareRobustCommand{\tagmark}[1]{{\normalfont\mbox{\kinddot{#1}\hspace{0.25em}%
+  \dimen0=\f@size pt\fontsize{0.9\dimen0}{\dimen0}\selectfont\color{black!55}\@nameuse{word#1}}}}
+\makeatother
+\newcommand{\tabmark}[1]{\tagmark{#1}}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=3pt}
+\setlength{\heavyrulewidth}{0.5pt}\setlength{\lightrulewidth}{0.3pt}\setlength{\cmidrulewidth}{0.3pt}
+\urlstyle{same}
+\colorlet{drawtint}{black!45!white}\colorlet{stoptint}{black!5!white}\colorlet{markcol}{black!78!white}
+
+% Words used throughout
+\newcommand{\code}[1]{\texttt{#1}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{leancode}{Verbatim}{fontsize=\footnotesize,xleftmargin=0.5em}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\PaperTitle}{Optimal and Near-Optimal Play\PlayBreak in the Card Game Flip~7}
+\newcommand{\SupplementTitle}{Supplement to\SupplementBreak ``\PaperTitle''}
+\newcommand{\PaperShort}{Optimal and Near-Optimal Play in Flip~7}
+\newcommand{\PaperDate}{16 December 2026}
+\newcommand{\RepoURL}{https://github.com/GlenAlan/Flip-7-Strategy}
+\newcommand{\AuthorName}{Glen Alan Pearce}
+\newcommand{\Licence}{\textcopyright\ 2026 \AuthorName. \href{https://creativecommons.org/licenses/by/4.0/}{Licence: CC BY 4.0.}}

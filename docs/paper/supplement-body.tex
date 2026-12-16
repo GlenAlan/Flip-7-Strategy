@@ -1,0 +1,68 @@
+% The text of the supplement. Sections are in supp/. Built from supplement.tex.
+\SupplementNumbers
+\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}\renewcommand{\theequation}{S\arabic{equation}}
+\hypersetup{pdftitle={Supplement to Optimal and Near-Optimal Play in the Card Game Flip 7},pdfauthor={\AuthorName}}
+\begin{document}
+\front{\SupplementTitle}{\RunningSupplement}{}{}
+\noindent This supplement uses the definitions and the notation of the paper. Numbers without the letter~S refer to the paper. The
+marks \tagmark{P}, \tagmark{V}, \tagmark{C} and \tagmark{S} have the same meaning. Gains and losses in win share are in percentage
+points, and intervals are at the 95\% level. Unless stated otherwise there are four players, three of whom play the round-optimal
+policy~$\rho$. Each study uses its own deals and number of games, so the same policy has slightly different values in different tables. For
+example, $\sigma$ wins between 30.62\% and 30.78\% against~$\rho$.
+\input{supp/rules}
+\input{supp/stopping}
+\input{supp/rounds}
+\input{supp/solved}
+\input{supp/strongest}
+\input{supp/derivation}
+\input{supp/players}
+\input{supp/opponents}
+\input{supp/levels}
+\input{supp/published}
+\input{supp/people}
+\input{supp/checks}
+\input{supp/earlier}
+\input{supp/reproduce}
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\bibitem{bastani18} O.~Bastani, Y.~Pu and A.~Solar-Lezama. Verifiable reinforcement learning via policy extraction. In
+\emph{Advances in Neural Information Processing Systems 31}, 2018.
+\bibitem{bgg26} BoardGameGeek. So I ran some simulations. Forum thread with posts by C.~Dearlove, P.~Hannay, Hendrik~J, Jun~Hu and others,
+June 2025 to February 2026. \url{https://boardgamegeek.com/thread/3533825/so-i-ran-some-simulations}.
+\bibitem{brown10} D.~B. Brown, J.~E. Smith and P.~Sun. Information relaxations and duality in stochastic dynamic programs.
+\emph{Operations Research}, 58(4):785--801, 2010.
+\bibitem{brown24} A.~L. Brown, T.~Imai, F.~M. Vieider and C.~F. Camerer. Meta-analysis of empirical estimates of loss aversion.
+\emph{Journal of Economic Literature}, 62(2):485--516, 2024.
+\bibitem{calhoun26} D.~Calhoun. Learning risk-aware policies with Flip~7. Term project, Kansas State University, 2026.
+\url{https://github.com/ccalhoun88/qlearning-flip7-riskAwareStopping}.
+\bibitem{carlin09} B.~I. Carlin and D.~T. Robinson. Fear and loathing in Las Vegas: evidence from blackjack tables. \emph{Judgment
+and Decision Making}, 4(5):385--396, 2009.
+\bibitem{chow63} Y.~S. Chow and H.~Robbins. On optimal stopping rules. \emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und
+verwandte Gebiete}, 2(1):33--49, 1963.
+\bibitem{elghaouth26} H.~El~Ghaouth. Flip~7: strat\'egie optimale pour maximiser la probabilit\'e de victoire. Note, June 2026.
+\url{https://github.com/Hamoud2345/Flip_7}.
+\bibitem{eppie26} Eppie (pseudonym). Flip~7: exact and competitive analysis. Programs and report, June 2026.
+\url{https://github.com/Eppie/flip-seven}.
+\bibitem{flip7score26} Flip 7 Score. Strategy. Web page with totals of recorded games, December 2026. \url{https://flip7score.com/strategy}.
+\bibitem{georgias26} J.~Georgias. Modeling the game Flip~7. Manuscript, November 2026. \url{https://github.com/JesseGvhp/Flip7}.
+\bibitem{goh26} D.~Goh. Flip~7: the math of a party game. Blog post, March 2026.
+\url{https://davidcagoh.substack.com/p/flip-7-the-math-of-a-party-game}.
+\bibitem{kingpanda26} King Panda Games. Flip~7 strategy. Web page, October 2026. \url{https://www.kingpandagames.com/flip-7-strategy/}.
+\bibitem{rothkopf26} michaelrothkopf (pseudonym). flip-simulation. Programs and notes, August 2026.
+\url{https://github.com/michaelrothkopf/flip-simulation}.
+\bibitem{sankelmark26} Mathe-Camp Sankelmark. Flip7: Klasse 10--13. Worksheet with solutions, August 2026.
+\url{https://www.mathe-sh.de/wp-content/uploads/2026/08/flip7.pdf}.
+\bibitem{murch26} S.~Murch. Flip~7 card game: optimal strategies. Blog post, August 2026.
+\url{https://stevemurch.com/flip-7-card-game-optimal-strategies/2026/08}.
+\bibitem{perottino26} C.~Perottino. Flip~7 strategy lab. Programs and report, December 2026.
+\url{https://github.com/The-CarL/flip7-strategy-lab}.
+\bibitem{relentless26} RelentlessOldMan (pseudonym). FlipSevenSim. Programs and report, December 2026.
+\url{https://github.com/RelentlessOldMan/FlipSevenSim}.
+\bibitem{vandenende25} D.~van~den~Ende. Exploring Flip~7 strategies. Blog post, September 2025.
+\url{https://dirck.dev/blog/exploring-flip-7-strategies/}.
+\bibitem{vandenende26} D.~van~den~Ende. Simulating millions of Flip~7 games to find the best strategy. Blog post, January
+2026. \url{https://dirck.dev/blog/simulating-millions-of-flip-7-games-to-find-the-best-strategy/}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,18 @@
+4 players, one seat against 3 x the optimal table, same deals for every row (100000 games per seat)
+near the end = someone's projected total within 50 of the target
+
+  The heuristic                                    30.62%   +5.62  +/-0.14      400000  CPU 166ms  vs base +0.00
+    + best strategy's hit/stay away from the end   31.88%   +6.88  +/-0.14      400000  CPU 138s  vs base +1.25
+    + best strategy's hit/stay near the end        33.07%   +8.07  +/-0.15      400000  CPU 801s  vs base +2.44
+    + best strategy's Freeze targets               30.49%   +5.49  +/-0.14      400000  CPU 14s  vs base -0.13
+    + best strategy's Flip Three targets           30.90%   +5.90  +/-0.14      400000  CPU 8s  vs base +0.28
+    + best strategy's hit/stay everywhere          34.49%   +9.49  +/-0.15      400000  CPU 801s  vs base +3.86
+    + best strategy's targets                      30.75%   +5.75  +/-0.14      400000  CPU 18s  vs base +0.12
+  The best strategy                                34.56%   +9.56  +/-0.15      400000  CPU 786s  vs base +3.94
+    + near the end, banking now reaches the target   31.10%   +6.10  +/-0.14      400000  CPU 5s  vs base +0.47
+    + near the end, only an opponent is there      30.70%   +5.70  +/-0.14      400000  CPU 23s  vs base +0.08
+    + near the end, nobody is, you lead or are level   31.72%   +6.72  +/-0.14      400000  CPU 121s  vs base +1.09
+    + near the end, nobody is, you are behind      31.43%   +6.43  +/-0.14      400000  CPU 576s  vs base +0.81
+    with the card's hit/stay away from the end     33.28%   +8.28  +/-0.15      400000  CPU 793s  vs base +2.65
+    with the card's hit/stay near the end          31.97%   +6.97  +/-0.14      400000  CPU 158s  vs base +1.34
+    with the card's targets                        34.49%   +9.49  +/-0.15      400000  CPU 777s  vs base +3.86

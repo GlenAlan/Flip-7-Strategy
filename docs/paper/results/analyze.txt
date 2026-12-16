@@ -1,0 +1,32 @@
+Single round, expected points, full deck. Optimal play: 22.2318
+Agreement counts every hand with 1-6 numbers, any modifiers, with or without a Second Chance.
+
+  rule                                                          points     loss      agree
+  optimal (exact solver)                                       22.2316   0.0002    100.00%
+  one-step look-ahead (full model)                             22.2015   0.0303     98.23%
+  look-ahead, numbers only: s(s-k+z) < 650 - sum n^2, hit with 2nd   22.1083   0.1234     93.98%
+  best thresholds by card count [23, 24, 25, 27, 35], hit with 2nd   22.1729   0.0589     90.93%
+  stay at 21 + 2k (k = cards; 40 with six), hit with 2nd       21.7496   0.4821     79.75%
+  stay at 25, hit with 2nd                                     22.1333   0.0985     92.85%
+  stay at 25                                                   21.0170   1.2147     56.06%
+  stay after 3 numbers                                         19.7048   2.5270     38.76%
+
+wrote hit-share.dat
+
+One-step look-ahead vs optimal, plain hands (no modifiers, no Second Chance):
+  1 numbers: 0 of 13 hands differ
+  2 numbers: 0 of 78 hands differ
+  3 numbers: 10 of 286 hands differ (sums 23..24)
+  4 numbers: 40 of 715 hands differ (sums 23..26)
+  5 numbers: 135 of 1287 hands differ (sums 24..27)
+  6 numbers: 46 of 1716 hands differ (sums 35..36)
+
+Forced Flip Three cost, plain hands (full deck):
+  numbers    hands  mean cost   max cost   cost < 0.5 while sum <=
+  0              1      0.001      0.001   any
+  1             13      0.429      1.124   7
+  2             78      1.804      6.601   7
+  3            286      4.568     19.672   8
+  4            715      7.376     30.943   16
+  5           1287      7.753     37.311   25
+  6           1716      3.994     32.503   35

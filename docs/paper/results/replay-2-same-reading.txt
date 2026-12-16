@@ -1,0 +1,3 @@
+games checked:   50000
+games matching:  50000
+games diverging: 0

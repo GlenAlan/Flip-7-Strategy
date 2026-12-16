@@ -1,0 +1,215 @@
+\section{One round}\label{sec:rounds}
+
+\subsection{Numbers only}
+
+\begin{corollary}\label{cor:bands}
+Let $k^*$ non-zero cards with sum $s$ be held, and let there be no bonus. If $s(s-k^*)+12s<650$, drawing is optimal. If
+$s(s-k^*)+s^2/k^*\ge650$, stopping is optimal.\claim[fullDeck\_hit, fullDeck\_stay]{P}
+\end{corollary}
+\begin{proof}
+No card exceeds 12, so $Q\le12s$. By the Cauchy--Schwarz inequality $Q\ge s^2/k^*$. Apply \cref*{P-cor:standard}.
+\end{proof}
+
+For three to six cards this proves that drawing is optimal up to a sum of 21 or 22, and stopping from 24 to 27.
+\Cref*{P-tab:bands} gives the exact sums.
+
+\begin{table}[t]
+\caption{Expected score in the numbers-only round, in exact fractions.\capmark{C}}\label{tab:numbersonly}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & No bonus & Bonus of 15 \\
+\midrule
+Optimal policy                                    & 18.5468 & 18.5652 \\
+Look-ahead rule, with the bonus                   & 18.5468 & 18.5624 \\
+\Cref*{P-cor:standard}                             & 18.5468 & 18.5494 \\
+One threshold, 23                                 & 18.5205 & 18.5212 \\
+One threshold, 25                                 & 18.4040 & 18.4061 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the bonus the look-ahead rule stops too early on 107 of the 4095 hands, all with four or five cards and sums from 23 to
+26.\claim{C} The rule does not consider a bonus that needs two more cards.
+
+\Cref*{P-prop:bonus} uses a hand at which the rule is indifferent. For a bonus of more than $48/53$ points the hand 2, 3, 5, 7, 8 shows the same
+however ties are broken. There $sD=500$ and $G=499$, so one more card loses a little, but drawing on is better.\claim[Numbers.bonus\_hurts\_strictly]{P}
+
+\subsection{The full round}
+
+A state consists of the numbers held (5812 sets), the modifiers (64 sets) and the Second Chances drawn and used (7 cases). In Lean
+each hand has 19 bits and the encoding has 4,194,476 states, including some that cannot occur. The rank is twice the number
+of cards that can still be drawn, plus one, plus one more if a Second Chance is held. The check runs for about an hour as
+compiled code. It relies on one additional axiom, namely that the compiled check returned true.
+
+Leaving out Freeze and Flip Three does not change the value. Let $V=\max(r,E)$ without one such card, where $E$ is the expected value
+after a draw. With it, the value is $\max(r,\lambda V+(1-\lambda)E)$ for some $\lambda<1$, which is again $V$.
+
+The $\times2$ card also breaks monotonicity, because it doubles the number cards that follow but not the additive modifiers. Without the
+bonus this happens in 4708 cases, and there is an additive modifier in front in all of them. With the bonus there are 4195 for the $\times2$ card and
+76,261 for number cards.\claim{C}
+
+\begin{table}[t]
+\caption{Expected score of the optimal policy and of looking one card ahead, for decks without some of the special cards.\capmark[tools/lookahead\_loss.py]{C}}\label{tab:loss}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Deck & Optimal & Look ahead & Loss \\
+\midrule
+Number cards                    & 18.5468 & 18.5468 & 0 \\
+\quad and additive modifiers    & 19.4381 & 19.4381 & 0 \\
+\quad and $\times2$             & 19.3169 & 19.3169 & 0 \\
+\quad and all modifiers         & 20.2099 & 20.2099 & 0.000001 \\
+\quad and the bonus             & 18.5652 & 18.5624 & 0.0029 \\
+\quad and Second Chances        & 20.0468 & 20.0354 & 0.0114 \\
+All but the Second Chances      & 20.2291 & 20.2268 & 0.0023 \\
+All but the bonus               & 22.0295 & 22.0096 & 0.0200 \\
+Full round                      & 22.2318 & 22.2015 & 0.0303 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:loss} shows where the loss of looking one card ahead comes from. Most of it arises because the rule does not consider that a Second Chance makes the following draws free. The $\times2$ card costs almost nothing.
+
+\begin{table}[t]
+\caption{Rules in the full round: expected score, and the share of hands with one to six numbers on which the rule agrees with
+the optimal policy. All but the last two rules draw with a Second Chance. Lean checks the scores of all but the last.\capmark{C}}\label{tab:agree}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Points & Agrees \\
+\midrule
+Optimal policy                          & 22.2318 & 100\% \\
+Look one card ahead                     & 22.2015 & 98.2\% \\
+Thresholds 23, 24, 25, 27, 35           & 22.1729 & 90.9\% \\
+One threshold, 25                       & 22.1333 & 92.9\% \\
+\Cref*{P-cor:standard}                   & 22.1083 & 94.0\% \\
+Thresholds --, 27, 29, 31, 40           & 21.7496 & 79.8\% \\
+One threshold, 25, no use of Second Chance & 21.0170 & 56.1\% \\
+Stop after three numbers                & 19.7048 & 38.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without modifiers or a Second Chance, looking one card ahead differs from the optimal policy on 10 of 286 hands of three cards, 40 of
+715 of four, 135 of 1287 of five and 46 of 1716 of six. All lie at the boundary between drawing and stopping.\claim{C}
+
+If a cancelled duplicate is discarded, as the rules say, the optimal score is 22.2504, and one threshold of 25 attains
+22.1529.\claim{C} The gap between them is 0.44\% in both models.
+
+\paragraph{Counting duplicates.} A rule proposed by Dearlove \citep{bgg26} is easy to use: stop when 21 cards of the full deck would be duplicates. That number is
+the sum minus the number of non-zero cards held. The rule scores 22.1575, between one threshold and five. If cancelled
+duplicates are discarded, it scores 22.1750.\claim[sim discard]{C} For winning it is no better than one threshold (\cref{tab:publishedall}).
+
+\paragraph{All 94 cards.} If one player has to take every Freeze and Flip Three as well, the optimal score is 20.2980.\claim[races, short94]{C}
+
+\subsection{The race}\label{sec:race}
+
+In the race of \cref*{P-thm:race} every player draws independent scores from the distribution of a policy until somebody has 200 points. Action cards do not affect other players, and the policies do not depend on
+the totals.
+
+\paragraph{The formula.} Let one player continue alone, and let the result be the number of rounds to 200 and the total then. While nobody has reached 200, the
+totals of the players are independent, so the player with the best result wins the race. Let $a_k$ and $b_k$ be the probabilities of the $k$-th best
+result for an opponent and for the player, and $u_k=1-a_1-\dots-a_k$. Against $n-1$ opponents the player wins with probability
+\[ \frac1n\sum_kb_kh_k,\qquad h_k=\sum_{i=0}^{n-1}u_{k-1}^{\,i}\,u_k^{\,n-1-i}, \]
+if ties are shared. For $b=a$ this is $1/n$, since $a_kh_k=u_{k-1}^n-u_k^n$.
+
+\begin{lemma}\label{lem:best}
+If $b_1+\dots+b_j\ge c\,(a_1+\dots+a_j)$ for all $j\le m$, the player wins with probability at least $c\,(1-u_m^n)/n$.\claim[Race.tail\_bound]{P}
+\end{lemma}
+\begin{proof}
+The factor $h_k$ decreases with $k$. Summation by parts therefore gives $\sum_{k\le m}b_kh_k\ge c\sum_{k\le m}a_kh_k=c\,(1-u_m^n)$.
+\end{proof}
+
+For \cref*{P-thm:race} the condition holds with $m=1353$ and $c=1.113$, and $c\,(1-u_m^{10})>1$. This covers all $n\ge10$, and the cases
+below~10 are bounded one by one. In Lean the race is defined by its rules, on infinite sequences of independent rounds, and the formula
+is proved.
+
+\begin{table}[t]
+\caption{Score of one round: mean, standard deviation, and the probability of no points and of at least 60.\capmark[tools/race/dist.py]{C}}\label{tab:spread}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Mean & SD & None & $\ge60$ \\
+\midrule
+Round-optimal policy $\rho$  & 22.23 & 17.47 & 31.7\% & 2.7\% \\
+Points-optimal thresholds $\tau$ & 22.17 & 17.42 & 31.2\% & 2.8\% \\
+One threshold, 25            & 22.13 & 17.97 & 33.5\% & 3.0\% \\
+One threshold, 27            & 21.96 & 19.23 & 37.8\% & 3.5\% \\
+Higher thresholds $\tau'$    & 21.75 & 20.34 & 40.8\% & 4.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Share in percent of the races to 200 that one player wins against $n-1$ players of $\rho$, by policy or single threshold. Bold shares exceed
+$1/n$.\capmark[tools/race/shares.py]{C}}\label{tab:race}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\midrule
+$\rho$   & 50.00 & 33.33 & 25.00 & 20.00 & 16.67 & 14.29 & 12.50 \\
+$\tau$   & 49.56 & 32.89 & 24.61 & 19.66 & 16.37 & 14.03 & 12.28 \\
+$\tau'$  & 47.87 & 32.90 & \textbf{25.59} & \textbf{21.18} & \textbf{18.21} & \textbf{16.05} & \textbf{14.40} \\
+25       & 49.56 & 33.19 & \textbf{25.04} & \textbf{20.15} & \textbf{16.89} & \textbf{14.55} & \textbf{12.79} \\
+26       & 49.31 & 33.30 & \textbf{25.35} & \textbf{20.57} & \textbf{17.36} & \textbf{15.06} & \textbf{13.31} \\
+27       & 48.74 & 33.14 & \textbf{25.44} & \textbf{20.80} & \textbf{17.68} & \textbf{15.43} & \textbf{13.71} \\
+28       & 47.98 & 32.80 & \textbf{25.37} & \textbf{20.89} & \textbf{17.87} & \textbf{15.68} & \textbf{14.01} \\
+29       & 47.10 & 32.31 & \textbf{25.12} & \textbf{20.80} & \textbf{17.88} & \textbf{15.76} & \textbf{14.14} \\
+30       & 45.82 & 31.44 & 24.54 & \textbf{20.40} & \textbf{17.60} & \textbf{15.57} & \textbf{14.02} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:race} gives the shares. The best single threshold rises from 25 with two players to 29 with six or more. Other pairs of policies show the
+same effect. Stopping at 20 scores more than stopping at 29, but one player who stops at 29 wins more than $1/n$ against players who stop at 20, for every
+$n\ge2$.\claim[FullRound.twenty\_loses\_to\_twentynine]{V} With two players the share is 50.98\%.\claim{C} With number cards only and no bonus, 26 beats 21 in the same
+way.\claim[NumbersRound.head\_to\_head]{P}
+
+\begin{theorem}\label{thm:onedecision}
+In the numbers-only round, change the optimal rule at one hand, so that it draws with 2, 3, 5, 7, 8. The new rule has a lower expected score, but one
+player with it wins more than $1/n$ against $n-1$ players with the optimal rule, for every $n\ge2$.\claim[NumbersRound.one\_decision]{P}
+\end{theorem}
+
+\paragraph{Mean and spread.} We change the scores of $\rho$ into those of $\tau'$ in three steps: first the mean, then the standard deviation, then the rest of the distribution
+(\cref{tab:why}). The loss from the lower mean grows slowly with the number of players. The gain from the spread grows fast. If 0.42 points
+are added to each round of $\tau'$, so that its mean equals that of $\tau$, it wins 27.05\% with four players.\claim{C} The effect also depends on the target. For a very high target the policy with the higher mean wins, by the law of large numbers.
+
+\begin{table}[t]
+\caption{Why $\tau'$ wins more than $\rho$: the change in its share of the races, in percent of an equal share, when the scores are changed step by
+step.\capmark[tools/race/why.py]{C}}\label{tab:why}
+\centering\footnotesize
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Players & Mean & Spread & Rest & Sum \\
+\midrule
+2 & $-5.0$ & $+1.6$  & $-0.9$ & $-4.3$ \\
+3 & $-6.9$ & $+6.3$  & $-0.7$ & $-1.3$ \\
+4 & $-8.0$ & $+10.6$ & $-0.3$ & $+2.3$ \\
+5 & $-8.7$ & $+14.3$ & $+0.3$ & $+5.9$ \\
+6 & $-9.2$ & $+17.6$ & $+0.9$ & $+9.3$ \\
+8 & $-9.9$ & $+23.2$ & $+2.0$ & $+15.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The cost of a Flip Three}
+
+\begin{table}[t]
+\caption{Expected points lost by a Flip Three in the full round, over all hands without modifiers or a Second Chance. The last row is
+the largest sum up to which the average cost stays below 0.5.\capmark{C}}\label{tab:forced}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Numbers held & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Average cost & 0.001 & 0.43 & 1.80 & 4.57 & 7.38 & 7.75 & 3.99 \\
+Largest cost & 0.001 & 1.12 & 6.60 & 19.7 & 30.9 & 37.3 & 32.5 \\
+Cheap up to a sum of & -- & 7 & 7 & 8 & 16 & 25 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With no number card the three cards bust the player 18\% of the time, but the optimal policy takes nearly all of them anyway. The
+hand 10, 12 loses 6.0 points. The hands 1, 2, 3, 4 and 1, 2, 3, 4, 5, 6 lose nothing (\cref{tab:forced}).

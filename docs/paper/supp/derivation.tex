@@ -1,0 +1,152 @@
+\section{Where the heuristic comes from}\label{sec:derivation}
+
+\subsection{Search}
+
+We searched the thresholds, the margin, the targets and the strength of other rules one at a time, each on the same deals, and
+repeated the search against the result. Let $\sigma_0$ be the result, simplified for use at a table: $\sigma$ without rule 3(c), and with Freeze
+aimed at the opponent with the highest total. It wins 29.78\%. \Cref{tab:changes} shows how $\sigma$ responds to small
+changes. Most cost little, so we chose numbers that are easy to remember.
+
+\begin{table}[t]
+\caption{Changes to $\sigma$ and the change in its win share, against $\rho$ and against $\sigma$. 16 million games each on the same
+deals.\capmark{S}}\label{tab:changes}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Change & Against $\rho$ & Against $\sigma$ \\
+\midrule
+All thresholds 1 lower               & $+0.11$ & $-0.08$ \\
+All thresholds 1 higher              & $-0.32$ & $-0.13$ \\
+Margin in rule 3(a): none            & $-0.84$ & $-0.71$ \\
+\quad 10                             & $-0.20$ & $-0.28$ \\
+\quad 30                             & $-0.14$ & $+0.10$ \\
+\quad 40                             & $-0.33$ & $+0.08$ \\
+Freeze the highest total             & $-0.33$ & $-0.27$ \\
+Flip Three at the highest total      & $-0.04$ & $-0.05$ \\
+Flip Three never at oneself          & $-0.23$ & $-0.39$ \\
+Flip Three always at oneself         & $-0.92$ & $-0.74$ \\
+Spare Second Chance at random        & $-0.03$ & $-0.02$ \\
+All targets at random                & $-4.43$ & $-3.93$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Moving all thresholds in proportion to the difference in totals did not help. One point per 20 of difference costs 0.3 and two
+cost 2.0.\claim{S}
+
+\subsection{Fitting the benchmark player}
+
+Rule 3(c) comes from decision trees fitted to $\pi$, as in \citep{bastani18}. We recorded its 4.9 million decisions to draw or stop in
+200,000 games. Each was weighted by how much it matters, namely the difference in the estimated probability of winning. The
+input of the trees is what is visible on the table, the decision of $\sigma_0$ and, in one version, the exact probability of a duplicate.
+
+\begin{table}[t]
+\caption{Decision trees fitted to $\pi$ and played against $\rho$, $\pm0.06$. All may ask what $\sigma_0$ would do.\capmark{S}}
+\label{tab:trees}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tree & Leaves & Win share \\
+\midrule
+$\sigma_0$                        & --  & 29.75\% \\
+Table only                        & 4   & 30.35\% \\
+                                  & 17  & 30.59\% \\
+With the probability of a duplicate & 3 & 30.21\% \\
+                                  & 8   & 31.37\% \\
+                                  & 28  & 32.35\% \\
+$\pi$                             & --  & 34.56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tree with four leaves follows $\sigma_0$ with one exception. If $\sigma_0$ stops with a total above 187 while another total is at
+least as high, it draws. This is rule 3(c). Any limit from 180 to 188 gains about 0.6 points. The gain holds for three to eight
+players (0.52 to 0.60) and against $\sigma_0$ (0.57).\claim{S} Of the trees fitted without the decision of $\sigma_0$, the one with six leaves finds similar rules. It draws below a sum of 27, stops if this
+wins, and comes within 0.1 points of $\sigma_0$. Two of the larger trees, with 10 and 12 leaves, do worse than $\sigma_0$, with 29.13\% and 29.22\%.
+
+Larger trees gain mainly from the probability of a duplicate. The one with eight leaves overrules a decision to stop if that
+probability is at most 17\%, and a decision to draw if it is above 66\%.
+
+\subsection{Whom to freeze}
+
+A Freeze ends the round of its target but also banks the points in front. A Freeze therefore hurts an opponent less the more points that opponent has in front.
+Among 24 ways to choose the target, subtracting them is the simplest of the good ones (\cref{tab:freeze}). Subtracting them
+twice gains slightly more, but is harder to remember.
+
+\begin{table}[t]
+\caption{Choice of the target of Freeze: gain over the opponent with the highest total, for the advanced rules of \cref{sec:levels}. Here $\sigma_0'$ is $\sigma_0$ with rule 3(c).
+3.2 million games each, $\pm0.03$. The last row is from 1.6 million games, $\pm0.05$.\capmark{S}}\label{tab:freeze}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Freeze the opponent with the highest & vs.\ $\rho$ & vs.\ $\sigma_0'$ \\
+\midrule
+banked total                               & $+0.21$ & $+0.18$ \\
+banked total minus half the points in front & $+0.31$ & $+0.26$ \\
+banked total minus the points in front     & $+0.33$ & $+0.29$ \\
+\quad plus 20 for a Second Chance          & $+0.40$ & $+0.34$ \\
+banked total minus twice the points in front & $+0.38$ & $+0.32$ \\
+fewest points in front, whatever is banked & $-0.44$ & $-0.39$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule gains at every number of players from three to eight, by 0.27 to 0.35 points against $\rho$.\claim{S} It also aims Freeze better
+than $\pi$ does, by $0.23\pm0.17$. With this Freeze rule $\pi$ would gain about 9.8 points instead of 9.6, and $\sigma$ would have about 59\% of that gain.
+
+\subsection{Flip Three on oneself}
+
+By \cref*{P-prop:forced} a Flip Three never raises the expected score of its target. In the complete game it can still pay to take
+the cards. With no number card this gains 0.23 points, but taking them in every case would cost 0.92 (\cref{tab:changes}). We have two possible
+reasons and no proof. Whoever takes the three cards also aims the action cards among them, and from a full deck there is at least
+one with probability 26\%. Also, an opponent with few points in front loses little by the card.
+
+\subsection{The remaining gap}
+
+\begin{table}[t]
+\caption{Win share when some decisions of $\sigma$ are replaced by those of $\pi$, by number of players: the share of $\sigma$ on these
+deals, and the gains. 30,000 games per seat, and 100,000 with four players.\capmark{S}}\label{tab:gapn}
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Decisions taken from $\pi$} & \\
+\cmidrule(lr){3-6}
+Players & $\sigma$ & Earlier & Near end & Targets & All & $\pm$ \\
+\midrule
+3 & 38.86\% & $+0.55$ & $+3.33$ & $+0.15$ & $+4.18$ & 0.32 \\
+4 & 30.62\% & $+1.25$ & $+2.44$ & $+0.12$ & $+3.94$ & 0.15 \\
+6 & 22.56\% & $+0.95$ & $+2.39$ & $+0.15$ & $+3.67$ & 0.20 \\
+8 & 17.69\% & $+1.31$ & $+2.39$ & $+0.34$ & $+3.91$ & 0.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref*{P-tab:gap} of the paper splits the distance to $\pi$ with four players. Conversely, $\pi$ loses 2.59 points with
+the decisions of $\sigma$ near the end, and 1.28 with its earlier ones. Near the end, 0.47 of the 2.44 points come from hands that would
+reach 200 by stopping, 1.09 from hands that would not and lead or are level, 0.81 from hands that are behind, and 0.08 from
+hands where only an opponent would reach 200.\claim{S} \Cref{tab:gapn} repeats the split for other numbers of players.
+
+\begin{table*}[t]
+\caption{Sum at which $\pi$ usually stops with three numbers and no modifiers, by its own total (rows) and the best opposing total
+(columns), both without the points in front. A dash marks fewer than 300 decisions.\capmark{S}}\label{tab:scores}
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+ & 0--19 & 20--39 & 40--59 & 60--79 & 80--99 & 100--119 & 120--139 & 140--159 & 160--179 & 180--199 \\
+\midrule
+0--19     & 21 & 22 & 22 & 23 & 27 & 29 & 28 & 30 & -- & -- \\
+20--39    & 27 & 26 & 26 & 26 & 27 & 27 & 29 & 31 & 30 & -- \\
+40--59    & 26 & 27 & 27 & 27 & 27 & 28 & 29 & 31 & 31 & 29 \\
+60--79    & -- & 26 & 27 & 27 & 27 & 29 & 29 & 30 & 31 & 29 \\
+80--99    & -- & 25 & 25 & 27 & 27 & 27 & 28 & 30 & 32 & 32 \\
+100--119  & -- & -- & 24 & 26 & 28 & 28 & 28 & 29 & 31 & 33 \\
+120--139  & -- & -- & 21 & 23 & 24 & 27 & 28 & 30 & 32 & 34 \\
+140--159  & -- & -- & -- & 18 & 21 & 24 & 25 & 26 & 29 & 34 \\
+160--179  & -- & -- & -- & -- & 15 & 16 & 22 & 27 & 31 & 34 \\
+180--199  & -- & -- & -- & -- & -- & 14 & 16 & 17 & 19 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\Cref{tab:scores} shows how $\pi$ uses the totals. Away from the end its threshold with three numbers is close to the 27 of
+$\sigma$. It rises to 34 for a player far behind, and falls to 14 for one far ahead near the end.

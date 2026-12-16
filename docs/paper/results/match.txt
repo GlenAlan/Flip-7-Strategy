@@ -1,0 +1,56 @@
+The intuitive player, four at a table (a loss weighs `loss` times a gain; 1000000 games):
+                                                 stops at   points    busts  too soon  too late     share
+                                                  average  a round  a round   a round   a round   vs opt.
+  very careful (loss x3)                             19.9    17.86    16.0%     0.582     0.000    12.30%
+  careful (loss x2)                                  22.3    18.82    20.2%     0.449     0.000    17.43%
+  typical (loss x1.5)                                24.3    19.31    24.1%     0.319     0.002    21.22%
+  even (loss x1)                                     27.5    19.62    30.7%     0.127     0.042    25.51%
+  daring (loss x0.6)                                 31.7    19.10    40.2%     0.028     0.268    27.52%
+  typical, always the same (loss x1.5)               24.9    19.55    24.7%     0.300     0.000    22.36%
+  typical, twice as noisy (loss x1.5)                22.5    18.54    22.4%     0.370     0.013    17.74%
+  typical, every target at random (loss x1.5)        24.3    19.25    23.7%     0.320     0.002    20.51%
+  typical, every target the natural one (loss x1.5)     24.3    19.33    24.2%     0.319     0.002    21.33%
+  typical, bolder when behind (loss x1.5)            26.1    19.46    28.3%     0.204     0.034    23.52%
+
+2 players: win share of one seat (rows) when the opponent plays ... (1000000 games per seat; a fair share is 50.0%)
+                       intuitive        simple  intermediate      advanced
+  intuitive               50.05%        43.20%        42.44%        41.69%
+  simple                  56.75%        49.98%        49.36%        48.58%
+  intermediate            57.53%        50.58%        49.96%        49.20%
+  advanced                58.27%        51.31%        50.71%        49.95%
+
+4 players: win share of one seat (rows) when the other three all play ... (1000000 games per seat; a fair share is 25.0%)
+                       intuitive        simple  intermediate      advanced
+  intuitive               24.99%        17.51%        16.24%        15.40%
+  simple                  33.87%        25.00%        24.01%        22.97%
+  intermediate            34.60%        25.85%        25.02%        23.97%
+  advanced                35.96%        26.95%        26.08%        25.02%
+
+One of each at the same table of four, every seating order (3999984 games):
+  intuitive 16.41%   simple 26.60%   intermediate 27.67%   advanced 29.32%
+
+One seat against a table of intuitive players (1000000 games per seat):
+  players     fair        simple  intermediate      advanced
+        2   50.00%        56.75%        57.53%        58.27%
+        3   33.33%        42.05%        42.96%        44.41%
+        4   25.00%        33.87%        34.60%        35.96%
+        5   20.00%        28.36%        29.17%        30.49%
+        6   16.67%        24.28%        25.18%        26.46%
+        7   14.29%        21.25%        22.20%        23.19%
+        8   12.50%        18.75%        19.69%        21.00%
+
+One seat against three of another kind of intuitive player:
+                                                        simple  intermediate      advanced
+  very careful (loss x3)                                45.99%        46.74%        48.31%
+  careful (loss x2)                                     38.47%        39.17%        40.53%
+  typical (loss x1.5)                                   33.87%        34.60%        35.96%
+  even (loss x1)                                        29.29%        29.98%        31.23%
+  daring (loss x0.6)                                    27.01%        27.75%        28.85%
+  typical, always the same (loss x1.5)                  32.65%        33.34%        34.75%
+  typical, twice as noisy (loss x1.5)                   38.01%        38.72%        40.15%
+  typical, every target at random (loss x1.5)           34.88%        35.42%        36.98%
+  typical, every target the natural one (loss x1.5)        33.66%        34.46%        35.79%
+  typical, bolder when behind (loss x1.5)               31.40%        32.18%        33.51%
+
+The best computer strategy against three typical intuitive players: 37.79% (25000 games per seat)
+  (726s)

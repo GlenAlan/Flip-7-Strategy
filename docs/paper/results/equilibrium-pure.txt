@@ -1,0 +1,2 @@
+from 0-0 with mixing 0.500000000; with one policy at each pair of totals at least 0.499974685, at most 0.499974986
+largest proved loss without mixing 0.002394 at 188-194; 106 of 40000 pairs not closed to 1e-6  [1648 s]

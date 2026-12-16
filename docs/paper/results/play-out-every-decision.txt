@@ -1,0 +1,4 @@
+Playing out: 4 players, one seat against 3 round-optimal opponents (100000 games per seat, same deals, CPU)
+  the strongest policy: played out near the end    34.56%   +9.56  +/-0.15      400000
+  every decision played out, up to 8000 times      34.86%   +9.86  +/-0.15      400000
+  difference +0.29 +/-0.16 points

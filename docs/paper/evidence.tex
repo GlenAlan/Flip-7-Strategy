@@ -1,0 +1,37 @@
+% Table of sources.
+\begin{table}[t]
+\caption{Source of each result}\label{tab:evidence}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Method & Source \\
+\midrule
+\Cref{prop:closed}     & \tabmark{P} & \code{Numbers.stopSet\_iff} \\
+\Cref{thm:numbers}     & \tabmark{P} & \code{Numbers.rule\_optimal} \\
+\Cref{cor:standard}    & \tabmark{P} & \code{Numbers.fullDeck\_optimal} \\
+\Cref{tab:bands}       & \tabmark{C} & \code{check\_numbers\_only.py} \\
+\Cref{thm:goal}        & \tabmark{P} & \code{Luck.la\_optimal\_iff\_logConcave} \\
+\Cref{prop:bonus}      & \tabmark{P} & \code{Numbers.bonus\_hurts} \\
+\Cref{prop:free}       & \tabmark{P} & \code{ModelR.free\_draw\_optimal} \\
+\Cref{prop:value}      & \tabmark{V} & \code{ModelR.opt\_start\_bounds} \\
+\Cref{prop:rules}, \cref{tab:prices} & \tabmark{V} & \code{PolicyValues.lean} \\
+\Cref{fig:boundary}    & \tabmark{C} & \code{sim analyze} \\
+\Cref{prop:forced}     & \tabmark{P} & \code{ModelR.flip\_three\_le} \\
+\Cref{thm:race}        & \tabmark{V} & \code{FullRound.steep\_iff} \\
+\Cref{prop:race}       & \tabmark{P} & \code{NumbersRound.below\_26\_iff} \\
+\Cref{rem:spread}      & \tabmark{C} & \code{tools/race/why.py} \\
+\Cref{res:targets,res:objective,res:heuristic} & \tabmark{S} & \code{sim paper --part ladder} \\
+\quad simple, advanced & \tabmark{S} & \code{sim levels --part eval} \\
+\quad policy $\pi$     & \tabmark{S} & \code{sim compare --only-smart 7} \\
+\Cref{res:ablation}    & \tabmark{S} & \code{sim paper --part ablate} \\
+\Cref{res:gap}         & \tabmark{S} & \code{sim gap --base final} \\
+\Cref{res:players}     & \tabmark{S} & \code{sim paper --part players} \\
+\Cref{res:tables}      & \tabmark{S} & \code{sim robust} \\
+\Cref{res:exploit}     & \tabmark{S} & \code{sim exploit} \\
+\Cref{res:mix}         & \tabmark{S} & \code{sim mix} \\
+\Cref{res:published}   & \tabmark{S} & \code{sim others} \\
+\Cref{prop:solo}       & \tabmark{C} & \code{certify solo} \\
+\Cref{prop:duel}       & \tabmark{C} & \code{certify duel} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+states: 5812 hands x 64 modifier sets x 7 Second Chance histories = 2,603,776
+optimal value 22.23177186
+  thresholds 23/24/25/27/35    22.1729  loss 0.0589
+  thresholds 25/25/25/25/25    22.1333  loss 0.0985
+  thresholds 25/25/25/27/36    22.1514  loss 0.0804
+  thresholds 27/27/27/27/27    21.9575  loss 0.2743
+  thresholds 25/27/29/31/40    21.7496  loss 0.4821
+  numbers-only rule            22.1083  loss 0.1234
+  look one card ahead          22.2015  loss 0.0303
+  stop at 21 duplicates        22.1575  loss 0.0743
+  stop at 25, no free draws    21.0170  loss 1.2147
+forced Flip Three: numbers held, hands, average cost, largest cost, average below 0.5 up to a sum of
+  0     1   0.001   0.001    0
+  1    13   0.429   1.124    7
+  2    78   1.804   6.601    7
+  3   286   4.568  19.672    8
+  4   715   7.376  30.943   16
+  5  1287   7.753  37.311   25
+  6  1716   3.994  32.503   35
+  (1, 2, 3, 4): 0.0000
+  (1, 2, 3, 4, 5, 6): 0.0000
+  (10, 12): 5.9920
+numbers-only rule indifferent on 5 hands without the 0, such as [2, 6, 7, 9]
+monotonicity failures by kind of card, no bonus   {'number': 0, 'plus': 0, 'x2': 4708}
+monotonicity failures by kind of card, with bonus {'number': 76261, 'plus': 0, 'x2': 4195}

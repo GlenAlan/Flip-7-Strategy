@@ -1,0 +1,34 @@
+4 players. Self-play of win-aware tables (1000000 games per measurement).
+iteration 0: tables solved from the win table measured in the optimal-table field
+iteration 1: win table change max 0.2117 mean 0.02736; 2066580 table decisions changed; new tables vs old field 25.51% (49s)
+iteration 2: win table change max 0.0670 mean 0.00704; 791798 table decisions changed; new tables vs old field 25.07% (59s)
+iteration 3: win table change max 0.0762 mean 0.00385; 707949 table decisions changed; new tables vs old field 24.97% (19s)
+iteration 4: win table change max 0.0810 mean 0.00280; 432310 table decisions changed; new tables vs old field 25.04% (49s)
+iteration 5: win table change max 0.0973 mean 0.00302; 602394 table decisions changed; new tables vs old field 24.97% (43s)
+iteration 6: win table change max 0.0833 mean 0.00338; 445156 table decisions changed; new tables vs old field 25.00% (43s)
+
+  strategy (one seat) vs field                      share vs fair                 games  device
+  self-play tables vs self-play field              25.00%   +0.00  +/-0.04     4000000  GPU
+  self-play tables vs optimal-table field          28.56%   +3.56  +/-0.04     4000000  GPU
+  self-play tables vs card field                   23.73%   -1.27  +/-0.04     4000000  GPU
+  card vs self-play field                          26.26%   +1.26  +/-0.04     4000000  GPU
+  optimal table vs self-play field                 21.76%   -3.24  +/-0.04     4000000  GPU
+  iteration-0 tables vs self-play field            24.40%   -0.60  +/-0.04     4000000  GPU
+  best-response rules stay [25, 27, 29, 31, 40]    26.37%   +1.37  +/-0.04     4000000  GPU
+  (rule search 104s: stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5)
+
+value network: 7606328 training and 845148 test snapshots from 300000 self-play games
+  epoch 1: log loss 0.48422
+  epoch 2: log loss 0.48362
+  epoch 3: log loss 0.48391
+  epoch 4: log loss 0.48338
+  test log loss: constant 0.56273, win table (you, best opponent) 0.48596, network (you, three best opponents) 0.48360  (16s)
+  you 120, others 150 and 30 (and 0): network 0.292, win table 0.211
+  you 120, others 150 and 140 (and 0): network 0.219, win table 0.211
+  you 180, others 185 and 20 (and 0): network 0.485, win table 0.392
+  you 180, others 185 and 184 (and 0): network 0.352, win table 0.392
+
+  CPU only (exact solver every decision), against the self-play field:
+  Smart, win table from self-play field            29.05%   +4.05  +/-0.31       80000  CPU 52s
+  Smart, value network                             28.92%   +3.92  +/-0.31       80000  CPU 48s
+  Smart, value network + rollouts vs self-play field   30.57%   +5.57  +/-0.32       80000  CPU 309s

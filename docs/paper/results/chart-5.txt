@@ -1,0 +1,15 @@
+5 players: the endgame chart
+    you \ leader       <150  150-169  170-189  190-199     200+
+    <140                 -4       +1       +4       +6      +20
+    140-159              -4       -1       +0       +2      +20
+    160-179              -8       -3       +6       +3       -6
+    180+                -11       -6       -6       -6       -3
+  chart: from 150: -4/+1/+4/+6/+20 | -4/-1/+0/+2/+20 | -8/-3/+6/+3/-6 | -11/-6/-6/-6/-3
+
+On fresh deals (2000000 games per seat), win share and change with the chart:
+                                             round-optimal       chart    intermediate       chart
+  simple                                            25.00%       +0.50          18.90%       +0.31
+  intermediate                                      25.78%       +0.52          19.99%       +0.38
+  advanced                                          26.93%       +0.18          20.99%       +0.03
+  advanced, 8-12                                    27.28%       +0.18          21.30%       +0.04
+  (120s)

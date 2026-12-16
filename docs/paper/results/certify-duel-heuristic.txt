@@ -1,0 +1,27 @@
+Certificate for the two-player numbers-only game: X = card3, Y = perfect play.
+  sum 380: 380 rounds, 0 retries, widest half-width 3.56e-14, 165s
+  sum 360: 1560 rounds, 0 retries, widest half-width 1.08e-13, 617s
+  sum 340: 3540 rounds, 0 retries, widest half-width 2.89e-13, 1490s
+  sum 320: 6320 rounds, 0 retries, widest half-width 2.93e-13, 4456s
+  sum 300: 9900 rounds, 0 retries, widest half-width 3.06e-13, 5758s
+  sum 280: 14280 rounds, 0 retries, widest half-width 4.14e-13, 7275s
+  sum 260: 19460 rounds, 0 retries, widest half-width 4.21e-13, 9598s
+  sum 240: 25440 rounds, 0 retries, widest half-width 5.33e-13, 11960s
+  sum 220: 32220 rounds, 0 retries, widest half-width 5.71e-13, 14164s
+  sum 200: 39800 rounds, 0 retries, widest half-width 6.41e-13, 16480s
+  sum 180: 47420 rounds, 0 retries, widest half-width 7.29e-13, 18789s
+  sum 160: 54240 rounds, 0 retries, widest half-width 8.17e-13, 21027s
+  sum 140: 60260 rounds, 0 retries, widest half-width 8.60e-13, 23058s
+  sum 120: 65480 rounds, 0 retries, widest half-width 9.48e-13, 25014s
+  sum 100: 69900 rounds, 0 retries, widest half-width 1.05e-12, 26707s
+  sum  80: 73520 rounds, 0 retries, widest half-width 1.08e-12, 28232s
+  sum  60: 76340 rounds, 0 retries, widest half-width 1.16e-12, 29395s
+  sum  40: 78360 rounds, 0 retries, widest half-width 1.18e-12, 30125s
+  sum  20: 79580 rounds, 0 retries, widest half-width 1.20e-12, 30528s
+  sum   0: 80000 rounds, 0 retries, widest half-width 1.21e-12, 30702s
+80000 round evaluations (0 box retries) in 30702s
+X acts first in round 1, X wins: [46.8743825671%, 46.8743825673%]
+Y acts first in round 1, X wins: [46.8707847955%, 46.8707847958%]
+X's share over both starts:      [46.8725836813%, 46.8725836815%]
+widest enclosure 2.424e-12; solver values outside their enclosure: 0 of 80000; largest distance from the middle 1.887e-15
+saved the enclosures (lo, hi pairs) to sim-cache\duel\card3.cert.bin

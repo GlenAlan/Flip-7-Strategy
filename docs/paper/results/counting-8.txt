@@ -1,0 +1,32 @@
+Other counts, 8 players, one seat against 7 x the optimal table (CPU, 1000000 games per seat,
+same deals for every row; the best size of correction re-measured on fresh deals).
+
+Counts of single numbers:
+  The heuristic (no count)                         17.75%   +5.25  +/-0.03     8000000
+    + table count, 0.25 points per %               17.88%   +5.38  +/-0.03     8000000
+    + table count, 0.5 points per %                17.95%   +5.45  +/-0.03     8000000
+    + table count, 0.75 points per %               17.93%   +5.43  +/-0.03     8000000
+    + table count, 1 points per %                  17.85%   +5.35  +/-0.03     8000000
+    + 12 count, 0.25 points per %                  18.03%   +5.53  +/-0.03     8000000
+    + 12 count, 0.5 points per %                   18.11%   +5.61  +/-0.03     8000000
+    + 12 count, 0.75 points per %                  18.11%   +5.61  +/-0.03     8000000
+    + 12 count, 1 points per %                     18.04%   +5.54  +/-0.03     8000000
+    + 10-12 count, 0.25 points per %               18.48%   +5.98  +/-0.03     8000000
+    + 10-12 count, 0.5 points per %                18.66%   +6.16  +/-0.03     8000000
+    + 10-12 count, 0.75 points per %               18.64%   +6.14  +/-0.03     8000000
+    + 10-12 count, 1 points per %                  18.52%   +6.02  +/-0.03     8000000
+    + 8-12 count, 0.25 points per %                18.81%   +6.31  +/-0.03     8000000
+    + 8-12 count, 0.5 points per %                 19.04%   +6.54  +/-0.03     8000000
+    + 8-12 count, 0.75 points per %                19.00%   +6.50  +/-0.03     8000000
+    + 8-12 count, 1 points per %                   18.85%   +6.35  +/-0.03     8000000
+    + full count, 0.25 points per %                19.23%   +6.73  +/-0.03     8000000
+    + full count, 0.5 points per %                 19.49%   +6.99  +/-0.03     8000000
+    + full count, 0.75 points per %                19.45%   +6.95  +/-0.03     8000000
+    + full count, 1 points per %                   19.28%   +6.78  +/-0.03     8000000
+  On fresh deals (2000000 games per seat): The heuristic 17.76%
+    table count (0.5 per %): 17.95%, +0.19 points
+    12 count (0.5 per %): 18.11%, +0.35 points
+    10-12 count (0.5 per %): 18.66%, +0.90 points
+    8-12 count (0.5 per %): 19.04%, +1.28 points
+    full count (0.5 per %): 19.51%, +1.75 points
+  (181s)

@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+
+% A printable strategy card in three levels, one page each. Compile with: latexmk -lualatex strategy-card.tex
+% The rules are those of crates/strategies/src/levels.rs. The win shares are against round-optimal
+% opponents, with a million games a seat (docs/paper/results/levels.txt); the advanced row keeps the
+% count by hand, with the table on page 3 (docs/paper/results/card-count-by-hand.txt).
+\usepackage{fontspec}
+\usepackage[margin=2cm,top=1.4cm,bottom=1.4cm,footskip=0.65cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Flip 7 Strategy}}
+
+\pagestyle{empty}
+% The licence stands at the foot of the last page.
+\makeatletter
+\newcommand{\ps@licence}{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\footnotesize\textcopyright\ 2026 Glen Alan Pearce. \href{https://creativecommons.org/licenses/by/4.0/}{Licence: CC BY 4.0.}\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+% \level{number}{name}{what is new}: starts a level and its rule numbers again.
+\newcounter{rule}
+\newcommand{\level}[3]{\setcounter{rule}{0}{\LARGE\bfseries Level #1: #2}\par\vspace{0.1em}\if\relax\detokenize{#3}\relax\else#3\par\fi}
+% \playrule{name}{text}: one numbered rule.
+\newcommand{\playrule}[2]{\par\vskip 5pt\stepcounter{rule}\noindent
+  \makebox[0.8cm][l]{\hspace{0.15cm}\textbf{\arabic{rule}.}}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.8cm}\setlength{\parskip}{0.3em}\textbf{#1.} #2\ifhmode\strut\fi\end{minipage}\par}
+% \countstep{letter}{text}: one step of keeping the count.
+\newcommand{\countstep}[2]{\par\vskip -2pt\noindent\makebox[0.8cm][l]{\hspace{0.15cm}\textbf{#1.}}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.8cm}#2\ifhmode\strut\fi\end{minipage}\par}
+\newcommand{\partline}{\par\vskip 9pt{\color{black!40}\hrule height 0.4pt}\vskip 9pt}
+\newcommand{\tablehere}[1]{\par\vskip 7pt{\centering #1\par}\vskip 7pt}
+\newcommand{\m}{\symbol{"2212}}% minus sign
+
+% \order{rules}: under each level, so that a page can be used on its own.
+\newcommand{\order}[1]{Once anyone's total reaches 180, check rules #1 first. A player's \emph{total} is the points they have
+  banked plus the points in front of them this round, modifiers included.\par}
+\newcommand{\thumb}{Rule of thumb for four or more players: $21+2\times{}$(numbers held), but 40 with six.}
+
+% The rules that more than one level uses.
+\newcommand{\FreeHits}{\playrule{Free hits}{Hit while you have no number cards, and while you hold a Second Chance.}}
+\newcommand{\StayToWin}{\playrule{Stay to win}{Stay if your total is 200 or more, ahead of everyone who has finished the
+  round, and more than 20 points ahead of everyone still in it.}}
+\newcommand{\DontStopBehind}{\playrule{Don't stop behind}{Keep hitting if a player who has finished the round has a total of
+  200 or more and you are not ahead of them. Also keep hitting if your total is 180 or more and someone else's is at least
+  as high.}}
+\newcommand{\ActionCards}{\playrule{Action cards}{Freeze the opponent with the most points banked \emph{after taking off} the
+  points in front of them: 120 banked with 30 in front counts as 90. Play Flip Three on yourself while you hold no numbers,
+  otherwise on the opponent with the most points in front of them. Give a spare Second Chance to the opponent with the
+  lowest total.}}
+
+\begin{document}
+
+{\Huge\bfseries Flip 7 Strategy}\par\vspace{1em}
+
+% ----------------------------------------------------------------------------- simple
+\level{1}{Simple}{}
+\order{4 and 5}
+\FreeHits
+\playrule{Stay at 27}{Otherwise, stay as soon as your number cards add up to 27 or more. Ignore modifiers when you add
+  up. \emph{With two players, stay at 25.}}
+\playrule{Action cards go to the leader}{Freeze the opponent with the most points \emph{banked}. Play Flip Three on the
+  opponent with the highest total. Give a spare Second Chance to the opponent with the lowest total.}
+\StayToWin
+\DontStopBehind
+\vskip 5pt
+\textbf{Why these rules.} 27 is the best single stay point with four players. Stopping behind a player who has reached
+200 hands them the game, and a player still in the round can overtake a narrow lead.
+
+\textbf{Which level.} The simple level already gives you most of the gain. The table shows how often you win, in percent, when
+each of the other players always plays for the most points in the round.
+\tablehere{\begin{tabular}{@{}lccccc@{}}
+  \toprule
+  & \multicolumn{5}{c}{number of players}\\ \cmidrule(l){2-6}
+  you play & 2 & 3 & 4 & 5 & 6\\ \midrule
+  like the others & 50.0 & 33.3 & 25.0 & 20.0 & 16.7\\[2pt]
+  simple & 53.7 & 38.0 & 30.1 & 25.0 & 21.5\\
+  intermediate & 54.5 & 38.8 & 30.8 & 25.8 & 22.4\\
+  advanced & 55.3 & 39.9 & 31.5 & 26.5 & 23.1\\ \bottomrule
+\end{tabular}}
+Your own table may be easier or harder. With four players, the simple level wins about 34\% against players who stop too soon
+and 27\% against players who go for big scores. We also tested 29 strategies that other people have published. All of them
+won less often than the simple level.
+
+\newpage
+% ----------------------------------------------------------------------------- intermediate
+\level{2}{Intermediate}{Your stay point now depends on how many numbers you hold, and the action cards have better targets.}
+\order{3 and 4}
+\FreeHits
+\playrule{When to stay}{Stay as soon as your number cards (ignore modifiers) add up to at least your stay point,
+  the number in this table.
+  \tablehere{\begin{tabular}{lccccc}
+    \toprule
+    numbers held & 1 or 2 & 3 & 4 & 5 & 6\\ \midrule
+    stay at, four or more players & hit & 27 & 29 & 31 & 40\\
+    stay at, three players & hit & 26 & 27 & 29 & 40\\
+    stay at, two players & hit & 25 & 25 & 27 & 36\\ \bottomrule
+  \end{tabular}}
+  \thumb}
+\StayToWin
+\DontStopBehind
+\ActionCards
+\vskip 5pt
+\textbf{Why these rules.} Flip Three on yourself is nearly safe with no numbers, because only the three new cards can clash,
+and it moves you towards seven numbers. A Freeze banks the points in front of its target, so it hurts most someone who is
+far ahead with little in front of them.
+\partline
+{\Large\bfseries Endgame chart}\enspace for any level
+
+An optional extra, worth about half a point of win share at the simple and intermediate levels and less at the advanced. Use it
+once anyone's total is 150 or more. Add the number to your stay point; a negative number means stay sooner.
+\tablehere{\begin{tabular}{@{}lccccc@{}}
+  \toprule
+  & \multicolumn{5}{c}{the leading opponent's total}\\ \cmidrule(l){2-6}
+  you, banked & under 150 & 150--169 & 170--189 & 190--199 & 200 or more\\ \midrule
+  under 140 & \m4 & +1 & +4 & +6 & +20\\
+  140--159 & \m4 & \m1 & 0 & +2 & +20\\
+  160--179 & \m8 & \m3 & +6 & +3 & \m6\\
+  180 or more & \m11 & \m6 & \m6 & \m6 & \m3\\ \bottomrule
+\end{tabular}}
+Free hits, \emph{stay to win} and \emph{don't stop behind} still come first, and \emph{hit} in your level's table still
+means hit. At the advanced level the chart takes the place of rule 4, the scores; the count still applies.
+
+\textbf{Example.} You have 120 banked and hold 12, 9 and 7, which add up to 28. The leading opponent's total is
+185. The chart says +4, so your stay point is 31 instead of 27: hit.
+
+\newpage
+% ----------------------------------------------------------------------------- advanced
+\level{3}{Advanced}{Level 2 with two additions: a count of the high cards (rule 3) and the scores (rule 4).}
+\order{5 and 6}
+\FreeHits
+\playrule{When to stay}{Stay as soon as your number cards (ignore modifiers) add up to at least your stay point: the
+  number in this table, moved by rules 3 and 4.
+  \tablehere{\begin{tabular}{lcccccc}
+    \toprule
+    numbers held & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
+    stay at, four or more players & hit & 25 & 27 & 29 & 31 & 40\\
+    stay at, three players & hit & 25 & 26 & 27 & 29 & 40\\
+    stay at, two players & hit & 25 & 25 & 25 & 27 & 36\\ \bottomrule
+  \end{tabular}}
+  \thumb\ With two numbers you stay only if rules 3 and 4 lower the 25.}
+\playrule{The count}{Move your stay point by the high cards that have gone: see \emph{Keeping the count} below.}
+\playrule{The scores}{Compare the points banked. If you are at least 20 ahead of every other player, stay 3 points
+  sooner. If the leader has 140 or more and is at least 20 ahead of you, stay 3 points later.}
+\StayToWin
+\DontStopBehind
+\ActionCards
+\partline
+{\Large\bfseries Keeping the count}
+
+The more 12s have gone, the safer it is to hit while you hold a 12. The same goes for 11s and 10s.
+
+\textbf{As cards are dealt.} Count the 12s, 11s and 10s you see, your own included, and carry the counts on from round to round.
+After a shuffle, start again with the cards still in front of players.
+
+\textbf{When you decide.} Take these two steps for each 12, 11 or 10 that you hold.
+\countstep{a}{Find the column nearest to the number of cards left in the draw pile. A full deck has 94.}
+\countstep{b}{Compare your count with the usual count in that column. For each card \emph{more} than usual, raise your stay
+  point by the number in the last row. For each card \emph{fewer}, lower it by that number.}
+\tablehere{\begin{tabular}{@{}l*{9}{c}@{}}
+  \toprule
+  cards left in the draw pile & 90 & 80 & 70 & 60 & 50 & 40 & 30 & 20 & 10\\ \midrule
+  usual count of 12s & 1 & 2 & 4 & 5 & 6 & 7 & 8 & 10 & 11\\
+  usual count of 11s & 1 & 2 & 3 & 4 & 6 & 7 & 8 & 9 & 10\\
+  usual count of 10s & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\ \midrule
+  points for each card & 1 & 1 & 1 & 1 & 1 & 1 & 2 & 2 & 5\\ \bottomrule
+\end{tabular}}
+\textbf{Example.} Four players, about 50 cards left. You hold 12, 10 and 6, which add up to 28. You have seen nine 12s, three
+more than usual, and five 10s, the usual count. Your stay point goes up by 3, from 27 to 30: hit.
+
+\thispagestyle{licence}
+\end{document}

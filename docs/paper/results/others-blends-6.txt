@@ -1,0 +1,64 @@
+6 players: ideas of others in our rules; win share of one seat against a table of round-optimal players and of our heuristic, 250000 games per seat, +/-0.06
+  heuristic, gap slope -0.05                       21.76%     16.17%
+  heuristic, gap slope +0.00                       22.38%     16.66%
+  heuristic, gap slope +0.02                       22.48%     16.72%
+  heuristic, gap slope +0.05                       22.41%     16.70%
+  heuristic, gap slope +0.10                       21.78%     16.23%
+  heuristic, gap slope +0.15                       20.72%     15.40%
+  heuristic, gap slope +0.20                       19.55%     14.52%
+  25, no end rules, gap slope -0.05                16.26%     11.64%
+  25, no end rules, gap slope +0.00                17.19%     12.36%
+  25, no end rules, gap slope +0.02                17.43%     12.57%
+  25, no end rules, gap slope +0.05                17.75%     12.87%
+  25, no end rules, gap slope +0.10                18.08%     13.11%
+  25, no end rules, gap slope +0.15                18.06%     13.05%
+  25, no end rules, gap slope +0.20                17.84%     12.80%
+  27, no end rules, gap slope -0.05                17.00%     12.28%
+  27, no end rules, gap slope +0.00                17.75%     12.93%
+  27, no end rules, gap slope +0.02                17.95%     13.12%
+  27, no end rules, gap slope +0.05                18.15%     13.32%
+  27, no end rules, gap slope +0.10                18.32%     13.41%
+  27, no end rules, gap slope +0.15                18.13%     13.29%
+  27, no end rules, gap slope +0.20                17.80%     13.00%
+  27, two end rules, gap slope -0.05               20.00%     14.48%
+  27, two end rules, gap slope +0.00               20.55%     14.94%
+  27, two end rules, gap slope +0.02               20.68%     15.05%
+  27, two end rules, gap slope +0.05               20.77%     15.13%
+  27, two end rules, gap slope +0.10               20.68%     15.01%
+  27, two end rules, gap slope +0.15               20.22%     14.64%
+  27, two end rules, gap slope +0.20               19.62%     14.13%
+  heuristic + FlipSevenSim bands                   22.21%     16.51%
+  heuristic + half of the bands                    22.48%     16.70%
+  heuristic, only earlier when ahead               22.41%     16.67%
+  heuristic + 2 once a rival banked 160            22.56%     16.88%
+  heuristic + 3 once a rival banked 160            22.60%     16.96%
+  heuristic + 5 once a rival banked 160            22.63%     17.06%
+  heuristic + lead of 10 to stop at 200            22.25%     16.47%
+  heuristic + lead of 25 to stop at 200            22.33%     16.69%
+  20 cards would bust                              15.99%     11.24%
+  20 cards would bust, two end rules               18.56%     13.14%
+  21 cards would bust                              16.74%     11.92%
+  21 cards would bust, two end rules               19.36%     13.83%
+  22 cards would bust                              17.34%     12.52%
+  22 cards would bust, two end rules               20.03%     14.45%
+  23 cards would bust                              17.68%     12.86%
+  23 cards would bust, two end rules               20.44%     14.81%
+  24 cards would bust                              17.92%     13.09%
+  24 cards would bust, two end rules               20.74%     15.11%
+  25 cards would bust                              17.91%     13.24%
+  25 cards would bust, two end rules               20.86%     15.32%
+  26 cards would bust                              17.80%     13.26%
+  26 cards would bust, two end rules               20.85%     15.37%
+  threshold 24                                     16.72%     11.95%
+  threshold 24, two end rules                      19.37%     13.90%
+  threshold 25                                     17.19%     12.36%
+  threshold 25, two end rules                      19.89%     14.31%
+  threshold 26                                     17.54%     12.71%
+  threshold 26, two end rules                      20.30%     14.66%
+  threshold 27                                     17.75%     12.93%
+  threshold 27, two end rules                      20.55%     14.94%
+  threshold 28                                     17.83%     13.12%
+  threshold 28, two end rules                      20.74%     15.17%
+  threshold 29                                     17.75%     13.19%
+  threshold 29, two end rules                      20.76%     15.29%
+  (191s)

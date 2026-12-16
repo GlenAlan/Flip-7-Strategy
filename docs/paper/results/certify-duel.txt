@@ -1,0 +1,27 @@
+Certificate for the two-player numbers-only game: X = optimal, Y = perfect play.
+  sum 380: 190 rounds, 0 retries, widest half-width 3.55e-14, 71s
+  sum 360: 780 rounds, 0 retries, widest half-width 1.18e-13, 251s
+  sum 340: 1770 rounds, 0 retries, widest half-width 3.47e-13, 537s
+  sum 320: 3160 rounds, 0 retries, widest half-width 3.77e-13, 894s
+  sum 300: 4950 rounds, 0 retries, widest half-width 3.77e-13, 1336s
+  sum 280: 7140 rounds, 0 retries, widest half-width 4.10e-13, 1875s
+  sum 260: 9730 rounds, 0 retries, widest half-width 4.10e-13, 2531s
+  sum 240: 12720 rounds, 0 retries, widest half-width 4.33e-13, 3329s
+  sum 220: 16110 rounds, 0 retries, widest half-width 4.95e-13, 4195s
+  sum 200: 19900 rounds, 0 retries, widest half-width 4.95e-13, 5118s
+  sum 180: 23710 rounds, 0 retries, widest half-width 5.72e-13, 6086s
+  sum 160: 27120 rounds, 0 retries, widest half-width 6.12e-13, 6939s
+  sum 140: 30130 rounds, 0 retries, widest half-width 6.46e-13, 7682s
+  sum 120: 32740 rounds, 0 retries, widest half-width 7.09e-13, 8311s
+  sum 100: 34950 rounds, 0 retries, widest half-width 7.50e-13, 8824s
+  sum  80: 36760 rounds, 0 retries, widest half-width 7.95e-13, 9233s
+  sum  60: 38170 rounds, 0 retries, widest half-width 8.51e-13, 9524s
+  sum  40: 39180 rounds, 0 retries, widest half-width 8.96e-13, 9793s
+  sum  20: 39790 rounds, 0 retries, widest half-width 9.44e-13, 9966s
+  sum   0: 40000 rounds, 0 retries, widest half-width 9.97e-13, 10040s
+40000 round evaluations (0 box retries) in 10040s
+X acts first in round 1, X wins: [50.0011571378%, 50.0011571380%]
+Y acts first in round 1, X wins: [49.9988428620%, 49.9988428622%]
+X's share over both starts:      [49.9999999999%, 50.0000000001%]
+widest enclosure 1.994e-12; solver values outside their enclosure: 0 of 80000; largest distance from the middle 2.048e-15
+saved the enclosures (lo, hi pairs) to sim-cache\duel\optimal.cert.bin

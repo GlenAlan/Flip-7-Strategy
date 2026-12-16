@@ -1,0 +1,49 @@
+Ablation: 4 players, one seat against 3 round-optimal opponents (4000000 games per seat, same deals)
+  The heuristic                                    30.73%   +5.73  +/-0.02    16000000  change +0.00
+  no free hits with a Second Chance                27.33%   +2.33  +/-0.02    16000000  change -3.40
+  one threshold (27)                               30.54%   +5.54  +/-0.02    16000000  change -0.19
+  points-optimal thresholds                        30.11%   +5.11  +/-0.02    16000000  change -0.62
+  thresholds 1 lower                               30.84%   +5.84  +/-0.02    16000000  change +0.11
+  thresholds 1 higher                              30.41%   +5.41  +/-0.02    16000000  change -0.32
+  no E1                                            28.65%   +3.65  +/-0.02    16000000  change -2.08
+  E1 without the margin                            29.89%   +4.89  +/-0.02    16000000  change -0.84
+  E1 with margin 10                                30.52%   +5.52  +/-0.02    16000000  change -0.20
+  E1 with margin 30                                30.59%   +5.59  +/-0.02    16000000  change -0.14
+  E1 with margin 40                                30.39%   +5.39  +/-0.02    16000000  change -0.33
+  no E2                                            30.47%   +5.47  +/-0.02    16000000  change -0.26
+  no E3                                            30.11%   +5.11  +/-0.02    16000000  change -0.62
+  no E2 and no E3                                  28.29%   +3.29  +/-0.02    16000000  change -2.44
+  no endgame rules at all                          26.04%   +1.04  +/-0.02    16000000  change -4.69
+  never Flip Three on yourself                     30.49%   +5.49  +/-0.02    16000000  change -0.23
+  always Flip Three on yourself                    29.81%   +4.81  +/-0.02    16000000  change -0.92
+  Freeze the leader                                30.40%   +5.40  +/-0.02    16000000  change -0.33
+  Flip Three on the leader                         30.69%   +5.69  +/-0.02    16000000  change -0.04
+  random Freeze                                    26.86%   +1.86  +/-0.02    16000000  change -3.87
+  random Flip Three                                30.36%   +5.36  +/-0.02    16000000  change -0.37
+  random gifts                                     30.70%   +5.70  +/-0.02    16000000  change -0.03
+  random targets                                   26.30%   +1.30  +/-0.02    16000000  change -4.43
+
+Ablation: 4 players, one seat against 3 heuristic opponents (4000000 games per seat, same deals)
+  The heuristic                                    24.99%   -0.01  +/-0.02    16000000  change +0.00
+  no free hits with a Second Chance                21.99%   -3.01  +/-0.02    16000000  change -3.00
+  one threshold (27)                               24.65%   -0.35  +/-0.02    16000000  change -0.33
+  points-optimal thresholds                        23.91%   -1.09  +/-0.02    16000000  change -1.08
+  thresholds 1 lower                               24.91%   -0.09  +/-0.02    16000000  change -0.08
+  thresholds 1 higher                              24.86%   -0.14  +/-0.02    16000000  change -0.13
+  no E1                                            23.74%   -1.26  +/-0.02    16000000  change -1.24
+  E1 without the margin                            24.28%   -0.72  +/-0.02    16000000  change -0.71
+  E1 with margin 10                                24.71%   -0.29  +/-0.02    16000000  change -0.28
+  E1 with margin 30                                25.09%   +0.09  +/-0.02    16000000  change +0.10
+  E1 with margin 40                                25.07%   +0.07  +/-0.02    16000000  change +0.08
+  no E2                                            24.55%   -0.45  +/-0.02    16000000  change -0.43
+  no E3                                            24.37%   -0.63  +/-0.02    16000000  change -0.62
+  no E2 and no E3                                  22.53%   -2.47  +/-0.02    16000000  change -2.46
+  no endgame rules at all                          21.16%   -3.84  +/-0.02    16000000  change -3.82
+  never Flip Three on yourself                     24.60%   -0.40  +/-0.02    16000000  change -0.39
+  always Flip Three on yourself                    24.25%   -0.75  +/-0.02    16000000  change -0.74
+  Freeze the leader                                24.72%   -0.28  +/-0.02    16000000  change -0.27
+  Flip Three on the leader                         24.94%   -0.06  +/-0.02    16000000  change -0.05
+  random Freeze                                    21.68%   -3.32  +/-0.02    16000000  change -3.30
+  random Flip Three                                24.63%   -0.37  +/-0.02    16000000  change -0.36
+  random gifts                                     24.96%   -0.04  +/-0.02    16000000  change -0.02
+  random targets                                   21.05%   -3.95  +/-0.02    16000000  change -3.93

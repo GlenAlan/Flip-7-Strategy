@@ -1,0 +1,30 @@
+8 players, one seat against 7 x the optimal table, same deals for every row (500000 games per seat)
+
+  The card                                         16.90%   +4.40  +/-0.04     4000000  CPU
+  card-02                                          16.90%   +4.40  +/-0.04     4000000  CPU 72s  2 leaves  vs card +0.00
+  card-03                                          16.90%   +4.40  +/-0.04     4000000  CPU 10s  2 leaves  vs card +0.00
+  card-04                                          17.42%   +4.92  +/-0.04     4000000  CPU 10s  4 leaves  vs card +0.52
+  card-06                                          17.42%   +4.92  +/-0.04     4000000  CPU 26s  4 leaves  vs card +0.52
+  card-08                                          17.42%   +4.92  +/-0.04     4000000  CPU 21s  4 leaves  vs card +0.52
+  card-12                                          16.57%   +4.07  +/-0.04     4000000  CPU 16s  10 leaves  vs card -0.33
+  card-16                                          16.84%   +4.34  +/-0.04     4000000  CPU 19s  12 leaves  vs card -0.06
+  card-24                                          17.75%   +5.25  +/-0.04     4000000  CPU 14s  17 leaves  vs card +0.86
+  card-32                                          17.58%   +5.08  +/-0.04     4000000  CPU 17s  23 leaves  vs card +0.68
+  count-02                                         16.90%   +4.40  +/-0.04     4000000  CPU 20s  2 leaves  vs card +0.00
+  count-03                                         17.62%   +5.12  +/-0.04     4000000  CPU 20s  3 leaves  vs card +0.72
+  count-04                                         17.62%   +5.12  +/-0.04     4000000  CPU 15s  3 leaves  vs card +0.72
+  count-06                                         18.38%   +5.88  +/-0.04     4000000  CPU 20s  6 leaves  vs card +1.49
+  count-08                                         18.57%   +6.07  +/-0.04     4000000  CPU 21s  8 leaves  vs card +1.67
+  count-12                                         18.61%   +6.11  +/-0.04     4000000  CPU 21s  11 leaves  vs card +1.71
+  count-16                                         18.66%   +6.16  +/-0.04     4000000  CPU 19s  16 leaves  vs card +1.76
+  count-24                                         19.04%   +6.54  +/-0.04     4000000  CPU 53s  24 leaves  vs card +2.14
+  count-32                                         19.08%   +6.58  +/-0.04     4000000  CPU 62s  28 leaves  vs card +2.18
+  scratch-02                                        8.86%   -3.64  +/-0.03     4000000  CPU 20s  2 leaves  vs card -8.04
+  scratch-03                                        8.86%   -3.64  +/-0.03     4000000  CPU 19s  2 leaves  vs card -8.04
+  scratch-04                                        8.86%   -3.64  +/-0.03     4000000  CPU 16s  2 leaves  vs card -8.04
+  scratch-06                                       16.86%   +4.36  +/-0.04     4000000  CPU 16s  6 leaves  vs card -0.04
+  scratch-08                                       14.47%   +1.97  +/-0.03     4000000  CPU 12s  8 leaves  vs card -2.43
+  scratch-12                                       17.11%   +4.61  +/-0.04     4000000  CPU 11s  11 leaves  vs card +0.21
+  scratch-16                                       17.10%   +4.60  +/-0.04     4000000  CPU 16s  14 leaves  vs card +0.20
+  scratch-24                                       17.37%   +4.87  +/-0.04     4000000  CPU 14s  20 leaves  vs card +0.47
+  scratch-32                                       17.52%   +5.02  +/-0.04     4000000  CPU 115s  24 leaves  vs card +0.62

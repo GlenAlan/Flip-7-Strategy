@@ -1,0 +1,20 @@
+numbers: 4096 hands, best for points 18.5652176, score 0 in 31.3496%, 11.5134 rounds to 200
+a tie is shared: both maximise points 0.500000
+  18 points ahead: from 18-0 0.6259, from 100-82 0.6722, from 180-162 0.8232
+  best reply wins 0.559345  [3 s]
+  own total, other total: wins, score 0, mean, standard deviation of the round
+    0   0: 0.5593 0.3180  18.56  13.03
+  110 160: 0.1083 0.5670  15.92  18.95
+  110 135: 0.3094 0.4384  17.89  16.23
+  110 110: 0.5751 0.3406  18.52  13.61
+  110  85: 0.7966 0.2571  18.42  11.19
+  110  60: 0.9212 0.2106  18.04   9.70
+  150 150: 0.5742 0.3656  18.42  14.19
+  180 180: 0.5855 0.4372  17.84  15.88
+  190 190: 0.5855 0.4372  17.84  15.88
+a tie is lost: both maximise points 0.497731
+  18 points ahead: from 18-0 0.6237, from 100-82 0.6697, from 180-162 0.8218
+  best reply wins 0.557104  [6 s]
+a tie is won: both maximise points 0.502269
+  18 points ahead: from 18-0 0.6280, from 100-82 0.6747, from 180-162 0.8245
+  best reply wins 0.561860  [8 s]

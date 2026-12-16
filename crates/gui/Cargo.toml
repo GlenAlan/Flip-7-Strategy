@@ -1,0 +1,20 @@
+[package]
+name = "sim-gui"
+description = "The window: play or watch games, train against the strategy card, and simulate."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sim-gui"
+path = "src/main.rs"
+
+[dependencies]
+sim-engine.workspace = true
+sim-gpu.workspace = true
+sim-solver.workspace = true
+sim-strategies.workspace = true
+eframe.workspace = true

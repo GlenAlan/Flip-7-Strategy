@@ -1,0 +1,6 @@
+games checked:   20000
+games matching:  19914
+games diverging: 86
+first divergence, by kind:
+  decision_kind                 76   e.g. game 347, 386, 551, 831, 1216
+  decision_seat                 10   e.g. game 2574, 4202, 5099, 8017, 8120

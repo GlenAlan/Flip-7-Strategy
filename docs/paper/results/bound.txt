@@ -1,0 +1,15 @@
+Clairvoyant upper bound, 4 players, against 3 x card: 10000 games, search budget 20000 replays per game.
+  done in 230ms, 59 replays per game on average
+  the card's own line wins or ties    25.31% +/- 0.85
+  a winning or tying line found      100.00% +/- 0.00
+  proved lost (every line tried)       0.00%
+  undecided within the budget          0.00%
+  upper bound on any strategy's win share (ties as wins): 100.00% (95% confidence: below 100.00%)
+
+Clairvoyant upper bound, 2 players, against 1 x card: 10000 games, search budget 20000 replays per game.
+  done in 26ms, 18 replays per game on average
+  the card's own line wins or ties    50.37% +/- 0.98
+  a winning or tying line found       99.99% +/- 0.02
+  proved lost (every line tried)       0.01%
+  undecided within the budget          0.00%
+  upper bound on any strategy's win share (ties as wins): 99.99% (95% confidence: below 100.01%)

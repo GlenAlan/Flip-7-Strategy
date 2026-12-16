@@ -1,0 +1,27 @@
+4 players. Each strategy plays one seat, rotated through every seat, against 3 x Optimal table with sensible targets.
+Fair share 25.00%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.46%  -24.54  +/-0.00    16000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      28.03%   +3.03  +/-0.02    16000000  GPU
+  Optimal table, random targets                    21.47%   -3.53  +/-0.02    16000000  GPU
+  Optimal table (= the field)                      24.99%   -0.01  +/-0.02    16000000  GPU
+  Win-aware tables                                 28.40%   +3.40  +/-0.02    16000000  GPU
+  Card-counting thresholds                         28.88%   +3.88  +/-0.02    16000000  GPU
+  Tuned rules (stay [25, 27, 29, 31, 40])          28.79%   +3.79  +/-0.02    16000000  GPU
+  Tuned rules, adapt -2                            15.60%   -9.40  +/-0.02    16000000  GPU
+  Tuned rules, adapt 1                             28.50%   +3.50  +/-0.02    16000000  GPU
+  Tuned rules, adapt 2                             26.73%   +1.73  +/-0.02    16000000  GPU
+  Tuned rules, adapt 4                             21.13%   -3.87  +/-0.02    16000000  GPU
+  Look-ahead rule, full model                      24.44%   -0.56  +/-0.02    16000000  GPU
+  Look-ahead rule, numbers only (+SC)              24.03%   -0.97  +/-0.02    16000000  GPU
+  Stay at 25 (+SC), no endgame                     24.91%   -0.09  +/-0.02    16000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   24.71%   -0.29  +/-0.02    16000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      27.46%   +2.46  +/-0.02    16000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           28.79%   +3.79  +/-0.02    16000000  GPU
+  CPU only (exact solver every decision):
+  Smart: points, full-deck odds                    27.16%   +2.16  +/-0.19      200000  CPU 45s
+  Smart: + card counting                           28.94%   +3.94  +/-0.20      200000  CPU 20s
+  Smart: + hazards                                 28.57%   +3.57  +/-0.20      200000  CPU 21s
+  Smart: + win chance                              31.72%   +6.72  +/-0.20      200000  CPU 22s
+  Smart: + solver targets (everything)             32.21%   +7.21  +/-0.20      200000  CPU 35s

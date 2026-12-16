@@ -1,0 +1,38 @@
+4 players, opponents drawn at random from 19 published strategies (FlipSevenSim, table rule; Van den Ende, final rule; 2222-42, adaptive; strategy-lab, count, best targets; Murch, bust risk 25%; AleFire99, race-aware; Eppie, one-round optimum; flip_seven_bots, risk-adjusted; flip7-hub, balanced; Goh, one card ahead; jdettinger, risk 22%, full count; King Panda, 25, or 35 with six; gaffney2010, by the gap; lilian-miakito, 5 or 4 cards; KCClarke, 22; Dearlove, 21 cards would bust; Hendrik J, 23; Jun Hu, one card ahead; donald323, best of 575); 1000000 tables, the same for every row
+                                               win share        less our heuristic
+  ours: advanced, 8-12 + chart                    33.11%             1.98 +/-0.10
+  ours: heuristic + full count                    32.82%             1.69 +/-0.09
+  ours: advanced rules                            32.54%             1.41 +/-0.09
+  ours: heuristic + chart                         31.67%             0.55 +/-0.06
+  ours: heuristic                                 31.13%             0.00 +/-0.00
+  ours: simple rules                              30.32%            -0.81 +/-0.09
+  Van den Ende, final rule                        28.04%            -3.09 +/-0.11
+  AleFire99, race-aware                           28.01%            -3.12 +/-0.11
+  flip_seven_bots, risk-adjusted                  27.65%            -3.48 +/-0.12
+  FlipSevenSim, table rule                        27.47%            -3.65 +/-0.11
+  Hannay, 23 and chase                            27.43%            -3.70 +/-0.11
+  FlipSevenSim, fully tuned                       27.29%            -3.84 +/-0.11
+  2222-42, adaptive                               27.22%            -3.91 +/-0.12
+  flip7-hub, balanced                             26.78%            -4.35 +/-0.11
+  jdettinger, risk 22%, full count                26.69%            -4.44 +/-0.11
+  strategy-lab, count, best targets               26.50%            -4.63 +/-0.11
+  strategy-lab, count, plain targets              26.23%            -4.90 +/-0.11
+  King Panda, 25, or 35 with six                  26.09%            -5.04 +/-0.10
+  Jun Hu, one card ahead                          25.54%            -5.59 +/-0.10
+  Dearlove, 21 cards would bust                   25.50%            -5.62 +/-0.11
+  Goh, one card ahead                             25.38%            -5.75 +/-0.11
+  AleFire99, tally card                           25.28%            -5.85 +/-0.11
+  Murch, bust risk 25%                            25.25%            -5.88 +/-0.10
+  Murch, with end rule                            24.99%            -6.14 +/-0.11
+  Murch, risk by number of cards                  24.66%            -6.47 +/-0.11
+  Hendrik J, 23                                   24.59%            -6.54 +/-0.11
+  Murch, one card ahead                           24.38%            -6.75 +/-0.11
+  Van den Ende, 25 + 0.1 gap                      24.32%            -6.81 +/-0.11
+  KCClarke, 22                                    23.92%            -7.21 +/-0.11
+  gaffney2010, by the gap                         23.34%            -7.79 +/-0.11
+  strategy-lab, watch high                        22.56%            -8.57 +/-0.11
+  lilian-miakito, 5 or 4 cards                    20.72%           -10.41 +/-0.11
+  Eppie, one-round optimum                        20.05%           -11.07 +/-0.11
+  strategy-lab, bank 30                           18.14%           -12.99 +/-0.11
+  donald323, best of 575                          16.19%           -14.94 +/-0.11
+  (342s)

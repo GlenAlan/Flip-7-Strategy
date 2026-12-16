@@ -1,0 +1,140 @@
+\section{Two smaller games}\label{sec:solved}
+
+\subsection{Playing alone}\label{sec:solo}
+
+A player alone tries to reach 200 points in as few rounds as possible. Action cards act on that player. Every round starts with a
+full deck, a cancelled duplicate returns to the deck, and a Flip Three drawn during a Flip Three has no effect. Let $R(t)$ be the
+least expected number of rounds from a total of $t$, with $R(t)=0$ for $t\ge200$. If a round scores $X$,
+\[ R(t)=1+\min\,\E\bigl[R(t+X)\bigr], \]
+where the minimum is over the policies for one round. A round without points leads back to $t$, so $R(t)$ occurs on both sides. We
+solve for it by Newton's method, with one backward pass over the 34.9 million positions of a round per step.
+
+\begin{table}[t]
+\caption{Expected rounds to 200 points for one player. The last column is simulated with the deck kept between rounds,
+$\pm0.003$.\capmark{C}}\label{tab:solo}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule, stopping as soon as 200 is reached & Full deck & Kept deck \\
+\midrule
+Optimal policy                & 10.294 & 10.260 \\
+Thresholds 23, 24, 25, 26, 34 & 10.404 & 10.370 \\
+One threshold, 24             & 10.420 & 10.384 \\
+One threshold, 25             & 10.421 & 10.385 \\
+Thresholds --, 27, 29, 31, 40 & 10.574 & 10.528 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Far from the target the optimal policy is close to the one for points. It stops at about 23, 25, 26, 28 and 37 with two to six
+numbers. From a total of 180 it stops as soon as it reaches 200. Even from 199 it needs 1.04 rounds. The higher
+thresholds that win against opponents take 0.28 rounds longer here (\cref{tab:solo}).
+
+\subsection{Two players, number cards only}\label{sec:duel}
+
+Let $W(a,b)$ be the probability that the player who acts first in a round wins, when that player has $a$ points and the dealer $b$.
+The deck contains the 79 number cards and is full at the start of every round, and the bonus applies. If a round scores $x$ and $y$
+and nobody has reached 200, the dealer acts first in the next round, and the first player wins with probability $1-W(b+y,a+x)$.
+Both players see all cards. One round is therefore a game of perfect information with about nine million positions, which backward
+induction solves. Only a round without points leads from $(a,b)$ to $(b,a)$, and we solve the two pairs together by Newton's method.
+This takes 141,473 rounds for the whole game.
+
+\begin{table}[t]
+\caption{Two players, number cards only, optimal play: the probability in percent that the player who acts first in the round wins,
+by the totals of that player (rows) and of the dealer (columns).\capmark{C}}\label{tab:duel}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}r*{7}{r}@{}}
+\toprule
+ & 0 & 50 & 100 & 150 & 180 & 190 & 199 \\
+\midrule
+0   &  50.00 &  19.82 &   3.40 &  0.11 &  0.00 &  0.00 &  0.00 \\
+50  &  80.17 &  50.02 &  16.32 &  1.37 &  0.02 &  0.00 &  0.00 \\
+100 &  96.60 &  83.63 &  50.18 & 10.92 &  1.04 &  0.10 &  0.00 \\
+150 &  99.89 &  98.63 &  89.01 & 50.99 & 15.96 &  9.68 &  5.76 \\
+180 & 100.00 &  99.98 &  98.93 & 84.74 & 46.37 & 38.68 & 31.31 \\
+190 & 100.00 & 100.00 &  99.90 & 90.42 & 55.21 & 44.80 & 39.97 \\
+199 & 100.00 & 100.00 & 100.00 & 94.25 & 66.10 & 51.70 & 44.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A lead of 50 points at the start wins 80\% of the time. Near the target it is better to act last, because the dealer decides after
+seeing the other player's card: from 180 each, the first player wins 46.37\% (\cref{tab:duel}).
+
+We also let one player follow a fixed rule while the other plays the best reply to it (\cref{tab:duelrules}). The worst losses of the
+first rule are next to the target, up to 29.5 points from 199 against 187. The end rules remove most of them.
+
+\begin{table}[t]
+\caption{Two players, number cards only: win share of a fixed rule against its best reply, and the loss when a round starts with equal
+totals. The thresholds are 25, 25, 27 and 36 for three to six cards.\capmark{C}}\label{tab:duelrules}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Loss from equal totals} \\
+\cmidrule(l){3-6}
+Rule & Wins & 0 & 100 & 150 & 190 \\
+\midrule
+\Cref*{P-cor:standard}, no end rules  & 40.55\% & 9.45 & 10.72 & 13.59 & 17.54 \\
+Thresholds, rules 3(a) and 3(b)      & 44.95\% & 5.05 & 5.42 & 5.44 & 7.46 \\
+Thresholds, rule 3 ($\sigma$)        & 46.87\% & 3.13 & 3.19 & 1.92 & 0.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Best replies in the race}\label{sec:replies}
+
+In the race of \cref{sec:race} a player can also take the totals into account. We computed the best reply to opponents who all maximise their points in every
+round. With two players, and with up to four for number cards, the calculation is exact. In the other cases we calculated a good reply, so
+the true values are higher (\cref{tab:replies}).
+
+\begin{table}[t]
+\caption{Win share in percent of a good reply to opponents who maximise points, in the race with independent rounds. The bonus
+applies. Values with $\ge$ are lower bounds.\capmark[races, race]{C} With four or more players the lower bounds come from 16 million
+races, $\pm0.02$.\capmark{S}}\label{tab:replies}
+\centering\footnotesize
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Players & Equal & Number cards & Full round \\
+\midrule
+2 & 50.00 & 55.93       & 54.56 \\
+3 & 33.33 & 40.45       & $\ge38.77$ \\
+4 & 25.00 & 32.71       & $\ge30.85$ \\
+5 & 20.00 & $\ge27.90$  & $\ge25.99$ \\
+6 & 16.67 & $\ge24.70$  & $\ge22.67$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For two players with number cards we also computed an equilibrium. In each round both choose a policy without seeing the cards of the other. Against the
+equilibrium a player who maximises points wins 47.00\%.\claim[races, nash]{C} Mixing policies hardly matters. A player who plays one fixed policy at every pair of
+totals, and tells the opponent which, can still win between 49.99746\% and 49.99750\%.\claim[races, pure]{C}
+
+\subsection{Bounds}\label{sec:intervals}
+
+These values come from floating-point arithmetic and from an iteration that was stopped after finitely many steps. A second program bounds them. It
+evaluates the rounds with every quantity held as a lower and an upper bound, and rounds each operation outwards. The value of a round
+does not decrease when the value of an outcome increases, so bounds on the outcomes give bounds on the round. For the
+round that leads back to the same totals we use the following.
+
+\begin{proposition}\label{prop:box}
+Let $g$ map a closed interval $B$ into itself, with $|g(r)-g(r')|\le q|r-r'|$ for some $q<1$. Then $g$ has exactly one fixed point in
+$B$, and it lies in $g(B)$. The same holds for a pair of intervals, with the larger of the two differences.\claim[fixedPoint\_Icc, fixedPoint\_Icc\_prod]{P}
+\end{proposition}
+\begin{proof}
+Repeated application of $g$ converges to a fixed point in $B$, which is unique because $q<1$. Then $r^*=g(r^*)\in g(B)$.
+\end{proof}
+
+Here $g(r)$ is the value of the round if a round without points is worth $r$, and $q$ is the largest probability of such a round
+over all policies. It is below 1. With some positive probability the next cards are 12, 11, 10, 9, 8, 7 and 6, for each player in
+turn. Every player is dealt a card and cannot stop without one, so whoever stops banks at least 12 points, and otherwise
+somebody reaches seven numbers.
+
+The program takes an interval of half-width about $10^{-12}$ around the computed value and confirms that $g$ maps it into itself. This
+succeeded for all 200 totals of one player and all 40,000 pairs of two players.\claim{C} In particular
+\begin{align*}
+  R(0)&\in[10.294372159590,\,10.294372159598],\\
+  W(0,0)&\in[0.500011571377,\,0.500011571380].
+\end{align*}
+The win share of $\sigma$ against its best reply lies between 46.8725836813\% and 46.8725836815\%. The other two rules in
+\cref{tab:duelrules} were not bounded in this way. These bounds rely on the program, the compiler and the rounding of the processor. The
+two programs agree to within $2\times10^{-15}$.

@@ -1,0 +1,17 @@
+warning [18355/18367] Replayed CardProofs.Stopping
+warning [18356/18367] Ran CardProofs.Stopping:irArts
+warning [18357/18367] Replayed CardProofs.Numbers
+warning [18358/18367] Ran CardProofs.Numbers:irArts
+warning [18359/18367] Replayed CardProofs.Decision
+warning [18360/18367] Ran CardProofs.Decision:irArts
+warning [18361/18367] Replayed CardProofs.Certificate
+warning [18362/18367] Ran CardProofs.Certificate:irArts
+warning [18363/18367] Built CardProofs.ModelR (3359s)
+warning [18364/18367] Ran CardProofs.ModelR:irArts
+warning [18365/18367] Built CardProofs (34s)
+warning [18366/18367] Ran CardProofs:irArts
+Build completed successfully (18367 jobs).
+
+real	56m50.544s
+user	0m0.015s
+sys	0m0.047s

@@ -1,0 +1,19 @@
+[package]
+name = "sim-certify"
+description = "Independent interval-arithmetic certificates for the solved solo and two-player values."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "certify"
+path = "src/main.rs"
+
+[dependencies]
+# Only for the rules being valued (`duel::View` and the rule functions) and for the
+# solvers' values used as starting guesses. No round logic is shared.
+sim-solver.workspace = true
+rayon = "1"

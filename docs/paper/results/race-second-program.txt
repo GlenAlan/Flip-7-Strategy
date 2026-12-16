@@ -1,0 +1,4 @@
+full         5887 shares, largest difference 8.9e-13 (8 players, tau' among rho)
+numbers      5887 shares, largest difference 5.5e-14 (8 players, tau among 39)
+numbers0     5887 shares, largest difference 5.4e-14 (8 players, 26 among 39)
+all shares compared

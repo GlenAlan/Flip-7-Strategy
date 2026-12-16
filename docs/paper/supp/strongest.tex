@@ -1,0 +1,76 @@
+\section{The benchmark player}\label{sec:strongest}
+
+\subsection{Construction}
+
+Let $w(a,b)$ be the probability of winning from the start of a round with total $a$ when the best opponent has $b$. We estimate it from
+games in which all players use $\rho$. The policy $\pi$ decides as follows.
+\begin{enumerate}
+  \item \textit{Away from the end.} It computes the probabilities of the next cards from the cards left in the deck. Then it solves
+  its own round for the largest expected $w$, where the points in front of the opponents count as banked. The solution
+  includes the measured chance per turn of being frozen or made to draw three cards. If it would stop, it solves again with the
+  modifiers left in the deck.
+  \item \textit{Targets.} It aims each card where it costs an opponent most points, weighted by how far ahead that opponent is. It
+  plays Flip Three on itself if that costs less than 0.5 points.
+  \item \textit{Near the end.} Once a total is within 50 points of the target, it chooses between drawing and stopping by playing the
+  rest of the game out up to 8000 times for each, with the same random cards. The opponents use $\rho$, and it continues with $\sigma_0$ of \cref{sec:derivation}. It
+  stops early when one action leads by three standard errors.
+\end{enumerate}
+
+\begin{table}[t]
+\caption{How the benchmark player was built. The last three rows were measured on other deals than the rows above, and the last row in a run of its own.\capmark{S}}\label{tab:build}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Solver at every decision & Win share & $\pm$ \\
+\midrule
+Most points, full deck, two end rules & 27.16\% & 0.19 \\
++ cards left in the deck              & 28.94\% & 0.20 \\
++ opponents' Freeze and Flip Three    & 28.57\% & 0.20 \\
++ probability of winning, not points  & 31.72\% & 0.20 \\
++ targets by the solver               & 32.21\% & 0.07 \\
++ Flip Three on itself when cheap     & 32.42\% & 0.07 \\
+\midrule
+The same, other deals                 & 32.33\% & 0.14 \\
++ modifiers left in the deck          & 32.98\% & 0.15 \\
++ playing out the end ($\pi$)         & 34.56\% & 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Knowledge of the deck adds 1.8 points. Taking the probability of winning as the goal then adds another 3.2 (\cref{tab:build}). The other two large
+gains come from tracking the modifiers, which changes 26\% of the decisions to stop, and from playing out the end. Measuring $w$ again
+with $\pi$ as one of the players changes nothing.
+
+If all choices between drawing and stopping are played out, and not only those near the end, the win share rises to 34.86\%, by
+$0.29\pm0.16$ points on the same deals.\claim{S} This takes about eight times as long, so we measured it only with four players and
+keep $\pi$ as it is. The number of games matters. With up to 500 for each choice instead of 8000, it is only 30.91\%.
+
+\subsection{Testing it}
+
+By \cref{thm:nogain} a policy is optimal if no single change of action improves it. We took one decision from each of 2000 games,
+played every alternative out 400 times, chose on one half of these games and measured on the other.
+
+\begin{result}\label{res:audit}
+Changing the decisions of $\pi$ to draw or stop wherever an alternative led by two standard errors gains $0.01\pm0.17$ points per game.
+Changing its targets gains $0.45\pm0.48$.\claim{S}
+\end{result}
+
+The test covers only single changes and only these opponents.
+
+\subsection{Extensions without effect}
+
+\paragraph{Exact search.} Near the end one can also enumerate all cards to the end of the round. With a limit of 20,000 positions
+this settles 10.5\% of the decisions near the end, and with 200,000 only 16\%. It agrees with the played-out games in 89\% of
+them, and using it changes the win share by less than the error of 0.6 points.
+
+\paragraph{Self-play.} We built tables that maximise $w$, let four copies play, measured $w$ again and repeated. After one step the tables no
+longer gain against themselves. They win 28.6\% against $\rho$, hardly more than the 28.4\% of tables built from games of $\rho$.
+
+\paragraph{A learned value.} A network with two hidden layers of 32 units, trained on 7.6 million positions and tested on 0.8 million, predicts the winner
+slightly better from all four totals than $w$ does from two (log loss 0.4836 and 0.4860). In the solver it wins as
+often as $w$: 28.92\% and 29.05\% against the self-play tables, $\pm0.31$.
+
+\paragraph{The last active player.} This player must play Freeze and Flip Three on themselves. The simulator follows the rule, and the games
+played out near the end include it. The solver does not: it treats both cards as blanks. If it counts them, it gains 0.02
+points in a million games. The heuristic ignores the rule as well, although it makes 19\% of its decisions as the last active player. With
+thresholds one lower in this case it gains 0.09 points against $\rho$ and 0.01 against~$\sigma$.\claim{S}

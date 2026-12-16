@@ -1,0 +1,30 @@
+Two players: 'card' is the card's two-player line (25/25/25/27/36).
+
+2 players: win share minus the fair share (50.00%), in points, for one seat playing each
+strategy (columns) at tables where everyone else plays the row's strategy (1000000 games per seat).
+'tuned here' = the best rule set found by tuning against that table (from the heuristic, quick search,
+re-measured on fresh deals); 'short' = how far the heuristic (final) is behind it.
+
+  table                               25+end optimal   tuned    card card+E3   final  tuned here      short
+  cautious: stay at 15                +17.29  +14.24  +19.25  +19.00  +19.30  +19.30      +19.95       0.68   (7s)
+      tuned: stay_at=13,255,24,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<2
+  stay at 20                           +6.07   +3.37   +7.83   +7.75   +8.38   +8.38       +8.45       0.09   (6s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  stay at 25                           +2.38   +0.47   +4.01   +3.97   +4.79   +4.79       +4.84       0.04   (5s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  reckless: stay at 35                +12.89  +12.04  +14.04  +13.95  +14.40  +14.40      +14.71       0.27   (6s)
+      tuned: stay_at=13,255,24,25,27,36 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<2
+  stay at 25 + endgame rules           -0.02   -2.04   +1.76   +1.75   +2.10   +2.10       +2.68       0.56   (5s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=50 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers
+  optimal table (points)               +2.04   -0.04   +3.69   +3.67   +4.46   +4.46       +4.54       0.05   (2s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  optimal table, random targets        +8.70   +6.53  +10.13  +10.13  +10.84  +10.84      +10.90       0.00   (1s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers
+  win-aware tables                     +0.42   -2.40   +1.97   +1.96   +2.26   +2.26       +2.71       0.41   (4s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=50 chase=1 adapt=0 push=10 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers
+  the card                             -1.77   -3.65   -0.02   -0.03   +0.73   +0.73       +1.27       0.50   (2s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=50 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers
+  the card + E3                        -2.13   -4.47   -0.80   -0.80   -0.04   -0.04       +0.34       0.34   (3s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=50 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers
+  the heuristic                        -2.13   -4.47   -0.80   -0.80   -0.04   -0.04       +0.34       0.34   (4s)
+      tuned: stay_at=13,255,25,25,27,36 sc_hit=1 endgame=1 lead=50 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=no-numbers

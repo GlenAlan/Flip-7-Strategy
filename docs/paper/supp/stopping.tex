@@ -1,0 +1,124 @@
+\section{Optimal stopping}\label{sec:stopping}
+
+\begin{definition}
+A \emph{stopping problem} has states $x$ with payoffs $r(x)\ge0$ and finitely many outcomes $i$. In state $x$ the player stops and
+receives $r(x)$, or draws. Outcome $i$ then has probability $p_i(x)$ and leads to the state $x_i$. With the remaining
+probability the round ends with payoff~0. Let $\E_x[f]=\sum_ip_i(x)f(x_i)$.
+\end{definition}
+
+A policy specifies for each state and each number $n$ of draws still allowed whether to draw. Let $V^\pi_n(x)$ be its expected payoff.
+A round lasts at most 25 draws, so the limit $n$ is only a convenience. The \emph{optimal value} is defined by $V_0=r$ and
+\[ V_{n+1}(x)=\max\bigl(r(x),\,\E_x[V_n]\bigr). \]
+
+\begin{theorem}\label{thm:bellman}
+No policy has a higher value than $V_n$. The policy that draws if and only if $r(x)<\E_x[V_n]$ attains it.\claim[greedy\_optimal]{P}
+\end{theorem}
+\begin{proof}
+By induction on $n$. If $\pi$ draws in $x$, then $V^\pi_{n+1}(x)=\E_x[V^\pi_n]\le\E_x[V_n]\le V_{n+1}(x)$. If it stops,
+$V^\pi_{n+1}(x)=r(x)\le V_{n+1}(x)$. For the stated policy both steps are equalities.
+\end{proof}
+
+\begin{lemma}\label{lem:free}
+If $\E_x[r]\ge r(x)$, then drawing is optimal in $x$.\claim[opt\_draw\_of\_no\_loss]{P}
+\end{lemma}
+\begin{proof}
+$V_n\ge r$ at every state, so $\E_x[V_n]\ge\E_x[r]\ge r(x)$.
+\end{proof}
+
+The \emph{look-ahead rule} draws if and only if $r(x)<\E_x[r]$. Let $B$ be the set of states where it stops. The problem is
+\emph{monotone} if every draw from a state in $B$ leads to a state in $B$.
+
+\begin{theorem}[Chow and Robbins \citep{chow63}, finite case]\label{thm:lookahead}
+In a monotone problem the look-ahead rule is optimal.\claim[ola\_optimal]{P}
+\end{theorem}
+\begin{proof}
+First, $V_n=r$ on $B$, by induction on $n$. If it holds for $n$ and $x\in B$, every outcome lies in $B$, so
+$\E_x[V_n]=\E_x[r]\le r(x)$ and $V_{n+1}(x)=r(x)$. The rule is therefore right to stop in $B$. Outside $B$ it draws, and
+$\E_x[V_n]\ge\E_x[r]>r(x)$, so it is right to draw.
+\end{proof}
+
+\begin{proposition}\label{prop:forced}
+Being made to draw $m$ times and then playing optimally is worth at most $V_n(x)$. The loss is zero if and only if drawing is
+optimal at each of the forced draws that can occur.\claim[forced\_le\_opt, forced\_eq\_opt\_iff]{P}
+\end{proposition}
+\begin{proof}
+Let $F_m$ be the value with $m$ forced draws left. By induction $\E_x[F_{m}]\le\E_x[V_n]\le V_{n+1}(x)$. Equality holds
+throughout if and only if each forced draw attains the maximum.
+\end{proof}
+
+\subsection{Other goals}\label{sec:goals}
+
+Let a deck have finitely many cards. A \emph{number card} has a kind, and a second card of a kind ends the round with payoff~0. Other cards,
+such as additive modifiers and blanks, have no kind. Card $c$ adds $v_c\ge0$ points, and the round may also end at any other hands, with
+the points in front. A score of $s$ is worth $w(s)$, where $w\ge0$ does not decrease and $w(s)>0$ for $s>0$.
+
+\begin{theorem}\label{thm:goals}
+If $w$ is log-concave, the look-ahead rule is optimal for every such deck.\claim[Luck.deck\_la\_optimal]{P}
+\end{theorem}
+\begin{proof}
+Let the rule stop with score $s$. First let $w(s)>0$, and let $D$ count the duplicates left. Then $D\ge\sum_c\bigl(w(s+v_c)/w(s)-1\bigr)$, summed over the
+safe cards. After a safe draw of $m$ every duplicate is still a duplicate, the sum has fewer terms, and each term left has not increased,
+because $w(s+v_m+v_c)/w(s+v_m)\le w(s+v_c)/w(s)$. The rule stops again, and \cref{thm:lookahead} applies. Now let $w(s)=0$, so
+$s=0$. The rule stops only if no safe card has a value, and then no draw is ever worth anything.
+\end{proof}
+
+\begin{theorem}\label{thm:goalsneeded}
+If $w(s)\,w(s+x+y)>w(s+x)\,w(s+y)$ for some $s,x,y$, there is a deck with three kinds of number cards for which the look-ahead rule is not optimal,
+however ties are broken.\claim[Luck.exists\_deck\_of\_not\_logConcave]{P}
+\end{theorem}
+\begin{proof}
+Write $p,\alpha,\tau,\omega$ for the worth of $s$, $s+x$, $s+y$ and $s+x+y$, so $p>0$ and $\varepsilon=p\omega/\tau-\alpha>0$. The player holds a card worth
+$s$. The other $N=D+A+T$ cards are $D$ of the same kind, $A$ worth $x$ and $T$ worth $y$. Let $D$ be the smallest number with
+$A\alpha+T\tau<Np$. The rule then stops, and a draw loses at most $p/N$ on average. After a card worth $x$ a second draw is worth
+$T\omega/(N-1)$, which tends to $\alpha+\varepsilon$ as $T$ grows. This adds nearly $A\varepsilon/N$, and more than $p/N$ if $A>p/\varepsilon$
+and $T$ is large.
+\end{proof}
+
+Together these are \cref*{P-thm:goal}. Every concave goal is log-concave, and so are its powers. So is the probability of beating a total with
+a log-concave distribution.\claim[logConcave\_of\_concave\\LogConcave.pow\\logConcave\_of\_density]{P} In the last round of the game the
+opponents' totals are not of this kind, so the theorem does not cover it. The same argument gives the known rule to stop at 20 for a turn
+of the dice game Pig.\claim[Luck.pig\_hold\_at\_twenty]{P}
+
+\begin{table}[t]
+\caption{Small decks for which looking one card ahead stops too early: the cards, the hand, its score, and the optimal value.
+In the first deck three different numbers earn 6 extra points.\capmark[bonus\_example, secondChance\_example, double\_example]{P}}\label{tab:small}
+\centering\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Deck & Hand & Stop & Optimal \\
+\midrule
+4, 4, 1, 2, with the bonus & 4 & 4 & $13/3$ \\
+3, 3, 2, Second Chance     & 3 & 3 & $10/3$ \\
+0, 0, 8, $+10$, $\times2$  & 0, $+10$ & 10 & $31/3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{thm:goals} does not hold for the other special cards (\cref{tab:small}). The look-ahead rule does not take into account that a bonus makes a
+later draw more valuable, or that a Second Chance makes it safer. Cards that multiply the whole score do no harm.\claim[Luck.double\_la\_optimal]{P} The rule
+fails with $\times2$ only because in this game $\times2$ does not double the additive modifiers.
+
+\subsection{Decision problems and certificates}
+
+Let the player now choose among finitely many actions $a$, with probabilities $p_i(x,a)$. Then $V_{n+1}(x)=\max_a\sum_i
+p_i(x,a)V_n(x_i)$, and \cref{thm:bellman} holds with the same proof.
+
+\begin{theorem}\label{thm:nogain}
+If no single change of action, followed by the policy itself, improves a policy at any state, then the policy is optimal.\claim[val\_eq\_opt\_of\_no\_gain]{P}
+\end{theorem}
+\begin{proof}
+Suppose $V^\pi_n=V_n$. By assumption $V^\pi_{n+1}(x)$ is at least $\max_a\sum_ip_i(x,a)V_n(x_i)=V_{n+1}(x)$, and no policy exceeds
+$V_{n+1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:certificate}
+Let $V$ be a table of values and $h(x)\in\{0,1,\dots\}$ a rank for each state. Suppose that a state of rank~0 is finished and
+$V(x)$ is its payoff, and that every other state satisfies $V(x)=\max_a\sum_ip_i(x,a)V(x_i)$, with every possible $x_i$ of smaller
+rank. Then $V(x)=V_n(x)$ for all $n\ge h(x)$.\claim[opt\_eq\_of\_certificate]{P}
+\end{theorem}
+\begin{proof}
+By induction on $n$. All successors of $x$ have rank below $h(x)$, so $V_{n}(x_i)=V(x_i)$, and the recursion for $V_{n+1}(x)$
+becomes the assumed equation.
+\end{proof}
+
+Each condition concerns one state and its successors. A table can therefore be checked in one pass, however it was found.

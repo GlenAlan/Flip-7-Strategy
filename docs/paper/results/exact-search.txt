@@ -1,0 +1,7 @@
+4 players, one seat against 3 x optimal table; same deals for every row
+  Smart + endgame rollouts                         34.64%   +9.64  +/-0.60       24000  CPU 110s
+  Smart + exact endgame (20000 positions), no rollouts   32.75%   +7.75  +/-0.59       24000  CPU 1614s
+      endgame decisions searched exactly: 22949 of 211282 (10.9%)
+  Smart + exact endgame (20000), rollouts when too big   34.56%   +9.56  +/-0.60       24000  CPU 615s
+      endgame decisions searched exactly: 21631 of 206798 (10.5%)
+      rollouts chose the exact answer in 19290 of 21631 of those decisions (89.2%)

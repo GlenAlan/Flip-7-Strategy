@@ -1,0 +1,2 @@
+Modifiers: 4 players, the strongest policy without playing out the end (20000 games per seat, CPU).
+Tracking the modifiers left in the deck changes 105514 of 412160 decisions to stop (25.6%).

@@ -1,0 +1,6 @@
+3 players. Each strategy plays one seat, rotated through every seat, against 2 x Optimal table with sensible targets.
+Fair share 33.33%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  CPU only (exact solver every decision):
+  Smart: + endgame rollouts                        43.09%   +9.75  +/-0.15      399999  CPU 3912s

@@ -1,0 +1,37 @@
+Two-player numbers-only game, fresh deck each round, target 200: X = strategy card, two-player line with E3: stay at 25/25/25/27/36, endgame rules (margin 20, E3 at 20), Y = optimal play
+Newton starts from the optimal-play values; 32 pairs at once, one round per thread
+  sum 380 done: 1004 round solves, 38s
+  sum 360 done: 4534 round solves, 124s
+  sum 340 done: 9728 round solves, 244s
+  sum 320 done: 18248 round solves, 446s
+  sum 300 done: 28534 round solves, 683s
+  sum 280 done: 41612 round solves, 983s
+  sum 260 done: 57252 round solves, 1341s
+  sum 240 done: 75668 round solves, 1764s
+  sum 220 done: 96660 round solves, 2246s
+  sum 200 done: 120108 round solves, 2783s
+  sum 180 done: 144816 round solves, 3350s
+  sum 160 done: 166880 round solves, 3883s
+  sum 140 done: 186038 round solves, 4345s
+  sum 120 done: 202420 round solves, 4748s
+  sum 100 done: 216080 round solves, 5075s
+  sum  80 done: 227234 round solves, 5353s
+  sum  60 done: 235696 round solves, 5565s
+  sum  40 done: 241802 round solves, 5707s
+  sum  20 done: 245464 round solves, 5793s
+  sum   0 done: 246718 round solves, 5839s
+solved in 5840s
+X acts first in round 1: X wins 46.874383%
+Y acts first in round 1: X wins 46.870785%
+X's share over both starts: 46.872584%
+chance that the player acting first this round wins (rows: their total, columns: the dealer's):
+             0      50     100     150     180     190     195     199
+     0  46.87%  17.59%   2.19%   0.01%   0.00%   0.00%   0.00%   0.00%
+    50  76.13%  46.26%  13.83%   0.62%   0.00%   0.00%   0.00%   0.00%
+   100  94.93%  80.62%  46.91%   8.94%   0.46%   0.03%   0.00%   0.00%
+   150  99.70%  98.02%  87.89%  49.27%  13.67%   8.35%   6.29%   4.74%
+   180  99.99%  99.93%  98.86%  84.36%  44.79%  38.28%  34.81%  31.24%
+   190 100.00% 100.00%  99.88%  89.74%  54.46%  43.35%  41.07%  39.48%
+   195 100.00% 100.00%  99.99%  90.94%  58.22%  46.91%  43.12%  41.43%
+   199 100.00% 100.00% 100.00%  91.93%  59.41%  50.94%  45.78%  43.10%
+saved values to sim-cache\duel\card3.bin

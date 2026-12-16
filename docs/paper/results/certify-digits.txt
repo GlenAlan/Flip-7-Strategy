@@ -1,0 +1,5 @@
+The enclosures at the start of the game, with twelve decimals, read from the files that certify saves:
+  expected rounds alone, sim-cache/solo/optimal.cert.bin: [10.294372159590607, 10.294372159597986]   (200 intervals)
+  first player, optimal play, sim-cache/duel/optimal.cert.bin: [0.500011571377660, 0.500011571379654]   (80000 intervals)
+  heuristic acting first, sim-cache/duel/card3.cert.bin: [0.468743825670715, 0.468743825673129]
+  second block at (0, 0): [0.531292152042428, 0.531292152044846]

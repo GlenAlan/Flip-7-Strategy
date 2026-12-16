@@ -1,0 +1,16 @@
+/target
+/sim-cache
+
+# LaTeX build files (the PDFs are kept)
+/docs/**/*.aux
+/docs/**/*.fdb_latexmk
+/docs/**/*.fls
+/docs/**/*.log
+/docs/**/*.out
+/docs/**/*.toc
+
+# Python bytecode
+__pycache__/
+
+# Claude Code settings and worktrees
+/.claude/

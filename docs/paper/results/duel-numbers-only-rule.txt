@@ -1,0 +1,37 @@
+Two-player numbers-only game, fresh deck each round, target 200: X = single-round points rule s(s-k) < 650 - Q, no endgame rules, Y = optimal play
+Newton starts from the optimal-play values; 32 pairs at once, one round per thread
+  sum 380 done: 1140 round solves, 45s
+  sum 360 done: 4864 round solves, 135s
+  sum 340 done: 10896 round solves, 276s
+  sum 320 done: 19752 round solves, 483s
+  sum 300 done: 31318 round solves, 753s
+  sum 280 done: 45744 round solves, 1088s
+  sum 260 done: 62956 round solves, 1498s
+  sum 240 done: 82884 round solves, 1967s
+  sum 220 done: 105356 round solves, 2486s
+  sum 200 done: 130382 round solves, 3064s
+  sum 180 done: 156212 round solves, 3660s
+  sum 160 done: 179780 round solves, 4204s
+  sum 140 done: 200242 round solves, 4677s
+  sum 120 done: 217526 round solves, 5080s
+  sum 100 done: 231718 round solves, 5410s
+  sum  80 done: 242962 round solves, 5669s
+  sum  60 done: 251584 round solves, 5870s
+  sum  40 done: 257660 round solves, 6010s
+  sum  20 done: 261322 round solves, 6095s
+  sum   0 done: 262584 round solves, 6142s
+solved in 6142s
+X acts first in round 1: X wins 40.545204%
+Y acts first in round 1: X wins 40.547326%
+X's share over both starts: 40.546265%
+chance that the player acting first this round wins (rows: their total, columns: the dealer's):
+             0      50     100     150     180     190     195     199
+     0  40.55%  11.17%   0.62%   0.00%   0.00%   0.00%   0.00%   0.00%
+    50  74.26%  40.00%   7.46%   0.06%   0.00%   0.00%   0.00%   0.00%
+   100  94.71%  78.54%  39.29%   3.04%   0.01%   0.00%   0.00%   0.00%
+   150  99.64%  97.55%  85.14%  36.54%   4.33%   0.40%   0.02%   0.00%
+   180  99.98%  99.81%  98.04%  79.45%  32.92%  14.99%   9.06%   6.41%
+   190  99.99%  99.87%  98.79%  86.26%  51.34%  31.56%  22.52%  16.27%
+   195  99.99%  99.90%  98.96%  89.67%  58.74%  40.71%  31.41%  24.23%
+   199  99.99%  99.91%  99.05%  91.63%  63.18%  47.65%  38.70%  31.40%
+saved values to sim-cache\duel\proven.bin

@@ -1,0 +1,36 @@
+Two-player numbers-only game, fresh deck each round, target 200: X = optimal play, Y = optimal play
+  sum 380 done: 505 round solves, 50s
+  sum 360 done: 2321 round solves, 227s
+  sum 340 done: 5751 round solves, 563s
+  sum 320 done: 10710 round solves, 1053s
+  sum 300 done: 16888 round solves, 1663s
+  sum 280 done: 24492 round solves, 2432s
+  sum 260 done: 33339 round solves, 3306s
+  sum 240 done: 43554 round solves, 4311s
+  sum 220 done: 54799 round solves, 5418s
+  sum 200 done: 67419 round solves, 6659s
+  sum 180 done: 80491 round solves, 7948s
+  sum 160 done: 92625 round solves, 9140s
+  sum 140 done: 103590 round solves, 10196s
+  sum 120 done: 113268 round solves, 11135s
+  sum 100 done: 121715 round solves, 11948s
+  sum  80 done: 128757 round solves, 12628s
+  sum  60 done: 134299 round solves, 13164s
+  sum  40 done: 138259 round solves, 13548s
+  sum  20 done: 140645 round solves, 13779s
+  sum   0 done: 141473 round solves, 13860s
+solved in 13860s
+X acts first in round 1: X wins 50.001157%
+Y acts first in round 1: X wins 49.998843%
+X's share over both starts: 50.000000%
+chance that the player acting first this round wins (rows: their total, columns: the dealer's):
+             0      50     100     150     180     190     195     199
+     0  50.00%  19.82%   3.40%   0.11%   0.00%   0.00%   0.00%   0.00%
+    50  80.17%  50.02%  16.32%   1.37%   0.02%   0.00%   0.00%   0.00%
+   100  96.60%  83.63%  50.18%  10.92%   1.04%   0.10%   0.01%   0.00%
+   150  99.89%  98.63%  89.01%  50.99%  15.96%   9.68%   7.44%   5.76%
+   180 100.00%  99.98%  98.93%  84.74%  46.37%  38.68%  34.95%  31.31%
+   190 100.00% 100.00%  99.90%  90.42%  55.21%  44.80%  42.03%  39.97%
+   195 100.00% 100.00%  99.99%  92.50%  60.94%  48.13%  44.57%  42.51%
+   199 100.00% 100.00% 100.00%  94.25%  66.10%  51.70%  47.11%  44.55%
+saved values to duel2-cache\duel\optimal.bin

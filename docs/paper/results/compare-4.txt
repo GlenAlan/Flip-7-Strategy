@@ -1,0 +1,31 @@
+4 players. Each strategy plays one seat, rotated through every seat, against 3 x Optimal table with sensible targets.
+Fair share 25.00%. Win share counts ties as half; +/- is a 95% interval.
+
+  strategy                                          share vs fair                 games  device
+  Random (hit 50%)                                  0.46%  -24.54  +/-0.00    16000000  GPU
+  Stay at 25 (+SC, endgame, sensible targets)      27.83%   +2.83  +/-0.02    16000000  GPU
+  Optimal table, random targets                    21.47%   -3.53  +/-0.02    16000000  GPU
+  Optimal table (= the field)                      24.99%   -0.01  +/-0.02    16000000  GPU
+  Win-aware tables                                 28.40%   +3.40  +/-0.02    16000000  GPU
+  Card-counting thresholds                         28.88%   +3.88  +/-0.02    16000000  GPU
+  Tuned rules (stay [25, 27, 29, 31, 40])          29.81%   +4.81  +/-0.02    16000000  GPU
+  Tuned rules, self Flip Three: never              29.57%   +4.57  +/-0.02    16000000  GPU
+  Tuned rules, self Flip Three: no-numbers         29.79%   +4.79  +/-0.02    16000000  GPU
+  Tuned rules, endgame lead 0                      29.02%   +4.02  +/-0.02    16000000  GPU
+  Tuned rules, endgame lead 10                     29.63%   +4.63  +/-0.02    16000000  GPU
+  Tuned rules, endgame lead 30                     29.66%   +4.66  +/-0.02    16000000  GPU
+  Tuned rules, endgame lead 40                     29.46%   +4.46  +/-0.02    16000000  GPU
+  Tuned rules, adapt -2                            16.62%   -8.38  +/-0.02    16000000  GPU
+  Tuned rules, adapt 1                             29.52%   +4.52  +/-0.02    16000000  GPU
+  Tuned rules, adapt 2                             27.76%   +2.76  +/-0.02    16000000  GPU
+  Tuned rules, adapt 4                             22.00%   -3.00  +/-0.02    16000000  GPU
+  Look-ahead rule, full model                      24.44%   -0.56  +/-0.02    16000000  GPU
+  Look-ahead rule, numbers only (+SC)              23.91%   -1.09  +/-0.02    16000000  GPU
+  Stay at 25 (+SC), no endgame                     24.91%   -0.09  +/-0.02    16000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC), no endgame   24.71%   -0.29  +/-0.02    16000000  GPU
+  EV thresholds 23/24/25/27/35 (+SC, endgame)      27.46%   +2.46  +/-0.02    16000000  GPU
+  21 + 2k: 25/27/29/31/40 (+SC, endgame)           28.79%   +3.79  +/-0.02    16000000  GPU
+  Against a field that plays Flip Three on itself with no numbers:
+  Tuned rules, self Flip Three: never              29.41%   +4.41  +/-0.02    16000000  GPU
+  Tuned rules, self Flip Three: no-numbers         29.65%   +4.65  +/-0.02    16000000  GPU
+  Tuned rules, self Flip Three: cost<0.5           29.67%   +4.67  +/-0.02    16000000  GPU

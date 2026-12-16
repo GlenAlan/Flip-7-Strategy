@@ -1,0 +1,93 @@
+Skill and luck. One player uses the stronger strategy, everyone else the weaker one; the stronger
+player takes every seat in turn. Win share counts a tie as half. 'Lead one' = games until the stronger
+player has more wins than one given opponent with 95% probability (exact, from the one-game
+distribution); 'lead table' = more wins than every other player with 95% probability (sampled).
+
+'Ahead@10' = chance the stronger player has more wins than one given opponent after 10 games.
+
+  stronger vs weaker field                                 share    fair  ahead@10  lead one  lead table
+  4p: card vs stay at 25 (with endgame rules)             27.85%  25.00%     48.2%       980        1632   (4000000 games, 3s)
+  4p: card vs optimal table (points each round)           30.75%  25.00%     55.1%       253         392   (4000000 games, 1s)
+  4p: card vs cautious (stay at 15, no endgame)           49.19%  25.00%     87.5%        18          26   (4000000 games, 2s)
+  4p: card vs reckless (stay at 35, no endgame)           35.03%  25.00%     64.4%        90         134   (4000000 games, 2s)
+  4p: stay at 25 vs cautious (stay at 15)                 47.75%  25.00%     85.9%        20          30   (4000000 games, 1s)
+  4p: best computer strategy vs optimal table             35.02%  25.00%     64.5%        90         138   (40000 games, 82s)
+  2p: card vs stay at 25 (with endgame rules)             52.10%  50.00%     43.1%      1559           -   (4000000 games, 546ms)
+  2p: card vs optimal table (points each round)           54.48%  50.00%     49.3%       345           -   (4000000 games, 493ms)
+  2p: card vs cautious (stay at 15, no endgame)           69.30%  50.00%     83.8%        17           -   (4000000 games, 518ms)
+  2p: card vs reckless (stay at 35, no endgame)           64.43%  50.00%     74.1%        31           -   (4000000 games, 586ms)
+  2p: stay at 25 vs cautious (stay at 15)                 67.32%  50.00%     80.2%        21           -   (4000000 games, 465ms)
+  2p: best computer strategy vs optimal table             57.55%  50.00%     57.3%       121           -   (40000 games, 50s)
+  2p exact: perfect play vs the card's two-player line    55.05%  50.00%     50.6%       265           -   (exact, numbers only; ties ignored)
+  2p exact: perfect play vs the card's two-player line + E3  53.13%  50.00%     45.6%       691           -   (exact, numbers only; ties ignored)
+
+Seat advantage: everyone plays the same strategy. Seat 1 acts first in round 1 and seat 0 deals
+first (acts last); the deal passes to the next seat each round. Win share by seat, a tie counting half.
+
+  everyone plays the heuristic (100000000 games per count; +/- for one seat is about 0.01 points at 95%):
+  players     fair  shares from seat 1 (first to act) round to seat 0 (first dealer)
+        2   50.00%  50.17  49.83
+        3   33.33%  33.62  33.74  32.64
+        4   25.00%  25.12  25.31  25.50  24.07
+        5   20.00%  19.98  20.37  20.49  20.39  18.77
+        6   16.67%  16.73  17.08  17.04  16.87  16.85  15.44
+        7   14.29%  14.56  14.57  14.41  14.32  14.34  14.51  13.30
+        8   12.50%  12.74  12.58  12.38  12.30  12.39  12.70  13.09  11.82
+
+  everyone plays the optimal table (100000000 games per count; +/- for one seat is about 0.01 points at 95%):
+  players     fair  shares from seat 1 (first to act) round to seat 0 (first dealer)
+        2   50.00%  50.16  49.84
+        3   33.33%  33.27  33.49  33.23
+        4   25.00%  24.78  24.90  25.33  25.00
+        5   20.00%  19.61  19.93  20.25  20.36  19.86
+        6   16.67%  16.40  16.64  16.73  16.71  16.91  16.62
+        7   14.29%  14.22  14.12  14.09  14.16  14.34  14.62  14.46
+        8   12.50%  12.35  12.16  12.11  12.25  12.41  12.77  13.11  12.85
+
+Game length in rounds, everyone playing the heuristic (2000000 games per count):
+  players   mean    sd   p10  p25  p50  p75  p90   max      <= 6
+        2   8.80  1.84     7    8    9   10   11    24      8.9%
+        3   8.27  1.65     6    7    8    9   10    19     12.9%
+        4   7.97  1.57     6    7    8    9   10    18     16.9%
+        5   7.80  1.46     6    7    8    9   10    16     17.9%
+        6   7.69  1.37     6    7    8    9    9    16     18.1%
+        7   7.61  1.31     6    7    8    8    9    15     18.4%
+        8   7.55  1.26     6    7    8    8    9    14     18.8%
+
+Comebacks, 4 players, everyone plays the heuristic (8000000 games, 3s).
+Chance of winning from the start of a round, a tie counting half; fair share 25.0%.
+  Behind the leader by:            1-19  20-39  40-59  60-79  80-99   100+
+  leader on   0-49                27.0   19.5   16.6      -      -      -
+  leader on  50-99                28.8   21.7   15.6   11.3    7.1      -
+  leader on 100-149               30.8   21.6   14.6    9.3    5.8    3.1
+  leader on 150-174               32.0   20.3   11.9    6.7    3.7    1.4
+  leader on 175-199               34.3   20.2    9.7    4.0    1.8    0.4
+  Leading by:                        tied   1-19  20-39  40-59    60+
+  leader on   0-49                25.1   31.4   36.2   41.3      -
+  leader on  50-99                32.4   35.7   43.1   52.2   59.8
+  leader on 100-149               36.0   40.7   51.7   62.2   74.3
+  leader on 150-174               38.7   45.2   59.7   72.7   85.4
+  leader on 175-199               40.8   47.1   64.6   81.5   94.0
+  first time anyone has 100+: the leader then wins 53.0%, the last player 7.9%
+  first time anyone has 150+: the leader then wins 65.1%, the last player 3.7%
+  first time anyone has 175+: the leader then wins 69.3%, the last player 2.5%
+  first time anyone has 190+: the leader then wins 68.8%, the last player 2.3%
+
+Comebacks, 4 players, everyone plays the heuristic but aims Freeze, Flip Three and gifts at random (8000000 games, 3s).
+Chance of winning from the start of a round, a tie counting half; fair share 25.0%.
+  Behind the leader by:            1-19  20-39  40-59  60-79  80-99   100+
+  leader on   0-49                27.1   17.5   14.1      -      -      -
+  leader on  50-99                29.2   20.3   13.4    8.9    5.2      -
+  leader on 100-149               31.1   20.2   12.7    7.4    4.3    2.0
+  leader on 150-174               32.2   19.2   10.4    5.5    2.7    0.9
+  leader on 175-199               33.2   19.1    8.5    3.2    1.3    0.3
+  Leading by:                        tied   1-19  20-39  40-59    60+
+  leader on   0-49                25.1   34.0   40.6   47.6      -
+  leader on  50-99                34.5   39.2   48.5   58.9   67.5
+  leader on 100-149               38.2   44.9   57.3   68.5   80.1
+  leader on 150-174               40.9   49.2   64.6   77.5   88.8
+  leader on 175-199               43.1   52.5   68.8   84.7   95.7
+  first time anyone has 100+: the leader then wins 59.3%, the last player 5.7%
+  first time anyone has 150+: the leader then wins 71.5%, the last player 2.4%
+  first time anyone has 175+: the leader then wins 75.7%, the last player 1.5%
+  first time anyone has 190+: the leader then wins 74.5%, the last player 1.4%

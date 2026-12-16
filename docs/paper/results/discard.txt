@@ -1,0 +1,6 @@
+Expected points of one round, by what happens to a duplicate cancelled by a Second Chance
+
+                                               put back  discarded
+  optimal                                       22.2318    22.2504
+  stay at 25, draw with a Second Chance         22.1333    22.1529
+  stay at 21 duplicates, same                   22.1575    22.1750

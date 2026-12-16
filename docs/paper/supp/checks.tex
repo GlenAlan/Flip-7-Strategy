@@ -1,0 +1,21 @@
+\section{Checks}\label{sec:checks}
+
+\paragraph{The rules.} Each rule of the rulebook has a test that deals chosen cards and compares the outcome. A second
+implementation, in Python, was written from the rulebook without access to the simulator. It noted 34 choices where the
+rulebook is silent or unclear. The simulator recorded 70,000 games with 1 to 36 players and many policies, 625,352 rounds in all, and the
+second implementation replayed every card, decision and score. The two differed in one place only, the waiting cards after a bust in a
+second Flip Three (\cref{sec:rules}). With the same choice there, all games agree. The comparison also revealed that a round need not end.
+
+\paragraph{New deals.} The rules were tuned on simulated games and may fit those games better than others. We therefore measured the rule sets of \cref*{P-tab:wins}, except the advanced rules, and
+the column of $\sigma$ in \cref*{P-tab:players} again, on deals that were not used before. With four players no value moved by more
+than 0.03 points, and with other numbers of players by no more than 0.06. The policy $\pi$ won $34.65\%\pm0.15$ of 400,000 new
+games, and without playing out the end $33.19\%\pm0.09$ of a million.\claim{S}
+
+\paragraph{The race.} Two programs calculate the shares of \cref{tab:race}. One uses exact distributions and whole numbers rounded outwards, and its
+intervals are narrower than $10^{-23}$. The other uses another formula and another description of a round. They agree on 17,661 shares to within
+$10^{-12}$.\claim{C}
+
+\paragraph{Published strategies.} \Cref{sec:published} compares our versions with the results of their authors.
+
+\paragraph{Two processors.} The simulator runs on the processor and on the graphics card. Tests require both to play the same games with
+the same result.

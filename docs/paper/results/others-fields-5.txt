@@ -1,0 +1,39 @@
+5 players: win share of one seat (an equal player wins 20.00%); 150000 games per seat, +/-0.09
+  the row against a table of                   round-optimal our heuristic  our advanced     our heuristic      our advanced
+                                                                                        against this tableagainst this table
+  ours: simple rules                                  25.01%        18.91%        17.92%            21.02%            22.07%
+  ours: heuristic                                     25.73%        20.07%        19.07%            20.07%            21.05%
+  ours: heuristic + chart                             26.26%        20.46%        19.43%            19.62%            20.61%
+  ours: advanced rules                                26.91%        21.05%        20.07%            19.07%            20.07%
+  ours: advanced, 8-12 + chart                        27.42%        21.47%        20.41%            18.76%            19.70%
+  ours: heuristic + full count                        27.26%        21.51%        20.46%            18.64%            19.60%
+  FlipSevenSim, table rule                            21.99%        16.88%        15.95%            23.11%            24.24%
+  FlipSevenSim, fully tuned                           21.90%        16.84%        15.87%            23.09%            24.21%
+  Van den Ende, final rule                            22.65%        16.83%        15.92%            23.31%            24.36%
+  Van den Ende, 25 + 0.1 gap                          19.09%        13.81%        12.99%            27.28%            28.46%
+  2222-42, adaptive                                   21.73%        16.40%        15.50%            23.72%            24.79%
+  strategy-lab, count, best targets                   20.96%        15.74%        14.82%            24.85%            26.12%
+  strategy-lab, count, plain targets                  20.75%        15.44%        14.56%            24.91%            26.17%
+  strategy-lab, watch high                            17.64%        12.91%        12.13%            27.18%            28.58%
+  strategy-lab, bank 30                               13.64%         9.73%         9.00%            32.71%            34.39%
+  Murch, bust risk 25%                                20.14%        15.31%        14.42%            25.40%            26.73%
+  Murch, one card ahead                               19.16%        14.29%        13.38%            27.05%            28.35%
+  Murch, with end rule                                20.25%        15.96%        15.15%            24.99%            26.24%
+  Murch, risk by number of cards                      19.50%        14.64%        13.70%            26.49%            27.71%
+  AleFire99, race-aware                               22.64%        17.36%        16.33%            23.82%            24.91%
+  AleFire99, tally card                               19.93%        14.80%        13.92%            26.30%            27.59%
+  Eppie, one-round optimum                            15.04%        10.90%        10.16%            32.52%            34.02%
+  flip_seven_bots, risk-adjusted                      22.04%        16.43%        15.49%            24.58%            25.83%
+  flip7-hub, balanced                                 21.04%        16.34%        15.46%            24.57%            25.77%
+  Goh, one card ahead                                 19.96%        14.88%        14.00%            26.13%            27.39%
+  jdettinger, risk 22%, full count                    21.13%        15.95%        15.02%            24.69%            25.97%
+  King Panda, 25, or 35 with six                      20.63%        15.64%        14.68%            25.21%            26.35%
+  gaffney2010, by the gap                             18.54%        14.18%        13.36%            27.28%            28.56%
+  lilian-miakito, 5 or 4 cards                        16.28%        12.37%        11.54%            30.09%            31.43%
+  KCClarke, 22                                        18.62%        13.60%        12.79%            27.91%            29.26%
+  Dearlove, 21 cards would bust                       20.08%        15.03%        14.16%            25.89%            27.10%
+  Hendrik J, 23                                       19.31%        14.42%        13.57%            27.35%            28.62%
+  Hannay, 23 and chase                                21.99%        16.72%        15.87%            23.72%            24.81%
+  Jun Hu, one card ahead                              20.17%        14.92%        14.03%            26.03%            27.31%
+  donald323, best of 575                              13.20%        10.35%         9.76%            34.88%            36.34%
+  (556s)

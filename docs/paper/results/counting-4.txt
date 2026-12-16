@@ -1,0 +1,58 @@
+Value of remembering the deck, 4 players, one seat against 3 x the optimal table.
+
+GPU strategies (2000000 games per seat):
+  Optimal table (full deck)                        25.00%   -0.00  +/-0.03     8000000
+  Counting thresholds (perfect memory, fitted)     28.89%   +3.89  +/-0.03     8000000
+
+The heuristic with a count (CPU, 2000000 games per seat, same deals for every row):
+  The heuristic (no count)                         30.75%   +5.75  +/-0.03     8000000
+    + table count, 0.25 points per % of bust chance   30.82%   +5.82  +/-0.03     8000000
+    + table count, 0.5 points per % of bust chance   30.83%   +5.83  +/-0.03     8000000
+    + table count, 0.75 points per % of bust chance   30.79%   +5.79  +/-0.03     8000000
+    + table count, 1 points per % of bust chance   30.70%   +5.70  +/-0.03     8000000
+    + table count, 1.5 points per % of bust chance   30.41%   +5.41  +/-0.03     8000000
+    + table count, 2 points per % of bust chance   29.99%   +4.99  +/-0.03     8000000
+    + high-card count, 0.25 points per % of bust chance   30.89%   +5.89  +/-0.03     8000000
+    + high-card count, 0.5 points per % of bust chance   30.89%   +5.89  +/-0.03     8000000
+    + high-card count, 0.75 points per % of bust chance   30.80%   +5.80  +/-0.03     8000000
+    + high-card count, 1 points per % of bust chance   30.66%   +5.66  +/-0.03     8000000
+    + high-card count, 1.5 points per % of bust chance   30.27%   +5.27  +/-0.03     8000000
+    + high-card count, 2 points per % of bust chance   29.86%   +4.86  +/-0.03     8000000
+    + 12 count, 0.25 points per % of bust chance   31.01%   +6.01  +/-0.03     8000000
+    + 12 count, 0.5 points per % of bust chance    31.07%   +6.07  +/-0.03     8000000
+    + 12 count, 0.75 points per % of bust chance   31.02%   +6.02  +/-0.03     8000000
+    + 12 count, 1 points per % of bust chance      30.89%   +5.89  +/-0.03     8000000
+    + 12 count, 1.5 points per % of bust chance    30.49%   +5.49  +/-0.03     8000000
+    + 12 count, 2 points per % of bust chance      30.04%   +5.04  +/-0.03     8000000
+    + 11-12 count, 0.25 points per % of bust chance   31.25%   +6.25  +/-0.03     8000000
+    + 11-12 count, 0.5 points per % of bust chance   31.36%   +6.36  +/-0.03     8000000
+    + 11-12 count, 0.75 points per % of bust chance   31.26%   +6.26  +/-0.03     8000000
+    + 11-12 count, 1 points per % of bust chance   31.04%   +6.04  +/-0.03     8000000
+    + 11-12 count, 1.5 points per % of bust chance   30.51%   +5.51  +/-0.03     8000000
+    + 11-12 count, 2 points per % of bust chance   29.94%   +4.94  +/-0.03     8000000
+    + 10-12 count, 0.25 points per % of bust chance   31.46%   +6.46  +/-0.03     8000000
+    + 10-12 count, 0.5 points per % of bust chance   31.59%   +6.59  +/-0.03     8000000
+    + 10-12 count, 0.75 points per % of bust chance   31.48%   +6.48  +/-0.03     8000000
+    + 10-12 count, 1 points per % of bust chance   31.24%   +6.24  +/-0.03     8000000
+    + 10-12 count, 1.5 points per % of bust chance   30.60%   +5.60  +/-0.03     8000000
+    + 10-12 count, 2 points per % of bust chance   29.97%   +4.97  +/-0.03     8000000
+    + 8-12 count, 0.25 points per % of bust chance   31.77%   +6.77  +/-0.03     8000000
+    + 8-12 count, 0.5 points per % of bust chance   31.99%   +6.99  +/-0.03     8000000
+    + 8-12 count, 0.75 points per % of bust chance   31.82%   +6.82  +/-0.03     8000000
+    + 8-12 count, 1 points per % of bust chance    31.53%   +6.53  +/-0.03     8000000
+    + 8-12 count, 1.5 points per % of bust chance   30.79%   +5.79  +/-0.03     8000000
+    + 8-12 count, 2 points per % of bust chance    30.09%   +5.09  +/-0.03     8000000
+    + full count, 0.25 points per % of bust chance   32.16%   +7.16  +/-0.03     8000000
+    + full count, 0.5 points per % of bust chance   32.44%   +7.44  +/-0.03     8000000
+    + full count, 0.75 points per % of bust chance   32.27%   +7.27  +/-0.03     8000000
+    + full count, 1 points per % of bust chance    31.92%   +6.92  +/-0.03     8000000
+    + full count, 1.5 points per % of bust chance   31.09%   +6.09  +/-0.03     8000000
+    + full count, 2 points per % of bust chance    30.33%   +5.33  +/-0.03     8000000
+  On fresh deals (4000000 games per seat): The heuristic 30.75%
+    best table count (0.5 per %): 30.82%, +0.06 points
+    best high-card count (0.5 per %): 30.89%, +0.13 points
+    best 12 count (0.5 per %): 31.08%, +0.33 points
+    best 11-12 count (0.5 per %): 31.36%, +0.61 points
+    best 10-12 count (0.5 per %): 31.60%, +0.85 points
+    best 8-12 count (0.5 per %): 31.99%, +1.23 points
+    best full count (0.5 per %): 32.44%, +1.69 points

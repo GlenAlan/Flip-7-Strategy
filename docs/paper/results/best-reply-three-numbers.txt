@@ -1,0 +1,5 @@
+numbers: 4096 hands, best for points 18.5652176, score 0 in 31.3496%, 11.5134 rounds to 200
+the same program with two players: best reply wins 0.559345
+3 players who maximise points: 0.333333333333
+3 players, the others maximise points: best reply wins 0.404454  [75 s]
+  from equal totals 0, 20, ..., 180: 0.4045 0.4026 0.4063 0.4169 0.4156 0.4088 0.4281 0.4620 0.4368 0.4866

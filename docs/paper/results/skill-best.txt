@@ -1,0 +1,22 @@
+Skill and luck. One player uses the stronger strategy, everyone else the weaker one; the stronger
+player takes every seat in turn. Win share counts a tie as half. 'Lead one' = games until the stronger
+player has more wins than one given opponent with 95% probability (exact, from the one-game
+distribution); 'lead table' = more wins than every other player with 95% probability (sampled).
+
+'Ahead@10' = chance the stronger player has more wins than one given opponent after 10 games.
+
+  stronger vs weaker field                                 share    fair  ahead@10  lead one  lead table
+  4p: card vs stay at 25 (with endgame rules)             27.85%  25.00%     48.2%       980        1632   (4000000 games, 5s)
+  4p: card vs optimal table (points each round)           30.75%  25.00%     55.1%       253         392   (4000000 games, 2s)
+  4p: card vs cautious (stay at 15, no endgame)           49.19%  25.00%     87.5%        18          26   (4000000 games, 3s)
+  4p: card vs reckless (stay at 35, no endgame)           35.03%  25.00%     64.4%        90         134   (4000000 games, 4s)
+  4p: stay at 25 vs cautious (stay at 15)                 47.75%  25.00%     85.9%        20          30   (4000000 games, 3s)
+  4p: best computer strategy vs optimal table             34.69%  25.00%     63.8%        95         146   (400000 games, 1310s)
+  2p: card vs stay at 25 (with endgame rules)             52.10%  50.00%     43.1%      1559           -   (4000000 games, 1s)
+  2p: card vs optimal table (points each round)           54.48%  50.00%     49.3%       345           -   (4000000 games, 855ms)
+  2p: card vs cautious (stay at 15, no endgame)           69.30%  50.00%     83.8%        17           -   (4000000 games, 1s)
+  2p: card vs reckless (stay at 35, no endgame)           64.43%  50.00%     74.1%        31           -   (4000000 games, 1s)
+  2p: stay at 25 vs cautious (stay at 15)                 67.32%  50.00%     80.2%        21           -   (4000000 games, 906ms)
+  2p: best computer strategy vs optimal table             57.34%  50.00%     56.8%       127           -   (400000 games, 819s)
+  2p exact: perfect play vs the card's two-player line    55.05%  50.00%     50.6%       265           -   (exact, numbers only; ties ignored)
+  2p exact: perfect play vs the card's two-player line + E3  53.13%  50.00%     45.6%       691           -   (exact, numbers only; ties ignored)

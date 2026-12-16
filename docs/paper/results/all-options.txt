@@ -1,0 +1,46 @@
+4 players, one seat against 3 x the optimal table: 4000 games, every decision priced with 2000 rollouts an option,
+playing on as the advanced level with the 8-12 count and the endgame chart (32.78%). All numbers in points of win share per game.
+
+  simple: wins 30.01%, +2.77 short of the play-on strategy; by the prices +2.90 +/-0.23  (231s)
+    the best option at every decision gains 4.60 +/-0.26:
+      hit/stay, away from the end                    0.95 +/-0.11
+      hit/stay, banking now reaches the target       0.59 +/-0.11
+      hit/stay, only an opponent is there            0.11 +/-0.03
+      hit/stay, nobody is, leading or level          1.09 +/-0.13
+      hit/stay, nobody is, behind                    0.81 +/-0.10
+      Freeze targets                                 0.24 +/-0.04
+      Flip Three targets                             0.80 +/-0.11
+      spare Second Chances                           0.00 +/-0.00
+
+  intermediate: wins 30.71%, +2.07 short of the play-on strategy; by the prices +2.08 +/-0.20  (283s)
+    the best option at every decision gains 3.95 +/-0.24:
+      hit/stay, away from the end                    1.01 +/-0.11
+      hit/stay, banking now reaches the target       0.48 +/-0.10
+      hit/stay, only an opponent is there            0.09 +/-0.03
+      hit/stay, nobody is, leading or level          1.09 +/-0.13
+      hit/stay, nobody is, behind                    0.62 +/-0.08
+      Freeze targets                                 0.18 +/-0.04
+      Flip Three targets                             0.48 +/-0.09
+      spare Second Chances                           0.00 +/-0.00
+
+  advanced: wins 32.13%, +0.65 short of the play-on strategy; by the prices +0.75 +/-0.15  (256s)
+    the best option at every decision gains 3.23 +/-0.23:
+      hit/stay, away from the end                    0.62 +/-0.10
+      hit/stay, banking now reaches the target       0.53 +/-0.10
+      hit/stay, only an opponent is there            0.06 +/-0.02
+      hit/stay, nobody is, leading or level          0.82 +/-0.11
+      hit/stay, nobody is, behind                    0.48 +/-0.09
+      Freeze targets                                 0.21 +/-0.04
+      Flip Three targets                             0.52 +/-0.09
+      spare Second Chances                           0.00 +/-0.01
+
+  advanced, 8-12, chart: wins 32.78%, +0.00 short of the play-on strategy; by the prices +0.00 +/-0.00  (265s)
+    the best option at every decision gains 2.57 +/-0.20:
+      hit/stay, away from the end                    0.41 +/-0.08
+      hit/stay, banking now reaches the target       0.48 +/-0.09
+      hit/stay, only an opponent is there            0.02 +/-0.01
+      hit/stay, nobody is, leading or level          0.54 +/-0.08
+      hit/stay, nobody is, behind                    0.44 +/-0.08
+      Freeze targets                                 0.18 +/-0.03
+      Flip Three targets                             0.49 +/-0.08
+      spare Second Chances                           0.00 +/-0.01

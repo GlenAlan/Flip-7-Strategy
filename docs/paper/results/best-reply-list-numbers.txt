@@ -1,0 +1,14 @@
+numbers: 4096 hands, best for points 18.5652176, score 0 in 31.3496%, 11.5134 rounds to 200
+3 players, 1 distributions: wins at least 0.333333  [1 s]
+  exact round at 343 totals from 40 games: still missing about 0.099424  [1 s]
+3 players, 282 distributions: wins at least 0.403134  [9 s]
+  exact round at 333 totals from 40 games: still missing about 0.001456  [10 s]
+3 players, 450 distributions: wins at least 0.403868  [21 s]
+  exact round at 336 totals from 40 games: still missing about 0.000677  [21 s]
+3 players, 564 distributions: wins at least 0.404039  [36 s]
+  exact round at 335 totals from 40 games: still missing about 0.000287  [36 s]
+  from equal totals 0, 20, ..., 180: 0.4040 0.4022 0.4059 0.4164 0.4151 0.4084 0.4275 0.4610 0.4359 0.4866
+3 players, 16 million games with these choices: wins 0.40392 +/- 0.00024
+4 players, 16 million games with these choices: wins 0.32615 +/- 0.00023
+5 players, 16 million games with these choices: wins 0.27899 +/- 0.00022
+6 players, 16 million games with these choices: wins 0.24697 +/- 0.00021

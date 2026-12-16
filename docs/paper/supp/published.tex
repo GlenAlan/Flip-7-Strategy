@@ -1,0 +1,77 @@
+\section{Published strategies}\label{sec:published}
+
+\begin{table*}[t]
+\caption{Win share in percent of 29 published strategies and of our rules, against round-optimal opponents and against opponents drawn at random from 19 of
+the published ones. A number is the threshold at which the strategy stops. The ten strategies with a star are not in the mixture. Intervals:
+$\pm0.14$ with two players to $\pm0.08$ with eight.\capmark[sim others --part fields\\sim others --part pool]{S}}\label{tab:publishedall}
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{59mm} rrrrr rrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Against $\rho$} & \multicolumn{5}{c}{Mixture} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Strategy & Stops at, or draws by & 2 & 3 & 4 & 6 & 8 & 2 & 3 & 4 & 6 & 8 \\
+\midrule
+AleFire99, race-aware & value of drawing, full count; changed when an opponent is about to win & 51.8 & 36.4 & 27.7 & 19.6 & 15.4 & 52.9 & 36.7 & 28.0 & 19.7 & 15.2 \\
+Van den Ende, final rule & 25 plus a tenth of the gap to the leader; draw while an opponent above 200 is ahead & 52.9 & 36.0 & 27.7 & 19.3 & 15.2 & 53.9 & 36.4 & 28.0 & 19.2 & 14.7 \\
+Bolle, risk-adjusted & one card ahead, full count; bold if behind, careful if ahead & 51.7 & 36.1 & 27.3 & 18.9 & 14.8 & 53.0 & 36.7 & 27.6 & 18.9 & 14.6 \\
+FlipSevenSim, table rule & 25 to 30 by number of players; 5 later if 40 behind or once an opponent has banked 160; end rules & 51.7 & 35.3 & 27.2 & 18.9 & 14.8 & 52.8 & 35.7 & 27.5 & 18.7 & 14.3 \\
+Hannay$^*$ & 23; draw while a stopped opponent at 200 is ahead & 51.7 & 35.2 & 27.1 & 18.7 & 14.6 & 53.0 & 35.8 & 27.4 & 18.8 & 14.4 \\
+2222-42, adaptive & one card ahead, full count; more risk once an opponent has 200 & 51.4 & 35.8 & 27.1 & 18.8 & 14.6 & 52.4 & 36.2 & 27.2 & 18.4 & 14.0 \\
+FlipSevenSim, fully tuned$^*$ & like the table rule, with every setting tuned by number of players & 52.1 & 35.1 & 27.0 & 19.1 & 14.9 & 53.2 & 35.5 & 27.3 & 18.9 & 14.4 \\
+jdettinger & 22\% chance of a duplicate, full count & 51.1 & 35.4 & 26.5 & 18.0 & 13.8 & 52.1 & 35.8 & 26.7 & 17.9 & 13.6 \\
+flip7-hub, balanced & gain of a safe card against the risk, full count; bolder near the end & 50.9 & 35.2 & 26.4 & 17.9 & 13.8 & 51.9 & 35.5 & 26.8 & 18.2 & 13.7 \\
+Perottino, count & one card ahead, full count; calculated targets & 51.7 & 35.3 & 26.2 & 17.9 & 13.9 & 52.9 & 35.7 & 26.5 & 17.9 & 13.5 \\
+Perottino, count, plain targets$^*$ & one card ahead, full count; never Flip Three on oneself & 51.8 & 35.1 & 26.1 & 17.7 & 13.7 & 52.9 & 35.6 & 26.2 & 17.6 & 13.1 \\
+King Panda Games & 25, or 35 with six cards & 50.3 & 33.9 & 25.7 & 17.3 & 13.1 & 51.4 & 34.4 & 26.1 & 17.4 & 12.8 \\
+Jun Hu & one card ahead, a Second Chance counted as 20 points & 50.4 & 33.6 & 25.2 & 16.8 & 12.6 & 51.5 & 34.1 & 25.5 & 16.6 & 12.1 \\
+Dearlove & when 21 cards of the deck would be duplicates & 50.3 & 33.6 & 25.2 & 16.8 & 12.6 & 51.5 & 34.0 & 25.5 & 16.6 & 12.3 \\
+Goh & one card ahead, from the own cards & 50.6 & 33.6 & 25.2 & 16.6 & 12.4 & 51.6 & 34.0 & 25.4 & 16.4 & 12.1 \\
+AleFire99, tally card$^*$ & a chart of sums by cards and modifiers & 50.6 & 33.6 & 25.1 & 16.5 & 12.3 & 51.7 & 34.0 & 25.3 & 16.4 & 12.1 \\
+Murch, risk 25\% & 25\% chance of a duplicate, from the cards on the table & 49.9 & 33.0 & 24.9 & 16.9 & 13.0 & 50.9 & 33.4 & 25.2 & 17.1 & 13.1 \\
+Murch, with an end rule$^*$ & one card ahead; from 140 points on bold if behind, careful if ahead & 50.0 & 32.7 & 24.8 & 17.3 & 13.8 & 51.0 & 33.1 & 25.0 & 17.4 & 13.6 \\
+Murch, risk by cards$^*$ & 22\% to 34\% chance of a duplicate, by the number of cards & 50.3 & 32.7 & 24.4 & 16.2 & 12.3 & 51.3 & 33.3 & 24.7 & 16.2 & 12.2 \\
+Hendrik J & 23 & 49.5 & 32.5 & 24.3 & 16.0 & 11.9 & 50.7 & 33.0 & 24.6 & 15.9 & 11.8 \\
+Van den Ende, by the gap$^*$ & 25 plus a tenth of the gap to the leader & 50.2 & 32.7 & 24.1 & 15.8 & 11.8 & 51.1 & 33.0 & 24.3 & 15.6 & 11.4 \\
+Murch, one card ahead$^*$ & one card ahead, from the cards on the table & 50.5 & 32.6 & 24.1 & 15.9 & 12.0 & 51.5 & 33.0 & 24.4 & 15.9 & 11.7 \\
+KCClarke & 22 & 49.6 & 32.2 & 23.7 & 15.3 & 11.3 & 50.6 & 32.6 & 23.9 & 15.2 & 10.9 \\
+gaffney2010 & 10, 20, 30, 40 or never, by the gap to the leader & 46.7 & 30.8 & 23.1 & 15.6 & 12.0 & 47.5 & 31.2 & 23.3 & 15.6 & 11.6 \\
+Perottino, high cards$^*$ & five numbers, or three if two of them are 8 or more & 48.5 & 30.5 & 22.3 & 14.6 & 11.0 & 49.6 & 30.9 & 22.6 & 14.5 & 10.7 \\
+lilian-miakito & four cards, or five with a Second Chance & 42.4 & 27.6 & 20.5 & 13.5 & 10.1 & 43.4 & 28.0 & 20.7 & 13.8 & 10.0 \\
+Eppie & optimal for one round, without action cards and Second Chances & 45.5 & 27.8 & 19.7 & 12.0 & 8.5 & 46.6 & 28.3 & 20.1 & 12.0 & 8.4 \\
+Perottino, 30 points$^*$ & 30 points, also with a Second Chance & 42.9 & 25.4 & 17.8 & 11.1 & 7.9 & 43.9 & 25.9 & 18.1 & 11.0 & 7.7 \\
+donald323 & five cards, or 10, 11 and 12 & 32.1 & 20.9 & 15.9 & 11.2 & 8.8 & 33.2 & 21.3 & 16.2 & 11.3 & 8.7 \\
+\midrule
+Simple rules & 27, or 25 with two players & 53.7 & 38.0 & 30.1 & 21.5 & 17.0 & 54.8 & 38.2 & 30.3 & 21.3 & 16.5 \\
+Heuristic $\sigma$ & 27, 29, 31, 40 with three to six cards & 54.4 & 38.8 & 30.8 & 22.4 & 17.8 & 55.5 & 39.2 & 31.1 & 22.4 & 17.6 \\
+$\sigma$ with the end chart & \cref{tab:chart} & 55.0 & 39.5 & 31.4 & 22.9 & 18.2 & 56.2 & 39.9 & 31.7 & 22.9 & 18.0 \\
+Advanced rules & counts the 10s to 12s & 55.5 & 40.4 & 32.2 & 23.6 & 18.9 & 56.5 & 40.9 & 32.5 & 23.8 & 18.8 \\
+Advanced, 8--12, end chart & counts the 8s to 12s & 56.0 & 41.1 & 32.8 & 24.2 & 19.5 & 56.9 & 41.6 & 33.1 & 24.3 & 19.2 \\
+$\sigma$ with a full count & counts every card & 55.2 & 40.7 & 32.4 & 24.1 & 19.5 & 56.3 & 41.1 & 32.8 & 24.1 & 19.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We searched for strategies that others have proposed for this game, in programs, blog posts and forum threads, and programmed the 29 that are described
+exactly enough (\cref{tab:publishedall}). They come from 20 sources. The mixture takes at most one strategy from each.
+
+\paragraph{Programming.} We worked from the authors' texts and source files. If a source does not say whom to aim an action card at, the strategy uses the targets of
+$\sigma$, so that it is not held back by a choice that its author did not make. The race-aware strategy of AleFire99 calculates the value of drawing to the end of
+the round, and our version looks three cards ahead. Many of the strategies were tuned for other rules. FlipSevenSim leaves
+out Freeze, AleFire99 reports games without action cards, and several sources consider one player only.
+
+\paragraph{Check.} Two sources report results that can be repeated. FlipSevenSim gives ten win shares, and ours differ by at most 0.07 points. Murch gives three, and ours
+differ by at most 0.19.\claim[sim others --part claims]{S}
+
+\paragraph{Results.} None of the 29 wins more than our simple rules, against $\rho$, against $\sigma$ or in the mixture, with two, three, four, five, six or eight
+players. With two players, one against one, the simple rules win at least 51.3\% against each of them, and $\sigma$ at least 52.0\%.\claim[sim others --part
+duel]{S}
+
+\paragraph{What the best have in common.} With four players, seven strategies win at least 27.0\% against $\rho$. All of them take more risk when an opponent is ahead, and
+most have a rule for an opponent who has reached 200. Without this rule the strategy of Van den Ende falls from 27.7\% to 24.1\%. No strategy that ignores the totals wins more than
+26.5\%, even if it counts every card. This agrees with \cref*{P-res:ablation}, where the rules for the end of the game matter most.
+
+\paragraph{Sources.} FlipSevenSim \citep{relentless26}, Van den Ende \citep{vandenende26}, Perottino \citep{perottino26}, Murch \citep{murch26}, Eppie
+\citep{eppie26}, Goh \citep{goh26} and King Panda Games \citep{kingpanda26}. Dearlove, Hannay, Hendrik J and Jun Hu posted on BoardGameGeek
+\citep{bgg26}. The others are on GitHub: \code{2222-42/flip7\_strategy}, \code{AleFire99/Flip\_7}, \code{nicolas-bolle/flip\_seven\_bots},
+\code{cgcezar/flip7-hub}, \code{jdettinger/flip7}, \code{gaffney2010/flip7}, \code{lilian-miakito/flip7-strategy}, \code{KCClarke/FLIP\_7\_STATS} and
+\code{donald323/flip-seven}.

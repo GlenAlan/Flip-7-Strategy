@@ -1,0 +1,3 @@
+full goal 200 rounds 110: largest width of an interval 2.00e-24
+numbers goal 200 rounds 130: largest width of an interval 2.00e-24
+numbers0 goal 200 rounds 130: largest width of an interval 2.00e-24

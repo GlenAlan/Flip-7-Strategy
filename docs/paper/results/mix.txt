@@ -1,0 +1,42 @@
+Stable mix for 4 players: every table of 4 from the library, 250000 games per seat rotation.
+  1820 tables measured in 131s
+
+Equilibrium of the starting library (largest gain 0.000 points):
+  mix value 25.000% (fair 25.000%); gain of each library strategy against the mix, in points:
+    100.0%   +0.00  the heuristic
+      0.0%   -0.25  the card + E3
+      0.0%   -0.86  tuned rules
+      0.0%   -0.89  the card
+      0.0%   -2.41  win-aware tables
+      0.0%   -2.48  card-counting thresholds
+      0.0%   -3.02  stay at 25 + endgame rules
+      0.0%   -5.40  stay at 25
+      0.0%   -5.44  optimal table (points)
+      0.0%   -5.65  EV thresholds 23/24/25/27/35, no endgame
+      0.0%   -7.99  reckless: stay at 35
+      0.0%   -9.78  stay at 20
+      0.0%  -16.62  cautious: stay at 15
+
+Counter 1: tuned against the mix in 9s: gains +0.19 points on fresh deals: stay_at=13,255,27,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 push=20 targets=banked-less-front,leader,trailing self_flip=cost<1
+  560 new tables in 42s; new equilibrium (largest gain 0.000 points):
+  mix value 25.000% (fair 25.000%); gain of each library strategy against the mix, in points:
+    100.0%   +0.00  counter 1: stay [255, 27, 29, 31, 40]
+      0.0%   -0.18  the heuristic
+      0.0%   -0.45  the card + E3
+      0.0%   -1.08  tuned rules
+      0.0%   -1.12  the card
+      0.0%   -2.51  win-aware tables
+      0.0%   -2.73  card-counting thresholds
+      0.0%   -3.23  stay at 25 + endgame rules
+      0.0%   -5.38  stay at 25
+      0.0%   -5.49  optimal table (points)
+      0.0%   -5.65  EV thresholds 23/24/25/27/35, no endgame
+      0.0%   -7.91  reckless: stay at 35
+      0.0%   -9.71  stay at 20
+      0.0%  -16.61  cautious: stay at 15
+
+Counter 2: tuned against the mix in 3s: gains -0.01 points on fresh deals: stay_at=13,255,27,29,31,40 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 push=20 targets=banked-less-front,leader,trailing self_flip=cost<1
+  below 0.05 points: stop.
+
+The heuristic against the final mix: -0.18 points (the mix's own value is fair by symmetry).
+Best computer strategy against the final mix: +2.03 points (the heuristic -0.11 on the same deals; 1 opponent tables, 25000 games per seat each, 215s)

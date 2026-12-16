@@ -1,0 +1,63 @@
+\section{Earlier studies of the game}\label{sec:earlier}
+
+In December 2026 we searched the web, GitHub, arXiv, OpenAlex and Crossref for studies of Flip~7, and read two forum threads. We found blog posts, program
+repositories, student work and one written note with proofs. We found no journal article, no proof that looking one card ahead
+is optimal, and no result checked by a proof assistant. We could not search Reddit or Google Scholar. This section compares the studies that calculate
+something with ours.
+
+\begin{table}[t]
+\caption{One round in earlier studies and here. Each study used its own program.\capmark{C}}\label{tab:earlier}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Earlier & Here \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Number cards only, bonus of 15} \citep{eppie26}} \\
+Optimal score                         & 18.5652 & 18.5652 \\
+One threshold of 23, share of it      & 99.76\% & 99.76\% \\
+\multicolumn{3}{@{}l}{\textit{Full round, cancelled duplicate discarded} \citep{eppie26}} \\
+Optimal score                         & 22.2504 & 22.2504 \\
+\multicolumn{3}{@{}l}{\textit{The same, every action card on oneself} \citep{eppie26}} \\
+Optimal score                         & 20.2980 & 20.2980 \\
+\multicolumn{3}{@{}l}{\textit{Full round, cancelled duplicate discarded, simulated} \citep{bgg26}} \\
+Stop at 21 duplicates                 & 22.18   & 22.1750 \\
+One threshold, 25                     & 22.15   & 22.1529 \\
+\multicolumn{3}{@{}l}{\textit{Full round, cancelled duplicate returned} \citep{murch26}} \\
+Optimal score                         & 22.232  & 22.2318 \\
+Standard deviation                    & 17.47   & 17.47 \\
+Rounds without points                 & 31.7\%  & 31.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One round.} Eppie \citep{eppie26} and Murch \citep{murch26} computed the optimal policy for one player before us, and all
+their values for one round that we can compare agree with ours (\cref{tab:earlier}). The condition $sD<G$ of \cref*{P-prop:closed}
+appears as an approximation in a program by michaelrothkopf \citep{rothkopf26}. A worksheet for schools \citep{sankelmark26} compares the average gain and loss of one more card. It
+draws up to a sum of 21, 22, 22, 23 and 24 with two to six cards, where the exact limits are between 0 and 2 higher (\cref*{P-tab:bands}).
+
+\paragraph{One threshold.} Van den Ende found 21 to be best for number cards \citep{vandenende25} and 25 in games against three
+opponents with random thresholds \citep{vandenende26}. In a deck without Freeze, RelentlessOldMan \citep{relentless26} found 25 to 26
+with two players and 28 to 31 with three to six. Our simple rules use 25 with two players and 27 with more. \Cref{tab:race} shows the same rise without any
+action cards.
+
+\paragraph{Points and wins.} El Ghaouth \citep{elghaouth26} considered three players, number cards and Second Chances, with independent
+rounds. The note proves that playing to win is the stopping problem of one round with the points replaced by a probability of
+winning. Eppie computed for two players with independent rounds that the best reply to a player who maximises points wins
+55.9\%, as in \cref{tab:replies}. For three players (44\% to 46\% there, 40.4\% here) and for a points-maximiser against the equilibrium strategy (about 39\% there, 47.0\%
+here) our values differ. The policy $\pi$ uses the same idea in the complete game. Murch simulated four players and found that a limit of 25\% on the
+risk of a duplicate wins more often than the most points, 25.6\% against 24.5\%, and explained it by the spread of the
+scores, as we do in \cref*{P-rem:spread}. \Cref*{P-thm:race} proves the effect for a race.
+
+\paragraph{Counting cards.} Perottino \citep{perottino26} measured gains of $1.7\pm1.4$ and $2.3\pm1.6$ points from a count of every card with four
+players, and Murch about one point. We find 1.69 (\cref{tab:counting}). Van den Ende saw a clear gain from a rule that knows every remaining
+card, but none from counting the high cards. Our single count of the 9s to 12s gains only 0.13.
+
+\paragraph{The gap between the totals.} Van den Ende gains from a threshold that follows the gap. We find the same for rules without an end rule, and little for
+$\sigma$ (\cref{sec:ideas}).
+
+\paragraph{Flip Three on oneself.} Here the studies disagree. Van den Ende gains about 1\% by taking it with no cards in front, and
+$\sigma$ gains 0.23 points by taking it with no number card. RelentlessOldMan loses 0.1 points in the deck without Freeze, and Eppie always
+aims it at the opponent. The effect is small and depends on the other rules of the player and on the opponents.
+
+\paragraph{Other work.} Georgias \citep{georgias26} describes the game as a Markov decision process and counts its states, without
+computing a policy. In a student project with Q-learning \citep{calhoun26} the learned policy won less often than simple rules.

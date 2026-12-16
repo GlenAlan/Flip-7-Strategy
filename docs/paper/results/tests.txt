@@ -1,0 +1,233 @@
+    Finished `release` profile [optimized] target(s) in 3m 08s
+     Running unittests src\lib.rs (target\release\build\races/3b41eef9f66a44de\out\races-3b41eef9f66a44de.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\nash.rs (target\release\build\races/ff7b74c3e701acc5\out\nash-ff7b74c3e701acc5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\pure.rs (target\release\build\races/3af8967395efa97c\out\pure-3af8967395efa97c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\race.rs (target\release\build\races/85eed6c72b1a01c0\out\race-85eed6c72b1a01c0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\shares.rs (target\release\build\races/9b21aa748c4f44d8\out\shares-9b21aa748c4f44d8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\short94.rs (target\release\build\races/6e7d0187488fb8a0\out\short94-6e7d0187488fb8a0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\build\sim-certify/db6288c1c8ea8eed\out\certify-db6288c1c8ea8eed.exe)
+
+running 8 tests
+test duel::tests::agrees_with_the_solver ... ignored, slow outside release builds: cargo test --release -p sim-certify -- --ignored
+test duel::tests::constant_leaves_give_constant_rounds ... ignored, slow outside release builds: cargo test --release -p sim-certify -- --ignored
+test duel::tests::time_one_round ... ignored, timing only
+test solo::tests::agrees_with_the_solver ... ignored, slow outside release builds: cargo test --release -p sim-certify -- --ignored
+test solo::tests::scores_are_enclosed ... ignored, slow outside release builds: cargo test --release -p sim-certify -- --ignored
+test iv::tests::rounding_is_outward ... ok
+test iv::tests::register_rounding_matches_the_scalar_rule ... ok
+test iv::tests::zero_stays_valid ... ok
+
+test result: ok. 3 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\build\sim-cli/10241c846179659e\out\sim-10241c846179659e.exe)
+
+running 4 tests
+test matchup::tests::every_order_once ... ok
+test questions::tests::relative_masks_rotate ... ok
+test bound::tests::replays_are_deterministic ... ok
+test questions::tests::games_to_lead_matches_a_coin ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\build\sim-engine/5048565492b4f502\out\sim_engine-5048565492b4f502.exe)
+
+running 47 tests
+test strategy::tests::thresholds_cover_extremes ... ok
+test cards::tests::one_deck_has_94_cards ... ok
+test cards::tests::plus_values ... ok
+test rng::tests::streams_differ_and_repeat ... ok
+test tests::a_reshuffle_mid_round_leaves_the_cards_in_front_of_players ... ok
+test tests::a_second_chance_drawn_in_flip_three_while_holding_one_is_given_away ... ok
+test tests::a_spare_second_chance_nobody_can_take_is_discarded ... ok
+test tests::endless_second_chance_loop_is_capped ... ok
+test tests::a_frozen_player_banks_their_points ... ok
+test rng::tests::below_is_roughly_uniform ... ok
+test tests::a_player_may_stay_with_only_a_modifier_and_scores_it ... ok
+test tests::flip_three_defers_actions_and_keeps_second_chance ... ok
+test tests::flip_three_stops_on_bust_and_drops_deferred_actions ... ok
+test tests::freeze_in_the_deal_skips_the_frozen_player ... ok
+test tests::nested_flip_three_resolves_after_the_first ... ok
+test tests::only_active_player_must_target_themself ... ok
+test tests::modifiers_never_bust_and_do_not_count_towards_seven ... ok
+test tests::modifiers_set_the_mods_mask ... ok
+test tests::deal_starts_left_of_the_dealer_and_ends_with_the_dealer ... ok
+test strategy::tests::nth_bit ... ok
+test tests::rulebook_scoring_examples ... ok
+test tests::flip_three_stops_at_seven_numbers ... ok
+test tests::duplicate_number_busts ... ok
+test tests::flip_three_stops_early_on_bust ... ok
+test tests::param_strategy_follows_thresholds ... ok
+test tests::count_strategy_reads_the_deck ... ok
+test tests::endgame_rules ... ok
+test tests::push_rule_hits_when_not_ahead_near_the_target ... ok
+test strategy::tests::table_bits_round_trip ... ok
+test tests::the_game_ends_after_the_round_and_the_most_points_win ... ok
+test tests::the_deck_is_not_reshuffled_between_rounds ... ok
+test tests::spare_second_chance_is_given_away ... ok
+test tests::variant_discards_wait_for_round_end ... ok
+test tests::variant_deal_skips_players_with_cards ... ok
+test tests::resuming_from_a_decision_replays_the_game ... ok
+test tests::seven_numbers_end_the_round_for_everyone ... ok
+test tests::second_chance_absorbs_one_duplicate ... ok
+test tests::self_flip_three_levels ... ok
+test tests::variant_cancelled_duplicate_not_counted ... ok
+test tests::unused_second_chances_are_discarded_at_the_end_of_the_round ... ok
+test tests::target_rules_pick_the_right_seat ... ok
+test tests::the_deal_passes_left_every_round ... ok
+test tests::variant_nested_bust_keeps_deferred ... ok
+test tests::variant_tie_replay ... ok
+test tests::variant_whole_turns ... ok
+test tests::deterministic_and_thread_count_independent ... ok
+test tests::cards_are_conserved_and_games_finish ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\lib.rs (target\release\build\sim-gpu/26ddb85d0b6fc908\out\sim_gpu-26ddb85d0b6fc908.exe)
+
+running 2 tests
+test tests::gpu_matches_cpu_for_every_strategy_kind ... ok
+test tests::gpu_matches_cpu_exactly ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.48s
+
+     Running unittests src\main.rs (target\release\build\sim-gui/2dd388608fb30a18\out\sim_gui-2dd388608fb30a18.exe)
+
+running 15 tests
+test trainer::tests::verdicts_need_a_clear_difference ... ok
+test trainer::tests::stay_points_follow_the_card ... ok
+test trainer::tests::endgame_rules_have_reasons ... ok
+test trainer::tests::the_count_moves_the_advanced_stay_point ... ok
+test trainer::tests::the_count_view_matches_the_card ... ok
+test trainer::tests::the_chart_moves_every_level ... ok
+test trainer::tests::targets_follow_the_card ... ok
+test trainer::tests::the_tally_adds_up_what_choices_give_up ... ok
+test trainer::tests::dropping_the_window_side_ends_the_worker ... ok
+test trainer::tests::stopping_ends_the_worker ... ok
+test trainer::tests::a_person_plays_a_whole_game_through_the_channel ... ok
+test trainer::tests::the_answers_so_far_lead_to_the_decision ... ok
+test trainer::tests::the_levels_are_the_cards ... ok
+test trainer::tests::staying_on_nothing_is_priced_as_a_mistake ... ok
+test trainer::tests::reasons_lead_to_the_levels_choices ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+     Running unittests src\lib.rs (target\release\build\sim-solver/e7fae9bb159754d3\out\sim_solver-e7fae9bb159754d3.exe)
+
+running 16 tests
+test duel::tests::card3_adds_e3_to_the_two_player_line ... ok
+test duel::tests::slope_is_the_chance_of_a_scoreless_round ... ok
+test duel::tests::round_matches_brute_force ... ok
+test duel::tests::resuming_from_a_checkpoint_is_bit_identical ... ok
+test solo::tests::matches_the_single_round_solver_without_action_cards ... ok
+test tests::decision_bits_match_should_hit ... ok
+test tests::matches_python_optimal_value ... ok
+test tests::matches_python_policy_values ... ok
+test tests::counting_cards_changes_the_decision ... ok
+test tests::matches_python_spot_decisions ... ok
+test tests::solving_from_a_midround_hand_agrees_with_the_full_solve ... ok
+test solo::tests::matches_the_single_round_solver_with_second_chances ... ok
+test tests::hazards_and_utility_change_the_solution ... ok
+test tests::decider_with_mods_matches_the_full_solver ... ok
+test tests::decider_matches_the_full_solver_without_modifiers ... ok
+test duel::tests::game_matches_value_iteration has been running for over 60 seconds
+test duel::tests::game_matches_value_iteration ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 80.09s
+
+     Running unittests src\lib.rs (target\release\build\sim-strategies/794925d8f7432b02\out\sim_strategies-794925d8f7432b02.exe)
+
+running 32 tests
+test intuitive::tests::weighs_the_next_card ... ok
+test counting::tests::a_weighted_total_is_exact_on_a_fresh_pile_and_sees_missing_high_cards ... ok
+test intuitive::tests::stops_sooner_when_losses_hurt ... ok
+test counting::tests::singleton_groups_match_tracked_numbers ... ok
+test counting::tests::a_flip_three_in_front_does_not_change_the_reference ... ok
+test audit::tests::forcing_the_own_choice_replays_the_game ... ok
+test distil::tests::trees_parse_and_decide ... ok
+test counting::tests::the_endgame_chart_applies_near_the_end_by_your_total_and_the_leader ... ok
+test distil::tests::near_end_decisions_split_into_four_situations ... ok
+test intuitive::tests::noise_is_even_where_it_feels_the_same ... ok
+test tests::count_fit_recovers_a_threshold ... ok
+test meta::tests::solves_a_cyclic_game ... ok
+test published::tests::eppie_stops_where_the_published_table_does ... ok
+test smart::tests::forced_actions_count_only_when_alone ... ok
+test tests::library_round_trips_on_disk ... ok
+test counting::tests::table_estimate_removes_visible_duplicates ... ok
+test counting::tests::the_card_table_gives_the_example_on_the_card ... ok
+test library::tests::params_round_trip_as_text ... ok
+test selfplay::tests::gradient_matches_finite_differences ... ok
+test published::tests::risk_of_three_cards_is_the_sum_over_all_triples ... ok
+test meta::tests::multisets_count_and_probabilities_sum_to_one ... ok
+test whatif::tests::costs_need_a_clear_difference ... ok
+test whatif::tests::a_replay_with_the_same_answer_is_the_same_game ... ok
+test smart::tests::self_flip_table_matches_the_solver ... ok
+test audit::tests::audit_reports_every_alternative ... ok
+test tests::win_model_is_sensible ... ok
+test tests::hazard_meter_measures_interference ... ok
+test whatif::tests::rollouts_do_not_depend_on_the_threads ... ok
+test solo::tests::model_s_matches_exact_search_over_the_engine ... ok
+test tests::smart_players_finish_games_and_beat_random ... ok
+test solo::tests::model_s_matches_simulation ... ok
+test selfplay::tests::learns_who_is_ahead ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.63s
+
+   Doc-tests races
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sim_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sim_gpu
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sim_solver
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sim_strategies
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

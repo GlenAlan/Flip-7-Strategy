@@ -1,0 +1,11 @@
+The advanced level against round-optimal players (CPU, 1000000 games per seat, same deals):
+the count calculated without rounding, and the count with the table on the strategy card.
+
+  players   fair   advanced as printed  difference
+        2 50.00%     55.50%     55.34%       -0.15
+        3 33.33%     40.45%     39.90%       -0.55
+        4 25.00%     32.13%     31.55%       -0.58
+        5 20.00%     26.95%     26.47%       -0.49
+        6 16.67%     23.59%     23.07%       -0.52
+        7 14.29%     20.93%     20.49%       -0.44
+        8 12.50%     18.97%     18.43%       -0.54

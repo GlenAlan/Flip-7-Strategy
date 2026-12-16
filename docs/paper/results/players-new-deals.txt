@@ -1,0 +1,55 @@
+2 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              49.53%   -0.47  +/-0.05     4000000
+  Single threshold 25 + E1, E2                     52.05%   +2.05  +/-0.05     4000000
+  Single threshold 27 + E1, E2                     51.79%   +1.79  +/-0.05     4000000
+  Simple level                                     53.71%   +3.71  +/-0.05     4000000
+  Heuristic, four-player thresholds                53.21%   +3.21  +/-0.05     4000000
+  Heuristic                                        54.48%   +4.48  +/-0.05     4000000
+
+3 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              33.12%   -0.21  +/-0.04     6000000
+  Single threshold 25 + E1, E2                     35.97%   +2.63  +/-0.04     6000000
+  Single threshold 27 + E1, E2                     36.31%   +2.98  +/-0.04     6000000
+  Simple level                                     37.94%   +4.61  +/-0.04     6000000
+  Heuristic, four-player thresholds                38.49%   +5.16  +/-0.04     6000000
+  Heuristic                                        38.81%   +5.48  +/-0.04     6000000
+
+4 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              24.94%   -0.06  +/-0.03     8000000
+  Single threshold 25 + E1, E2                     27.84%   +2.84  +/-0.03     8000000
+  Single threshold 27 + E1, E2                     28.44%   +3.44  +/-0.03     8000000
+  Simple level                                     30.05%   +5.05  +/-0.03     8000000
+  Heuristic, four-player thresholds                30.78%   +5.78  +/-0.03     8000000
+  Heuristic                                        30.78%   +5.78  +/-0.03     8000000
+
+5 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              19.99%   -0.01  +/-0.02    10000000
+  Single threshold 25 + E1, E2                     22.84%   +2.84  +/-0.03    10000000
+  Single threshold 27 + E1, E2                     23.50%   +3.50  +/-0.03    10000000
+  Simple level                                     25.00%   +5.00  +/-0.03    10000000
+  Heuristic, four-player thresholds                25.81%   +5.81  +/-0.03    10000000
+  Heuristic                                        25.81%   +5.81  +/-0.03    10000000
+
+6 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              16.70%   +0.04  +/-0.02    12000000
+  Single threshold 25 + E1, E2                     19.50%   +2.83  +/-0.02    12000000
+  Single threshold 27 + E1, E2                     20.14%   +3.48  +/-0.02    12000000
+  Simple level                                     21.52%   +4.86  +/-0.02    12000000
+  Heuristic, four-player thresholds                22.33%   +5.66  +/-0.02    12000000
+  Heuristic                                        22.33%   +5.66  +/-0.02    12000000
+
+7 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              14.32%   +0.04  +/-0.02    14000000
+  Single threshold 25 + E1, E2                     17.07%   +2.78  +/-0.02    14000000
+  Single threshold 27 + E1, E2                     17.68%   +3.40  +/-0.02    14000000
+  Simple level                                     18.93%   +4.65  +/-0.02    14000000
+  Heuristic, four-player thresholds                19.75%   +5.47  +/-0.02    14000000
+  Heuristic                                        19.75%   +5.47  +/-0.02    14000000
+
+8 players, one seat against round-optimal opponents (2000000 games per seat, same deals)
+  Single threshold 25                              12.56%   +0.06  +/-0.02    16000000
+  Single threshold 25 + E1, E2                     15.21%   +2.71  +/-0.02    16000000
+  Single threshold 27 + E1, E2                     15.80%   +3.30  +/-0.02    16000000
+  Simple level                                     16.94%   +4.44  +/-0.02    16000000
+  Heuristic, four-player thresholds                17.75%   +5.25  +/-0.02    16000000
+  Heuristic                                        17.75%   +5.25  +/-0.02    16000000

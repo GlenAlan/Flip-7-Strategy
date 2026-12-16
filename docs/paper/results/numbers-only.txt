@@ -1,0 +1,36 @@
+== bonus 0 for seven numbers ==
+optimal value of a round: 18.5468185088  (= 34212601216/1844661455)
+hands with 1-6 numbers: 4095, ties: 10, look-ahead disagrees with optimal: 0
+closed form s(s-k+z) < 650 - sum n^2 matches the look-ahead rule for 1-5 numbers: yes
+stay -> hit after a safe draw (monotonicity failures): 0
+by number of non-zero cards held: drawing is optimal up to a sum of, stopping is optimal from a sum of
+   1: all, never
+   2: 21, 22
+   3: 22, 24
+   4: 23, 25
+   5: 24, 26
+   6: 25, 26
+look-ahead value: 18.5468185088, loss against optimal: 0.000000
+closed form (no bonus term) value: 18.5468185088, loss: 0.000000
+stay at 23: value 18.520473, loss 0.026346
+stay at 24: value 18.461344, loss 0.085474
+stay at 25: value 18.403990, loss 0.142828
+stay at 26: value 18.283208, loss 0.263610
+stay at 27: value 18.096935, loss 0.449883
+
+== bonus 15 for seven numbers ==
+optimal value of a round: 18.5652176141  (= 154813132069/8338880550)
+hands with 1-6 numbers: 4095, ties: 3, look-ahead disagrees with optimal: 107
+   by number of cards held: {4: 4, 5: 103}
+   sums held: 23..26
+closed form s(s-k+z) < 650 - sum n^2 matches the look-ahead rule for 1-5 numbers: yes
+stay -> hit after a safe draw (monotonicity failures): 2567
+   by cards held before the draw: {5: 2567}
+   example: [0, 1, 2, 8, 12] then draw 3
+look-ahead value: 18.5623573998, loss against optimal: 0.002860
+closed form (no bonus term) value: 18.5493644660, loss: 0.015853
+stay at 23: value 18.521226, loss 0.043992
+stay at 24: value 18.462630, loss 0.102588
+stay at 25: value 18.406102, loss 0.159116
+stay at 26: value 18.286637, loss 0.278581
+stay at 27: value 18.102275, loss 0.462943

@@ -1,0 +1,9 @@
+Clairvoyant bound with a penalty, 4 players, against 3 x the optimal table: 400 games, at most 300000 lines each; always hits with no numbers; the card's targets.
+Away from the end the clairvoyant plays the card (without E3); it chooses only near the end (someone within 50 of the target).
+Penalty: the win model at banked totals plus 0.7 x the points in front of players still in the round.
+  done in 4s; lines per game: median 340, 90% 2001, max 19577; past the cap: 0
+  over the 400 games searched in full:
+    the card's own line                  29.75% +/- 4.49
+    the card's line, minus its penalty   28.42% +/- 4.15   (mean zero penalty: should match)
+    best line, no penalty                85.38% +/- 3.46
+    best line with the penalty          167.86% +/- 9.01   <- upper bound

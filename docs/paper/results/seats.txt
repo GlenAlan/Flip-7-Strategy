@@ -1,0 +1,23 @@
+Seat advantage: everyone plays the same strategy. Seat 1 acts first in round 1 and seat 0 deals
+first (acts last); the deal passes to the next seat each round. Win share by seat, a tie counting half.
+Ties between targets are broken at random (CPU).
+
+  everyone plays the heuristic (40000000 games per count; +/- for one seat is about 0.02 points at 95%):
+  players     fair  shares from seat 1 (first to act) round to seat 0 (first dealer)
+        2   50.00%  50.18  49.82
+        3   33.33%  33.59  33.41  33.00
+        4   25.00%  25.15  25.14  25.07  24.64
+        5   20.00%  20.04  20.30  20.26  19.93  19.47
+        6   16.67%  16.85  17.05  16.91  16.59  16.40  16.20
+        7   14.29%  14.69  14.60  14.34  14.16  14.05  14.05  14.11
+        8   12.50%  12.89  12.64  12.36  12.21  12.20  12.40  12.64  12.66
+
+  everyone plays the optimal table (40000000 games per count; +/- for one seat is about 0.02 points at 95%):
+  players     fair  shares from seat 1 (first to act) round to seat 0 (first dealer)
+        2   50.00%  50.16  49.84
+        3   33.33%  33.23  33.28  33.49
+        4   25.00%  24.84  24.79  25.10  25.27
+        5   20.00%  19.72  19.90  20.13  20.15  20.09
+        6   16.67%  16.52  16.67  16.68  16.58  16.70  16.85
+        7   14.29%  14.33  14.19  14.08  14.09  14.20  14.42  14.70
+        8   12.50%  12.47  12.26  12.15  12.21  12.33  12.62  12.92  13.05

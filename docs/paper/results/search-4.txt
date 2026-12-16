@@ -1,0 +1,41 @@
+Tuning rules against 3 x Optimal table (1000000 games per seat per candidate)
+  start  29.819%  stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 30.138%  freeze target -> stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=0 targets=banked-less-front,most-at-risk,trailing self_flip=cost<0.5
+  pass 1 30.779%  endgame push -> stay_at=13,25,27,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<0.5
+  pass 2 30.831%  stay_at[3] -> stay_at=13,25,26,29,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<0.5
+  pass 2 30.883%  stay_at[4] -> stay_at=13,25,26,28,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<0.5
+  done in 56.3s: stay_at=13,25,26,28,31,40 sc_hit=1 endgame=1 lead=20 chase=1 adapt=0 push=20 targets=banked-less-front,most-at-risk,trailing self_flip=cost<0.5
+
+Validation on fresh deals (4000000 games per seat):
+  Stay at 25 (default rules)                       27.84%   +2.84  +/-0.02    16000000  GPU
+  Tuned                                            30.85%   +5.85  +/-0.02    16000000  GPU
+  Optimal table (the field itself)                 25.00%   -0.00  +/-0.02    16000000
+
+Iterated best response among rule sets, starting from everyone playing Stay at 25:
+  best response 1: field plays stay_at=13,25,25,25,25,25 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  start  25.030%  stay_at=13,25,25,25,25,25 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 25.318%  stay_at[3] -> stay_at=13,25,27,25,25,25 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 25.561%  stay_at[4] -> stay_at=13,25,27,29,25,25 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 25.631%  stay_at[5] -> stay_at=13,25,27,29,29,25 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 25.666%  stay_at[6] -> stay_at=13,25,27,29,29,29 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=leader,most-at-risk,trailing self_flip=never
+  pass 1 25.972%  freeze target -> stay_at=13,25,27,29,29,29 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=banked-less-front,most-at-risk,trailing self_flip=never
+  pass 1 26.066%  self_flip -> stay_at=13,25,27,29,29,29 sc_hit=1 endgame=1 lead=0 chase=1 adapt=0 push=0 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 27.470%  endgame lead -> stay_at=13,25,27,29,29,29 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=0 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 27.887%  endgame push -> stay_at=13,25,27,29,29,29 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 2 27.932%  stay_at[4] -> stay_at=13,25,27,28,29,29 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 2 28.009%  stay_at[6] -> stay_at=13,25,27,28,29,33 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 3 28.097%  stay_at[6] -> stay_at=13,25,27,28,29,37 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 4 28.120%  stay_at[6] -> stay_at=13,25,27,28,29,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  best response 2: field plays stay_at=13,25,27,28,29,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  start  24.986%  stay_at=13,25,27,28,29,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 25.006%  stay_at[4] -> stay_at=13,25,27,29,29,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 25.054%  stay_at[5] -> stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 25.099%  endgame push -> stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  best response 3: field plays stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  start  25.019%  stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  pass 1 25.041%  endgame lead -> stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  round 1: 28.12% against the previous round's rules: stay_at=13,25,27,28,29,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=15 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  round 2: 25.10% against the previous round's rules: stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=40 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+  round 3: 25.04% against the previous round's rules: stay_at=13,25,27,29,31,41 sc_hit=1 endgame=1 lead=30 chase=1 adapt=0 push=25 targets=banked-less-front,most-at-risk,trailing self_flip=cost<1
+
+saved tuned rules to searchcache\v4\p4

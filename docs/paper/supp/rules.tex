@@ -1,0 +1,36 @@
+\section{Rules left open}\label{sec:rules}
+
+The rulebook does not settle six details. \Cref{tab:readings} lists the alternatives to our choices and what they change. Our
+choices are as follows. A tie for the highest total is shared. The deal gives a card to every player, even one who already has
+cards from a Flip Three. A Second Chance and the duplicate that it cancels are discarded at once. If a player busts in a Flip Three
+that was drawn during another Flip Three, the cards still waiting from the first one are dropped. Players draw one card per
+turn. A cancelled duplicate counts as one of the three cards.
+
+\begin{table}[b]
+\caption{Win share under other readings of the rules. Ten million games per seat on the same deals, $\pm0.01$. The second
+policy stops at 25 and uses the two end rules of \cref*{P-tab:wins}.\capmark{S}}\label{tab:readings}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reading & $\sigma$ & Stop at 25 \\
+\midrule
+Our choices                                         & 30.76\% & 27.85\% \\
+A tie is broken by further rounds                   & 30.79\% & 27.86\% \\
+The deal skips players who have cards               & 30.77\% & 27.86\% \\
+Cancelled cards stay out until the round ends       & 30.76\% & 27.86\% \\
+Waiting cards survive a bust in a second Flip Three & 30.76\% & 27.85\% \\
+Each player finishes before the next one starts     & 30.58\% & 27.67\% \\
+A cancelled duplicate is not one of the three       & 30.71\% & 27.85\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With four or six players no reading changes a win share by more than 0.2 points. With three players $\sigma$ loses 0.48 points if each
+player finishes before the next one starts, and no other reading changes a win share by more than 0.03.\claim{S} The rules even allow a round that never ends: if only a Second Chance and a duplicate are left, one player can keep drawing them. We end a
+round after as many draws as there are cards in four decks.
+
+The discards are shuffled only when the draw pile is empty, so the deck of a round depends on the rounds before it. The model of the full round leaves this out, and also
+the cards that other players draw. A card drawn unseen does not change the probabilities of the next one.
+The model also leaves out that an opponent may play Freeze or Flip Three on the player. Each happens in about 3\% of
+turns, and taking it into account is worth 0.007 points per round.\claim{S} Finally, it leaves out that the last active player must take
+these cards (\cref{sec:strongest}).

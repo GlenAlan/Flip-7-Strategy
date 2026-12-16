@@ -1,0 +1,59 @@
+2 players: thresholds moved, less the same rule unmoved, in points of a percent on the same 1600000 deals
+                                                               against round-optimal   against our heuristic
+  heuristic                                                                   54.41%                  49.93%
+  heuristic: +2 once a rival banked 140                                +0.16 +/-0.03           +0.23 +/-0.03
+  heuristic: +4 once a rival banked 140                                +0.15 +/-0.04           +0.35 +/-0.04
+  heuristic: +4 once a rival banked 150                                +0.18 +/-0.03           +0.33 +/-0.03
+  heuristic: +2 once a rival banked 160                                +0.12 +/-0.02           +0.16 +/-0.02
+  heuristic: +4 once a rival banked 160                                +0.17 +/-0.03           +0.28 +/-0.02
+  heuristic: +6 once a rival banked 160                                +0.16 +/-0.03           +0.32 +/-0.03
+  heuristic: +4 once a rival banked 170                                +0.14 +/-0.02           +0.18 +/-0.02
+  heuristic: +6 once a rival banked 170                                +0.15 +/-0.02           +0.22 +/-0.02
+  heuristic: gap slope 0.02                                            +0.28 +/-0.04           +0.25 +/-0.04
+  heuristic: gap slope 0.035                                           +0.43 +/-0.05           +0.35 +/-0.05
+  heuristic: gap slope 0.05                                            +0.53 +/-0.06           +0.38 +/-0.06
+  heuristic: gap slope 0.07                                            +0.56 +/-0.06           +0.37 +/-0.06
+  heuristic: gap slope 0.02 and +4 once 160                            +0.42 +/-0.04           +0.50 +/-0.04
+  heuristic + chart                                                           55.03%                  50.41%
+  heuristic + chart: +2 once a rival banked 140                        +0.01 +/-0.01           +0.00 +/-0.01
+  heuristic + chart: +4 once a rival banked 140                        +0.00 +/-0.01           -0.00 +/-0.01
+  heuristic + chart: +4 once a rival banked 150                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: +2 once a rival banked 160                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: +4 once a rival banked 160                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: +6 once a rival banked 160                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: +4 once a rival banked 170                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: +6 once a rival banked 170                        +0.00 +/-0.00           +0.00 +/-0.00
+  heuristic + chart: gap slope 0.02                                    +0.13 +/-0.03           +0.10 +/-0.03
+  heuristic + chart: gap slope 0.035                                   +0.15 +/-0.04           +0.12 +/-0.04
+  heuristic + chart: gap slope 0.05                                    +0.17 +/-0.05           +0.11 +/-0.05
+  heuristic + chart: gap slope 0.07                                    +0.12 +/-0.06           +0.09 +/-0.06
+  heuristic + chart: gap slope 0.02 and +4 once 160                    +0.13 +/-0.03           +0.10 +/-0.03
+  advanced                                                                    55.46%                  50.74%
+  advanced: +2 once a rival banked 140                                 +0.04 +/-0.03           +0.16 +/-0.03
+  advanced: +4 once a rival banked 140                                 -0.09 +/-0.04           +0.19 +/-0.04
+  advanced: +4 once a rival banked 150                                 -0.02 +/-0.03           +0.19 +/-0.03
+  advanced: +2 once a rival banked 160                                 +0.05 +/-0.02           +0.12 +/-0.02
+  advanced: +4 once a rival banked 160                                 +0.02 +/-0.03           +0.17 +/-0.02
+  advanced: +6 once a rival banked 160                                 -0.06 +/-0.03           +0.19 +/-0.03
+  advanced: +4 once a rival banked 170                                 +0.03 +/-0.02           +0.11 +/-0.02
+  advanced: +6 once a rival banked 170                                 -0.00 +/-0.02           +0.14 +/-0.02
+  advanced: gap slope 0.02                                             +0.12 +/-0.04           +0.03 +/-0.04
+  advanced: gap slope 0.035                                            +0.14 +/-0.05           +0.01 +/-0.05
+  advanced: gap slope 0.05                                             +0.09 +/-0.06           -0.13 +/-0.06
+  advanced: gap slope 0.07                                             -0.05 +/-0.07           -0.44 +/-0.07
+  advanced: gap slope 0.02 and +4 once 160                             +0.10 +/-0.05           +0.17 +/-0.05
+  advanced, 8-12 + chart                                                      55.88%                  51.00%
+  advanced, 8-12 + chart: +2 once a rival banked 140                   +0.00 +/-0.01           -0.01 +/-0.01
+  advanced, 8-12 + chart: +4 once a rival banked 140                   -0.00 +/-0.01           -0.01 +/-0.01
+  advanced, 8-12 + chart: +4 once a rival banked 150                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: +2 once a rival banked 160                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: +4 once a rival banked 160                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: +6 once a rival banked 160                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: +4 once a rival banked 170                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: +6 once a rival banked 170                   +0.00 +/-0.00           +0.00 +/-0.00
+  advanced, 8-12 + chart: gap slope 0.02                               +0.01 +/-0.04           -0.02 +/-0.04
+  advanced, 8-12 + chart: gap slope 0.035                              -0.01 +/-0.05           -0.03 +/-0.05
+  advanced, 8-12 + chart: gap slope 0.05                               -0.05 +/-0.05           -0.14 +/-0.06
+  advanced, 8-12 + chart: gap slope 0.07                               -0.18 +/-0.06           -0.32 +/-0.06
+  advanced, 8-12 + chart: gap slope 0.02 and +4 once 160               +0.01 +/-0.04           -0.02 +/-0.04
+  (65s)

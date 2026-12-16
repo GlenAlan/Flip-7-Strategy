@@ -1,0 +1,21 @@
+Certificate for solo play in Model S (expected rounds to 200, perfect play).
+  solver's values computed in 755s
+  total 180: 20 passes, 0 retries, widest half-width 2.86e-13, 975s
+  total 160: 40 passes, 0 retries, widest half-width 9.08e-13, 1180s
+  total 140: 60 passes, 0 retries, widest half-width 1.18e-12, 1380s
+  total 120: 80 passes, 0 retries, widest half-width 1.37e-12, 1561s
+  total 100: 100 passes, 0 retries, widest half-width 1.78e-12, 1757s
+  total  80: 120 passes, 0 retries, widest half-width 2.22e-12, 1931s
+  total  60: 140 passes, 0 retries, widest half-width 2.50e-12, 2104s
+  total  40: 160 passes, 0 retries, widest half-width 2.89e-12, 2279s
+  total  20: 180 passes, 0 retries, widest half-width 3.33e-12, 2456s
+  total   0: 200 passes, 0 retries, widest half-width 3.69e-12, 2633s
+200 round evaluations (0 box retries) in 2633s
+expected rounds from 0: [10.2943721596, 10.2943721596]
+  from  50: [7.8366437624, 7.8366437624]
+  from 100: [5.3901013377, 5.3901013377]
+  from 150: [2.8848743980, 2.8848743980]
+  from 175: [1.5922170804, 1.5922170804]
+  from 199: [1.0414244233, 1.0414244233]
+widest enclosure 7.379e-12; solver values outside their enclosure: 0 of 200
+saved the enclosures (lo, hi pairs) to sim-cache\solo\optimal.cert.bin

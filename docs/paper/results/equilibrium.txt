@@ -1,0 +1,38 @@
+equilibrium: V(0,0) = 0.500000000000, largest gap between the bounds of one round 9.8e-12  [24 s]
+V(a,b) for 50-0 0.809271, 100-50 0.846663, 150-100 0.905249, 190-180 0.668614
+policies mixed (first player, second player): pairs of totals with a <= b
+  (1, 1): 18582
+  (2, 2): 614
+  (3, 3): 144
+  (4, 4): 142
+  (5, 5): 128
+  (6, 6): 125
+  (7, 7): 131
+  (8, 8): 88
+  (9, 9): 146
+mixing at 1518 pairs; the smallest sum of totals is 93, the smallest higher total 79
+  higher total from 0: 0 pairs
+  higher total from 50: 2 pairs
+  higher total from 100: 24 pairs
+  higher total from 150: 30 pairs
+  higher total from 160: 86 pairs
+  higher total from 170: 300 pairs
+  higher total from 180: 515 pairs
+  higher total from 190: 561 pairs
+own total, other total: wins, score 0, mean of the equilibrium round
+    0   0: 0.5000 0.3222 18.56
+  110 160: 0.0818 0.5476 16.15
+  110 110: 0.5000 0.3580 18.47
+  110  60: 0.8593 0.2377 18.29
+  150 150: 0.5000 0.3615 18.44
+  180 180: 0.5000 0.5189 16.39
+  190 190: 0.5000 0.4709 16.55
+equilibrium against itself 0.500000000000
+equilibrium against its best reply 0.500000000000
+most points against the equilibrium 0.470045
+most points against its best reply 0.440655
+likeliest policy of each mix against its best reply 0.499763809
+likeliest policy of each mix against the equilibrium 0.500000000
+single policy at each pair of totals, known to the other player: wins at least 0.499895579
+  loss in one round against the best mix: pairs below 1e-10, 1e-6, 1e-4, 1e-3, above: [37042, 814, 1045, 773, 326]; largest 1.03e-2 at 191-199
+[67 s]

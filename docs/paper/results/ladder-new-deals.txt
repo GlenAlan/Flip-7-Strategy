@@ -1,0 +1,20 @@
+Ladder: 4 players, one seat against 3 round-optimal opponents (4000000 games per seat, same deals)
+  Random (hit 50%)                                  0.46%  -24.54  +/-0.00    16000000
+  Round-optimal (the field)                        24.97%   -0.03  +/-0.02    16000000
+  Round-optimal, random targets                    21.48%   -3.52  +/-0.02    16000000
+  Numbers-only rule                                23.93%   -1.07  +/-0.02    16000000
+  One-step look-ahead                              24.42%   -0.58  +/-0.02    16000000
+  Points-optimal thresholds                        24.71%   -0.29  +/-0.02    16000000
+  Points-optimal thresholds + E1, E2               27.46%   +2.46  +/-0.02    16000000
+  Single threshold 25                              24.91%   -0.09  +/-0.02    16000000
+  Single threshold 25 + E1, E2                     27.83%   +2.83  +/-0.02    16000000
+  Single threshold 27                              25.25%   +0.25  +/-0.02    16000000
+  Single threshold 27 + E1, E2                     28.41%   +3.41  +/-0.02    16000000
+  Steeper thresholds                               25.46%   +0.46  +/-0.02    16000000
+  Steeper thresholds + E1, E2                      28.80%   +3.80  +/-0.02    16000000
+  Steeper + E1, E2, margin 20                      29.57%   +4.57  +/-0.02    16000000
+    + E3                                           30.17%   +5.17  +/-0.02    16000000
+    + Flip Three on yourself with no numbers       30.41%   +5.41  +/-0.02    16000000
+    + Freeze by banked less front = heuristic      30.74%   +5.74  +/-0.02    16000000
+  Win-aware tables                                 28.42%   +3.42  +/-0.02    16000000
+  Card-counting thresholds                         28.86%   +3.86  +/-0.02    16000000

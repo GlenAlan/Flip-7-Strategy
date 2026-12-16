@@ -1,0 +1,556 @@
+% The text of the paper. Built from paper.tex.
+\newcommand{\supp}[1]{Supplement, Section~\ref*{S-#1}}
+\hypersetup{pdftitle={Optimal and Near-Optimal Play in the Card Game Flip 7},pdfauthor={\AuthorName}}
+\begin{document}
+\front{\PaperTitle}{\RunningPaper}{A player of the card game Flip~7 repeatedly chooses between banking a score and
+risking it for more, and the most valuable cards are also the most hazardous. We ask when a simple stopping rule is exactly
+optimal, what it costs when it is not, and whether good play for points is also good play for winning. For a round with number
+cards only, we prove that looking one card ahead is optimal for every deck. For a goal other than the expected score, it is optimal for every deck if and only if the goal is log-concave. With the standard deck, a
+bonus for seven different numbers makes the rule suboptimal, however small the bonus. We therefore compute the optimal policy of the full
+round. The optimal expected score is 22.2318 points, and stopping at a sum of 25, except with a Second Chance, attains 99.56\% of
+it. The policy with the most points does not win most often. In a race to 200 points, higher thresholds score fewer points than the
+optimal policy, but win more than an equal share against it if and only if there are four or more players. For the complete game we give
+three rule sets of increasing strength. Against three opponents who play every round for the most points, where an equal player wins 25\%,
+they win 30.1\%, 30.7\% and 32.1\% of the games, and our benchmark computer player wins 34.6\%. Only the third needs card
+counting. Even the simplest wins more than each of 29 strategies published by others. The theorems are checked in the
+proof assistant Lean.}{optimal stopping; dynamic programming; games; interactive theorem proving; heuristics}
+
+\section{Introduction}\label{sec:intro}
+
+In the card game Flip~7 \citep{theop25} a player draws numbered cards and loses the score of the round on a duplicate. A card of
+value $n$ occurs $n$ times in the deck, so the most valuable cards are also the most hazardous. When should the player stop?
+
+We establish the following.
+\begin{enumerate}
+  \item For a round with number cards only, the rule that looks one card ahead is optimal for every deck
+  (\cref{thm:numbers}). For a goal other than the expected score this holds if and only if the goal is log-concave (\cref{thm:goal}).
+  \item For the full round we check in Lean that the optimal expected score is 22.2318. Stopping at 25, except with a Second Chance, attains 99.56\% of it
+  (\cref{prop:value,prop:rules}).
+  \item In a race to 200 points, one player with the thresholds 27, 29, 31 and 40 scores less than the optimal policy but wins more than an
+  equal share against it, if and only if there are at least four players (\cref{thm:race}). Another policy does so for any number of
+  players.
+  \item For the complete game we give three rule sets. The simple rules have 53\% of the gain of our benchmark
+  computer player, the heuristic has 60\%, and the advanced rules, which count cards, have 75\% (\cref{res:heuristic}). Even the simple rules win more than each of 29 published strategies (\cref{res:published}). Most of the
+  remaining gain lies in drawing or stopping near the end of the game (\cref{res:gap}).
+\end{enumerate}
+
+Haigh and Roters \citep{haigh00} and Neller and Presser \citep{neller04} determined optimal play for the dice game Pig, and
+Glenn et al.\ \citep{glenn07} solved a one-player version of Can't Stop. In Pig \citep{neller04}, Fowl Play \citep{neller13} and Farkle \citep{busche17}, the policy with the most points is known not to win
+most often. Log-concave goals are known to lead to
+simple stopping rules for random walks \citep{hsiau14,lin19}.
+
+For Flip~7 we found no journal article, but several informal studies. Eppie \citep{eppie26} and Murch \citep{murch26} computed the
+optimal expected score of a round before us, and their values agree with ours. Murch also found, in simulations, that the policy with the most points did not win most often. El Ghaouth \citep{elghaouth26} proved for a reduced game that playing to win is again a stopping problem. Others
+compared rules in simulated games \citep{perottino26,vandenende26}. For this game we know of no earlier proof that looking one card
+ahead is optimal, or that more points can mean fewer wins, and of no result checked by a proof assistant. The numbers are compared in the \supp{sec:earlier}.
+
+Each result is marked with the method used to obtain it: \tagmark{P}, \tagmark{V} by a computation in Lean, \tagmark{C} exactly, or
+\tagmark{S} in simulated games. A round is small enough for an exact calculation, but the complete game is so large that we simulate it.
+\Cref{tab:evidence} lists the Lean theorem or the program behind each result. The supplement contains the other
+proofs, the construction of the computer player and further results.
+
+\section{Definitions}\label{sec:rules}
+
+\subsection{The game}
+The deck has 94 cards. There are 79 number cards (one~0, and $n$ copies of each $n=1,\dots,12$), six modifiers ($+2$, $+4$,
+$+6$, $+8$, $+10$ and $\times2$) and nine action cards (three each of Second Chance, Freeze and Flip Three).
+
+In each round every player is dealt one card. The active players then take turns, and in each turn a player draws a card or
+stops. A player without a card must draw. The \emph{points in front} of a player are the sum of the number cards, doubled by
+$\times2$, plus the other modifiers. A player who stops banks these points. A player who draws a number already held is out
+of the round and scores 0. Seven different numbers end the round for everyone and earn 15 extra points.
+
+A \emph{Second Chance} is kept and cancels one duplicate, and a player who draws another one gives it away. \emph{Freeze} makes
+a chosen active player stop. \emph{Flip Three} makes a chosen active player draw three cards. Players
+may choose themselves, and the last active player must.
+
+The game ends after the round in which a player reaches 200 points, and the highest total wins. Used cards are set aside and shuffled
+only when the draw pile is empty, so the deck carries over from round to round. In what follows a player's
+\emph{total} includes the points in front. The rulebook leaves six details open. Our choices and the alternatives are listed in the
+\supp{sec:rules}. We tested two strategies under every alternative, and no win share changed by more than 0.2 percentage points with four
+or six players, or by more than 0.5 with three.
+
+\subsection{Four problems}
+The \emph{numbers-only round} has one player, number cards in any quantities, and no bonus. As in the game itself, the round ends when the player holds seven different numbers. The \emph{full round} has one player
+and the complete deck. Freeze, Flip Three and a spare Second Chance go to other players, and a cancelled duplicate returns to
+the deck. In both, the player maximises the expected score of the round.
+
+In a \emph{race}, $n$ players play rounds of one of these kinds. The rounds are independent, and each starts with a full deck. The race
+ends with the round in which a player reaches 200 points, and the highest total wins. The \emph{complete game} follows all the
+rules. In both, the player maximises the probability of winning. If several players tie for the highest total, they share the win equally. A player's expected share is called the \emph{win share}.
+
+\section{The numbers-only round}\label{sec:numbers}
+
+Let the deck contain $c_n$ cards of kind $n$, each worth $v_n\ge0$. The player holds a set $S$ of kinds with sum
+$s=\sum_{n\in S}v_n$. Let
+\[
+  D=\sum_{n\in S}c_n \qquad\text{and}\qquad G=\sum_{n\notin S}c_nv_n .
+\]
+Thus $D$ counts the cards that end the round with score 0, and $G$ is the total value of the safe cards. The \emph{look-ahead
+rule} draws if and only if $sD<G$.
+
+\begin{proposition}\label{prop:closed}
+Drawing once and then stopping has a higher expected score than stopping at once if and only if $sD<G$.\claim[Numbers.stopSet\_iff]{P}
+\end{proposition}
+\begin{proof}
+Let $N$ cards remain. A draw is safe for $N-D$ of them, so the expected score after it is $\bigl(s(N-D)+G\bigr)/N$. This exceeds
+$s$ if and only if $G>sD$.
+\end{proof}
+
+\begin{theorem}\label{thm:numbers}
+In the numbers-only round, the look-ahead rule is optimal for every deck.\claim[Numbers.rule\_optimal]{P}
+\end{theorem}
+\begin{proof}
+Suppose that the rule stops, so $G\le sD$. If a draw ends the round, there is nothing to show. Otherwise a new kind $m$ is drawn,
+with $c_m\ge1$, and
+\begin{align*}
+  s'&=s+v_m\ge s,\\ D'&=D+c_m-1\ge D,\\ G'&=G-c_mv_m\le G .
+\end{align*}
+Hence $G'\le G\le sD\le s'D'$, and the rule stops again. The problem is therefore monotone, and for monotone problems looking one
+step ahead is optimal \citep{chow63}. (The \supp{sec:stopping} gives a short proof.)
+\end{proof}
+
+\begin{corollary}\label{cor:standard}
+For the standard deck, let $k^*\le6$ be the number of non-zero cards held and $Q=\sum_{n\in S}n^2$. The rule that draws if and
+only if
+\[ s(s-k^*)<650-Q \]
+is optimal.\claim[Numbers.fullDeck\_optimal]{P}
+\end{corollary}
+\begin{proof}
+Of each number $n\ge1$ held, $n-1$ copies remain, so $D=s-k^*$. Since $\sum_{n=1}^{12}n^2=650$, also $G=650-Q$.
+\end{proof}
+
+For example, the rule draws with 6, 8 and 9, because $460<469$, and stops with 1, 10 and 12, because $460>405$. Both hands have
+sum 23.
+
+\begin{remark}
+The rule is nearly a threshold on the sum (\cref{tab:bands}). Only at the sum $20+k^*$ with three, four or five cards does the
+decision depend on the cards held. On 10 of the 4095 hands both sides are equal, and either action is
+optimal.\claim[check\_numbers\_only.py]{C}
+\end{remark}
+
+\begin{table}[t]
+\caption{Optimal decisions in the numbers-only round with the standard deck, by the sum $s$.\capmark[check\_numbers\_only.py]{C}}\label{tab:bands}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Non-zero cards held, $k^*$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Drawing is optimal if $s\le$  & all   & 21 & 22 & 23 & 24 & 25 \\
+Stopping is optimal if $s\ge$ & --    & 22 & 24 & 25 & 26 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+So far the goal was the expected score. More generally, let a final score of $s$ be worth $w(s)\ge0$ and a round lost to a duplicate~0, where $w$ is nondecreasing and
+$w(s)>0$ for $s>0$. The look-ahead rule draws if and only if drawing once and then stopping is worth more than stopping at once.
+
+\begin{theorem}\label{thm:goal}
+The look-ahead rule is optimal for every deck if and only if
+\[ w(s)\,w(s+x+y)\le w(s+x)\,w(s+y) \]
+for all $s,x,y\ge0$.\claim[Luck.la\_optimal\_iff\_logConcave]{P}
+\end{theorem}
+\begin{proof}
+Suppose that the condition holds, and that the rule stops with a score $s$ with $w(s)>0$. Then
+\[ D\ge\sum_{n\notin S}c_n\biggl(\frac{w(s+v_n)}{w(s)}-1\biggr). \]
+After a safe draw of $m$ the left side has not decreased and the sum has lost a term. No other term has increased, because
+$w(s+v_m+v_n)/w(s+v_m)\le w(s+v_n)/w(s)$. Hence the rule stops again, and the problem is monotone.
+
+Suppose that the condition fails for $s,x,y$. Take a deck with cards worth $s$, $x$ and $y$, and let the player hold one worth $s$. The
+numbers of copies can be chosen so that one draw loses a little on average, while a second draw after $x$ gains more than
+that. The rule then stops, although drawing is better (\supp{sec:goals}).
+\end{proof}
+
+Goals that satisfy this condition are called \emph{log-concave}. Every concave goal is of this kind. The rule also remains optimal if the deck contains additive
+modifiers or cards that end the round. It can fail with a bonus, with a Second Chance, or with $\times2$ and an additive modifier
+together (\supp{sec:goals}).
+
+\section{The full round}\label{sec:round}
+
+\begin{proposition}\label{prop:bonus}
+With the standard deck and a bonus of $b$ points for seven cards, the look-ahead rule is not optimal for any $b>0$.\claim[Numbers.bonus\_hurts]{P}
+\end{proposition}
+\begin{proof}
+Let $S=\{1,2,3,6,12\}$, so $s=24$ and $sD=456=G$. One more card cannot complete seven, so the rule stops. A draw costs nothing on
+average. If it is the~0, the sum is still 24, and each of the 54 safe cards now earns the bonus. A second draw then gains
+$\frac{54}{73}b$ on average.
+\end{proof}
+
+\Cref{thm:numbers} therefore does not extend to the full round. Part of the optimal policy is still simple.
+
+\begin{proposition}\label{prop:free}
+In the full round it is optimal to draw while holding no number card, and while holding a Second Chance.\claim[ModelR.free\_draw\_optimal]{P}
+\end{proposition}
+\begin{proof}
+In both cases no card lowers the points in front. Drawing once and then stopping is therefore at least as good as stopping at once,
+and drawing once and then playing optimally is at least as good as that.
+\end{proof}
+
+\begin{proposition}\label{prop:value}
+In the full round, the optimal expected score lies between 22.2317 and 22.2318.\claim[ModelR.opt\_start\_bounds]{V}
+\end{proposition}
+\begin{proof}
+Backward induction over the 2,603,776 states gives a table of values. Such a table is optimal if it satisfies the Bellman
+equation at every state and every draw leads to a state with fewer draws left (\supp{sec:stopping}). Lean checks both conditions in
+exact fractions, and then the bounds. Freeze and Flip Three are left out of the encoding, because they do not change the
+hand or the value.
+\end{proof}
+
+\begin{proposition}\label{prop:rules}
+Let the player draw while holding a Second Chance. Then stopping at 25 attains 22.1333, and the thresholds 23, 24, 25, 27 and 35 for two to six cards attain 22.1729.\claim[ModelR.stop25\_bounds\\ModelR.thresholds\_bounds]{V}
+\end{proposition}
+\begin{proof}
+By the same recursion, with the decisions fixed by the rule. Lean checks every value in \cref{tab:prices}.
+\end{proof}
+
+A coordinate search found no better thresholds.\claim[sim analyze]{C} Looking one card ahead loses 0.0303 points, mostly because of the Second Chance.
+Without the Second Chances it would lose 0.0023, and without the bonus still 0.0200.\claim[tools/lookahead\_loss.py]{C}
+
+\begin{table}[t]
+\caption{Expected score of simple rules in the full round. Five thresholds are for hands of two to six number cards, and a dash means that the
+player always draws. With every rule but the last, the player also draws while holding a Second Chance.\capmark[PolicyValues.lean]{V}}\label{tab:prices}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Points & Gap \\
+\midrule
+Optimal policy                    & 22.2318 & \\
+Look one card ahead               & 22.2015 & 0.14\% \\
+Thresholds 23, 24, 25, 27, 35     & 22.1729 & 0.26\% \\
+One threshold, 25                 & 22.1333 & 0.44\% \\
+\Cref{cor:standard}               & 22.1083 & 0.56\% \\
+Thresholds --, 27, 29, 31, 40     & 21.7496 & 2.17\% \\
+One threshold, 25, no use of Second Chance & 21.0170 & 5.46\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The optimal policy is nearly a threshold rule here too (\cref{fig:boundary}). With six cards it draws up to a sum of about 36,
+because the seventh card earns the bonus.
+\end{remark}
+
+\begin{figure}[t]
+\centering\input{fig-boundary}
+\caption{Share of hands on which drawing is optimal in the full round, by number of cards and their sum, without modifiers or a
+Second Chance.\capmark[sim analyze]{C}}\label{fig:boundary}
+\end{figure}
+
+\begin{proposition}\label{prop:forced}
+A forced draw of three cards never raises the expected score of a player who otherwise plays optimally.\claim[ModelR.flip\_three\_le]{P}
+\end{proposition}
+\begin{proof}
+After each forced draw the player has at most the optimal value of the new state. Its average is at most the optimal value before
+the draw.
+\end{proof}
+
+The average cost of a Flip Three is below 0.01 points with no number card, 1.80 points with two and 7.38 with
+four.\claim[sim analyze]{C} A Flip Three therefore costs a player with several cards the most, and a player with none almost nothing.
+
+\begin{remark}
+A cancelled duplicate returns to the deck in this model, which keeps the state small. The rules discard it. The optimal score is
+then 22.2504.\claim[sim discard]{C}
+\end{remark}
+
+\section{Playing to win}\label{sec:game}
+
+Let $\rho$ be the optimal policy of the full round, which we call \emph{round-optimal}, and $\tau$ the best thresholds for points. Let $\tau'$ be the higher thresholds 27,
+29, 31 and 40 for three to six cards. In one round $\tau'$ scores 0.48 points less than $\rho$ and 0.42 less than
+$\tau$.
+
+\subsection{A race}
+
+\begin{theorem}\label{thm:race}
+In a race of full rounds between one player with $\tau'$ and $n-1$ players with $\rho$, the player with $\tau'$ wins with probability
+more than $1/n$ if and only if $n\ge4$.\claim[FullRound.steep\_iff]{V}
+\end{theorem}
+\begin{proof}
+Let every player continue alone until reaching 200 points. The player who needs the fewest rounds wins, and among players with equally
+many rounds the one with the highest total. If $a_k$ and $b_k$ are the probabilities of
+the $k$-th possible result for $\rho$ and $\tau'$, and $u_k$ is the probability that $\rho$ has a worse one, the player with $\tau'$ wins with probability
+\[ \sum_k b_k\,\frac{(u_k+a_k)^n-u_k^n}{n\,a_k}. \]
+Lean computes the distribution of the score of one round in exact fractions and bounds the sum for each $n<10$. For larger $n$ only the
+best results matter. For every $m\le1353$, $\tau'$ is at least 1.113 times as likely as $\rho$ to reach one of the $m$ best, and this is enough
+for all $n\ge10$ (\supp{sec:race}).
+\end{proof}
+
+With four players $\tau'$ wins 25.59\% of the races.\claim[FullRound.steep\_share\_digits]{V} Moreover, $\rho$ is not a best reply to
+itself for any number of players. Another policy with a lower expected score wins more than $1/n$ against $n-1$ players with $\rho$ for every
+$n\ge2$.\claim[FullRound.rho\_never\_best]{V}
+
+\begin{proposition}\label{prop:race}
+In a race of numbers-only rounds with the standard deck, a player who stops at 26 wins with probability more than $1/n$ against $n-1$
+players with the optimal rule if and only if $n\ge3$, although the optimal rule has the higher expected score.\claim[NumbersRound.below\_26\_iff]{P}
+\end{proposition}
+
+\begin{remark}\label{rem:spread}
+A more variable score helps when only first place counts, as in other games \citep{neller04,neller13,busche17}. The score of
+a round has standard deviation 20.3 for $\tau'$ and 17.5 for $\rho$. With four players, the lower average costs $\tau'$ 8.0\% of an equal share,
+and the larger spread gains 10.6\%. With two players it gains only 1.6\%.\claim[tools/race/why.py]{C}
+\end{remark}
+
+\subsection{The complete game}
+
+In the complete game $\rho$ aims Freeze at the opponent with the highest total, aims Flip Three at the opponent with the most points in
+front, and gives a spare Second Chance to the opponent in last place. It ignores the totals when it decides whether to draw, also near the end
+of the game. Three opponents play $\rho$. Let $p(\cdot)$ be the probability
+that a fourth player with a given policy wins. Equal players have $p=25\%$. Each
+estimate $\hat p$ is the mean of 16~million games, with every seat used equally often. Its 95\% interval is $\pm0.02$ percentage
+points, unless stated otherwise. Gains and losses in win share are in percentage points. Each study uses its own deals, so the same policy differs slightly between tables.
+
+\begin{result}\label{res:targets}
+If $\rho$ aims its action cards at random, $\hat p$ falls from 25.00\% to 21.46\%.\claim[sim paper --part ladder]{S}
+\end{result}
+
+From here on, $\tau$ and $\tau'$ also use two rules for the end of the game, 3(a) without its margin and 3(b) of \cref{box:rules}.
+
+\begin{result}\label{res:objective}
+$\hat p(\tau')=28.80\%$ and $\hat p(\tau)=27.46\%$, although $\tau'$ scores fewer points per round.\claim[sim paper --part ladder]{S}
+\end{result}
+
+In the race $\tau'$ wins 25.59\% and $\tau$ 24.61\%.\claim[tools/race/shares.py]{C} The scores alone thus account for 1.0 of the
+1.3 points between them.
+
+\begin{table}[t]
+\caption{Win share of one player against three round-optimal opponents. The two end rules are 3(a), without its margin, and 3(b)
+of \cref{box:rules}. The 95\% intervals are $\pm0.02$ unless given.\capmark[sim paper --part ladder\\sim levels --part eval\\sim compare --only-smart 7]{S}}\label{tab:wins}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Win share & Gain \\
+\midrule
+Round-optimal policy $\rho$          & 25.00\% & \\
+One threshold, 27                    & 25.25\% & $+0.25$ \\
+\quad with the two end rules         & 28.43\% & $+3.43$ \\
+Points-optimal thresholds $\tau$, two end rules & 27.46\% & $+2.46$ \\
+Higher thresholds $\tau'$, two end rules    & 28.80\% & $+3.80$ \\
+\midrule
+Simple rules ($\pm0.05$)           & 30.06\% & $+5.06$ \\
+Heuristic $\sigma$                   & 30.74\% & $+5.74$ \\
+Advanced rules ($\pm0.05$)         & 32.13\% & $+7.13$ \\
+Benchmark player $\pi$ ($\pm0.15$)   & 34.56\% & $+9.56$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three rule sets}
+
+Let $\sigma$ be the heuristic of \cref{box:rules}. Its rules come from a search in simulated games against $\rho$, and rule~3(c) from small decision trees fitted to the choices of the
+benchmark player below (\supp{sec:derivation}). There is a simpler and a stronger version (\supp{sec:levels}). The \emph{simple rules} have the single threshold 27, or 25 with two players, and send both action cards to the
+leader. The \emph{advanced rules} are $\sigma$ with a count of the 10s, 11s and 12s. They also stop 3 points sooner when well ahead, and 3
+points later when well behind late in the game.
+
+Let $\pi$ be our benchmark computer player. It tracks the cards left in the deck. At each decision it computes the
+best way to continue its round, with the estimated probability of winning as the goal. Once a player's total is within 50
+points of the target, it simulates the rest of the game up to 8000 times for drawing and for stopping. A slower version, which does this
+throughout the game, wins 0.29 points more (\supp{sec:strongest}).
+
+\begin{figure}[t]
+\footnotesize\hrule height 0.5pt\vskip 3pt\textbf{Heuristic}\quad Four or more players\vskip 3pt\hrule height 0.3pt\vskip 4pt
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1pt,topsep=0pt}\input{heuristic}\vskip 3pt\hrule height 0.5pt
+\caption{The heuristic $\sigma$. With three players the thresholds are 26, 27, 29 and 40, and with two players 25, 25, 27 and
+36.}\label{box:rules}
+\end{figure}
+
+\begin{result}\label{res:heuristic}
+$\hat p(\sigma)=30.74\%$ and $\hat p(\pi)=34.56\%$.\claim[sim paper --part ladder\\sim compare --only-smart 7]{S}
+\end{result}
+
+Of the gain of $\pi$ over an equal player, the simple rules have 53\%, $\sigma$ has 60\% and the advanced rules have 75\%
+(\cref{tab:wins}).
+
+\begin{result}\label{res:ablation}
+The value of $\hat p(\sigma)$ falls by 4.69 points without rule~3, by 3.87 if Freeze is aimed at random, and by 3.40 if
+the player can stop while holding a Second Chance. It falls by 0.19 if one threshold of 27 replaces the four
+(\cref{fig:ablation}).\claim[sim paper --part ablate]{S}
+\end{result}
+
+The exact thresholds therefore matter little, although the points-optimal ones would cost 0.62 points.
+
+\begin{figure}[t]
+\centering\input{fig-ablation}
+\caption{Loss in win share when one rule of the heuristic is changed. Without rule~3 the loss is 4.69 points.\capmark[sim paper --part ablate]{S}}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{The gap to the benchmark player}
+
+We replace some of the decisions of $\sigma$ by those of $\pi$ and keep the others. A decision is \emph{near the end} if a player's
+total is within 50 points of the target.
+
+\begin{result}\label{res:gap}
+Of the 3.94 points between $\sigma$ and $\pi$, decisions to draw or stop account for 2.44 near the end and for 1.25 before that, and the
+choice of targets accounts for 0.12 (\cref{tab:gap}).\claim[sim gap --base final]{S}
+\end{result}
+
+These decisions depend on the cards left in the deck and on every hand at the table. Card counting closes part of the gap. The player raises a threshold when more copies of the numbers held have gone than usual, and
+lowers it when fewer have. A count of the 10s, 11s and 12s adds 0.85 points to $\sigma$, a count of the 8s to 12s 1.23, and a count of
+every card 1.69. A single running total of the high and low cards adds at most 0.25, because only copies of the numbers held are dangerous.
+A chart of threshold changes for the end of the game adds 0.59 (\supp{sec:levels}).
+
+\begin{table}[t]
+\caption{Win share when some decisions of $\sigma$ are replaced by those of $\pi$, and the change. 400,000 games on the same deals,
+$\pm0.15$.\capmark[sim gap --base final]{S}}\label{tab:gap}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Decisions taken from $\pi$ & Win share & Change \\
+\midrule
+None ($\sigma$)                          & 30.62\% & \\
+Draw or stop, away from the end          & 31.88\% & $+1.25$ \\
+Draw or stop, near the end               & 33.07\% & $+2.44$ \\
+Targets of all action cards              & 30.75\% & $+0.12$ \\
+Draw or stop, all                        & 34.49\% & $+3.86$ \\
+All ($\pi$)                              & 34.56\% & $+3.94$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Other numbers of players}
+
+\begin{result}\label{res:players}
+With two to eight players, the simple rules have 48\% to 54\% of the gain of $\pi$ over an equal player, $\sigma$ has 56\% to 63\%, and
+the advanced rules have 70\% to 76\% (\cref{tab:players}).\claim[sim paper --part players\\sim levels --part eval]{S}
+\end{result}
+
+\begin{table}[t]
+\caption{Win share in percent against round-optimal opponents, by number of players. The intervals are at most $\pm0.07$ for the rule
+sets and $\pm0.15$ for $\pi$.\capmark[sim paper --part players\\sim levels --part eval\\sim compare --only-smart 7]{S}}\label{tab:players}
+\centering\footnotesize
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Players & Equal & Simple & $\sigma$ & Advanced & $\pi$ \\
+\midrule
+2 & 50.00 & 53.72 & 54.47 & 55.50 & 57.28 \\
+3 & 33.33 & 37.98 & 38.79 & 40.45 & 43.09 \\
+4 & 25.00 & 30.06 & 30.74 & 32.13 & 34.56 \\
+5 & 20.00 & 24.95 & 25.75 & 26.95 & 29.11 \\
+6 & 16.67 & 21.53 & 22.36 & 23.59 & 26.19 \\
+7 & 14.29 & 18.93 & 19.76 & 20.93 & 23.30 \\
+8 & 12.50 & 16.96 & 17.75 & 18.97 & 21.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Other opponents and other strategies}\label{sec:robust}
+
+The heuristic was tuned against $\rho$. We now change the opponents.
+
+\begin{result}\label{res:tables}
+With four players, we tested $\sigma$ at twelve kinds of table, from players who stop at 15 to players who stop at 35. It wins more than 25\% at
+every table except against three copies of itself, where it breaks even. Rules tuned for one table beat it there by 1.33 points when all
+opponents stop at 15, and by at most 0.33 at the others.\claim[sim robust]{S}
+\end{result}
+
+The gain is 5.76 points against $\rho$, but 2.84 against players who stop at 25 and use the two end rules.
+
+\begin{result}\label{res:exploit}
+A version of $\pi$ built for opponents who play $\sigma$ wins $28.33\%\pm0.31$ against three of them.\claim[sim exploit]{S}
+\end{result}
+
+The best reply to $\sigma$ therefore gains at least 3.0 points, and the best reply to $\rho$ at least 9.4. We found no useful upper
+bounds (\supp{sec:bound}).
+
+\begin{result}\label{res:mix}
+Consider the game in which each of four players chooses one of 13 policies, $\sigma$ among them. It is an equilibrium that
+all choose $\sigma$: each of the other twelve wins less than 25\% against three players of $\sigma$.\claim[sim mix]{S}
+\end{result}
+
+A search found a slightly better rule set, which gains 0.19 points against three players of $\sigma$.\claim[sim
+mix]{S} Raising every threshold by~4 once an opponent has banked 160, an idea from a published strategy \citep{relentless26}, gains
+0.29.\claim[sim others --part late]{S} The advanced rules, which were not among the 13, win 26.03\%.
+
+\begin{result}\label{res:published}
+We programmed 29 strategies that others have published. With two, three, four, five, six and eight players, $\sigma$ and also the simple rules win more than
+each of them, both against round-optimal opponents and against opponents drawn at random from 19 of the 29
+(\cref{tab:published}).\claim[sim others]{S}
+\end{result}
+
+\begin{table}[t]
+\caption{Win share in percent of the best of 29 published strategies and of $\sigma$, against round-optimal opponents and against a random
+mixture of 19 published strategies. The intervals are at most $\pm0.14$ and $\pm0.12$.\capmark[sim others --part fields\\sim others --part pool]{S}}\label{tab:published}
+\centering\footnotesize
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Against $\rho$} & \multicolumn{2}{c}{Mixture} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Players & Equal & Best & $\sigma$ & Best & $\sigma$ \\
+\midrule
+2 & 50.00 & 52.88 & 54.41 & 53.87 & 55.51 \\
+3 & 33.33 & 36.38 & 38.78 & 36.74 & 39.17 \\
+4 & 25.00 & 27.74 & 30.80 & 28.04 & 31.13 \\
+5 & 20.00 & 22.65 & 25.73 & 22.88 & 25.95 \\
+6 & 16.67 & 19.63 & 22.37 & 19.68 & 22.43 \\
+8 & 12.50 & 15.39 & 17.83 & 15.25 & 17.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We wrote these programs from the authors' texts and source files. Where an author does not say whom to aim an action card at, the strategy uses
+the targets of $\sigma$. For the two sources that report enough to compare, we repeated their matches, and every result agrees within 0.2 points. Many of these
+strategies were designed to score points rather than to win. The \supp{sec:published} describes them and gives all results.
+
+\begin{remark}
+Luck hides these differences for a long time. Against three round-optimal players, $\sigma$ needs 253 games before it is
+95\% likely to have won more of them than a given opponent.\claim[sim questions]{S}
+\end{remark}
+
+\section{Two smaller games}\label{sec:small}
+
+Two versions of the game can be solved completely, with interval arithmetic (\supp{sec:intervals}).
+
+\begin{proposition}\label{prop:solo}
+A player alone who starts every round with a full deck needs 10.294 rounds on average to reach 200 points with optimal
+play.\claim[certify solo]{C}
+\end{proposition}
+
+With one threshold of 25 it is 10.421 rounds.
+
+\begin{proposition}\label{prop:duel}
+In the two-player game with number cards, the bonus and a full deck in every round, the player who acts first wins with probability
+between 0.50001157 and 0.50001158 if both play optimally.\claim[certify duel]{C}
+\end{proposition}
+
+The game is fair to within 0.002 percentage points, because the first turn passes to the other player in every round. Against the
+best reply, the two-player version of the heuristic wins 46.87\%.\claim[certify duel]{C} The rule of \cref{cor:standard}, which has no rules for the end of the
+game, wins 40.55\%.\claim[sim duel]{C}
+
+\section{Verification}\label{sec:checks}
+
+\paragraph{Proofs.} The results marked \tagmark{P} are checked in Lean~4 and use only its standard axioms. Those marked
+\tagmark{V} also rely on the Lean compiler, which runs the computations on the 4,194,476 encoded states of a full round. The sums over
+the results of a race are checked without relying on the compiler.
+
+\paragraph{Exact values.} Separate programs in Rust and Python give the same optimal score, as does the table in Lean. Two programs for the race agree on all 17,661 win shares that we compared.
+
+\paragraph{Simulator.} The rules were implemented a second time, in Python, from the rulebook alone. It replayed 70,000
+games card by card. The programs differed on one point, where the rulebook is unclear. With the same reading, all games agreed.
+
+\paragraph{Sampling.} The rules were tuned on simulated games, so we measured the rule sets of \cref{tab:wins}, except the advanced rules, again on new
+deals. No win share changed by more than 0.03 points. The policy $\pi$ won $34.65\%\pm0.15$ on new deals.
+
+\section{Limitations}\label{sec:end}
+
+The win shares hold for the opponents that we simulated. We did not test the strategies against people, who may play differently.
+\Cref{thm:race} describes a simplified race, in which action cards do not affect other players and the policies do not depend on the totals.
+\Cref{res:mix} compares 13 policies only. We have only a lower bound on the distance between $\sigma$ and optimal play, because $\pi$
+itself is not optimal. Two checks suggest that the remaining gain is small (Supplement, Sections~\ref*{S-sec:strongest}
+and~\ref*{S-sec:levels}), but they do not prove it.
+
+The supplement gives the command for each result. The programs, the proofs, their output and a printable card with the three rule sets are
+at \url{\RepoURL}.
+
+\input{evidence}
+
+\section*{Use of Artificial Intelligence}
+
+{\footnotesize The author used Claude Opus~5.5 (Anthropic), a generative AI system. It wrote most of the software, the Lean proofs and the first
+drafts of all sections of the paper and the supplement. The author chose the research questions, directed the work, read the text and
+directed its revision. The software and the proofs were checked as described in \cref{sec:checks}, not read line by line: Lean
+verified the main theorems, and a second program computed the optimal score. The author takes full responsibility for the content of
+this article.\par}
+
+% The references stay together, in the second column.
+\newpage
+\begingroup\footnotesize\input{refs}\endgroup
+\end{document}

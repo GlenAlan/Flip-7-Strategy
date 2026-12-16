@@ -1,0 +1,11 @@
+numbers only                 optimal 18.546819  one card ahead 18.546819  loss 0.000000
+numbers, additive modifiers  optimal 19.438079  one card ahead 19.438079  loss 0.000000
+numbers, x2                  optimal 19.316889  one card ahead 19.316889  loss 0.000000
+numbers, all modifiers       optimal 20.209874  one card ahead 20.209873  loss 0.000001
+numbers, Second Chances      optimal 20.046791  one card ahead 20.035362  loss 0.011430
+numbers, bonus               optimal 18.565218  one card ahead 18.562357  loss 0.002860
+all but the bonus            optimal 22.029515  one card ahead 22.009558  loss 0.019957
+all but the Second Chances   optimal 20.229105  one card ahead 20.226782  loss 0.002324
+all but x2                   optimal 21.253311  one card ahead 21.217914  loss 0.035397
+full round                   optimal 22.231772  one card ahead 22.201515  loss 0.030257
+hands at which an extra x2 turns stop into draw (no bonus): 0 without an additive modifier, 4708 with one or more

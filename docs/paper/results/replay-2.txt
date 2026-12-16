@@ -1,0 +1,8 @@
+games checked:   50000
+games matching:  49750
+games diverging: 250
+first divergence, by kind:
+  decision_kind                226   e.g. game 204, 600, 1208, 1262, 1585
+  decision_seat                 21   e.g. game 902, 3015, 3996, 8307, 12331
+  round_status                   2   e.g. game 27643, 45628
+  reshuffle_composition          1   e.g. game 22153

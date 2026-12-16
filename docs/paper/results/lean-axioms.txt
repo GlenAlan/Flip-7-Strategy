@@ -1,0 +1,86 @@
+'CardProofs.StopProblem.greedy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.StopProblem.opt_draw_of_no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.StopProblem.ola_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.StopProblem.forced_le_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.StopProblem.forced_eq_opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.fixedPoint_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.DecProblem.val_eq_opt_of_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.DecProblem.opt_eq_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.stopSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.rule_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.fullDeck_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.la_optimal_iff_logConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.bonus_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.double_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.secondChance_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.double_la_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Luck.pig_hold_at_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.bonus_hurts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.bonus_hurts_strictly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.Numbers.bonus_hurts_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.ModelR.free_draw_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.ModelR.flip_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumbersRound.below_26_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumbersRound.one_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumbersRound.head_to_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.winShare_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CardProofs.ModelR.opt_start_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allOk_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.stop25_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.thresholds_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.lookAhead_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.numbersRule_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.steep_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'CardProofs.ModelR.stop25plain_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CardProofs.ModelR.allGood_true._native.native_decide.ax_1_1]
+'FullRound.steep_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FullRound.rhoTable_ok._native.native_decide.ax_1_1,
+ FullRound.rho_ok._native.native_decide.ax_1_1,
+ FullRound.steep_ok._native.native_decide.ax_1_1]
+'FullRound.steep_share_digits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FullRound.rhoTable_ok._native.native_decide.ax_1_1,
+ FullRound.rho_ok._native.native_decide.ax_1_1,
+ FullRound.steep_ok._native.native_decide.ax_1_1]
+'FullRound.tau_scores_more_steep_wins_more' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FullRound.rhoTable_ok._native.native_decide.ax_1_1,
+ FullRound.rho_ok._native.native_decide.ax_1_1,
+ FullRound.steep_ok._native.native_decide.ax_1_1,
+ FullRound.tau_ok._native.native_decide.ax_1_1]
+'FullRound.rho_never_best' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FullRound.rhoTable_ok._native.native_decide.ax_1_1,
+ FullRound.rho_ok._native.native_decide.ax_1_1,
+ FullRound.star_ok._native.native_decide.ax_1_1]
+'FullRound.twenty_loses_to_twentynine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FullRound.rhoTable_ok._native.native_decide.ax_1_1,
+ FullRound.t20_ok._native.native_decide.ax_1_1,
+ FullRound.t29_ok._native.native_decide.ax_1_1]

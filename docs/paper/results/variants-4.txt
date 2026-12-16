@@ -1,0 +1,9 @@
+4 players, one seat against the optimal-table field, 10000000 games per seat (CPU, same deals per row).
+  standard reading                                     The heuristic 30.76%   Stay at 25 27.85%  (20s)
+  ties broken by playing on                            The heuristic 30.79%   Stay at 25 27.86%  (19s)
+  deal skips players who already have cards            The heuristic 30.77%   Stay at 25 27.86%  (19s)
+  mid-round discards wait for the end of the round     The heuristic 30.76%   Stay at 25 27.86%  (19s)
+  a bust in a nested Flip Three keeps deferred cards   The heuristic 30.76%   Stay at 25 27.85%  (18s)
+  whole turns, one player at a time                    The heuristic 30.58%   Stay at 25 27.67%  (17s)
+  a cancelled duplicate is not one of the three        The heuristic 30.71%   Stay at 25 27.85%  (20s)
+  (95% interval about +/-0.01 points per entry; differences between rows share deals, so are tighter)

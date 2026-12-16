@@ -1,0 +1,15 @@
+iteration 0: measured in 117s
+  W(100,100): old 0.342  new 0.428
+  W(150,150): old 0.385  new 0.454
+  W(150,180): old 0.134  new 0.215
+  W(180,150): old 0.733  new 0.788
+  W(50,120): old 0.079  new 0.131
+iteration 1: measured in 164s
+  W(100,100): old 0.428  new 0.439
+  W(150,150): old 0.454  new 0.455
+  W(150,180): old 0.215  new 0.217
+  W(180,150): old 0.788  new 0.778
+  W(50,120): old 0.131  new 0.134
+win model 0: 33.09%
+win model 1: 32.88%
+win model 2: 33.25%

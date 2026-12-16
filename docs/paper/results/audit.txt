@@ -1,0 +1,23 @@
+Rollout audit of Smart (win chance, counting, hazards, solver targets, self flip3 < 0.5, exact modifiers, endgame rollouts x8000 within 50) against 3 x the field, 4 players: one sampled decision in each of 2000 games, 400 rollouts per alternative.
+done in 3447s
+  hit/stay: 1849 decisions audited
+    rollouts prefer the strategy's choice in 86.7%; clearly prefer another (z > 3) in 0 (0.0%), by 0.000 on average
+    switch where half the rollouts prefer another choice by z > 0: -7.31 +/- 2.33 points of win share per game
+    switch where half the rollouts prefer another choice by z > 2: +0.01 +/- 0.17 points of win share per game
+    switch where half the rollouts prefer another choice by z > 3: +0.07 +/- 0.13 points of win share per game
+  targets: 151 decisions audited
+    rollouts prefer the strategy's choice in 52.3%; clearly prefer another (z > 3) in 1 (0.7%), by 0.133 on average
+    switch where half the rollouts prefer another choice by z > 0: -0.40 +/- 0.92 points of win share per game
+    switch where half the rollouts prefer another choice by z > 2: +0.45 +/- 0.48 points of win share per game
+    switch where half the rollouts prefer another choice by z > 3: +0.00 +/- 0.00 points of win share per game
+
+  hit/stay by numbers held: decisions, rollouts disagree, mean gain at the decision (z > 2)
+    1:   661    5.4%  +0.0000
+    2:   521   17.5%  -0.0001
+    3:   362   18.8%  +0.0000
+    4:   176   18.2%  +0.0002
+    5:    77   18.2%  -0.0003
+    6:    52    9.6%  +0.0003
+
+  clear disagreements (z > 3): numbers, sum, total, best opponent, choice -> rollouts prefer (win rates)
+    Target(20) n=4 sum=19 total=149 best=193 round=7: seat 2 (0.279) -> self (0.411)
